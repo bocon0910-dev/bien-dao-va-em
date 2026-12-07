@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Quest
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 4
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: e47a3d3b114dc354ba62d9ab85ca651d, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 889e425168311bb4ca55b09b7767b52e: 21300000
+    - 33918d8149a456b4da6987fa1f4286b6: 21300000
+    - 17d55632b01dc404fa5200ed03711feb: 21300000
+    - 8ed4e7930bc6455438eab9fca5265d1a: 21300000
+    - dd4f87a49f0c5714db0f9c3c847ac6d8: 21300000
+    - e4be96c47ec25f942abd53eac3d7d771: 21300000
+    - 341574051798dfe4e9591273ec98cc88: 21300000
+    - 051bd93604e1a8b40bc444ec3c61fe64: 21300000
+    - 6b6975564faadbe468d379961caeab64: 21300000
+    - b8a97497b7e2f1b46b1d907a12041130: 21300000
+    - fae7fcb7f5971bc4a8179bdc7142187d: 21300000
+    - 4e8ed0e73724aff47a3c55e9ed3d47cd: 21300000
+    - a247dc480665de94eb2f44c027c17ac0: 21300000
+    - 8ed63468a1c29f645b48a2d8c67b28a7: 21300000
+    - de98cf68398a4cd4184d8e42053d758a: 21300000
+    - 5deaa7c997b68de4188eed6dd1144662: 21300000
+    - 7c23914aa39095544988d43cc108a615: 21300000
+    - 387c795a66ef6af4c8c2b247bd17256a: 21300000
+    - 1dd4237bc3007984ebcd77562ea5ff60: 21300000
+    - d2a06f3c4c375b24b9b849502a8614d6: 21300000
+    - a6dd41ecbb25a854087611b98a2ca75f: 21300000
+    - ac48c10ef9d02cd4081e1162d544f532: 21300000
+    - ef4144efe9807fb44acdf19937a3e159: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 889e425168311bb4ca55b09b7767b52e, type: 3}
+  - {fileID: 21300000, guid: 33918d8149a456b4da6987fa1f4286b6, type: 3}
+  - {fileID: 21300000, guid: 17d55632b01dc404fa5200ed03711feb, type: 3}
+  - {fileID: 21300000, guid: 8ed4e7930bc6455438eab9fca5265d1a, type: 3}
+  - {fileID: 21300000, guid: dd4f87a49f0c5714db0f9c3c847ac6d8, type: 3}
+  - {fileID: 21300000, guid: e4be96c47ec25f942abd53eac3d7d771, type: 3}
+  - {fileID: 21300000, guid: 341574051798dfe4e9591273ec98cc88, type: 3}
+  - {fileID: 21300000, guid: 051bd93604e1a8b40bc444ec3c61fe64, type: 3}
+  - {fileID: 21300000, guid: 6b6975564faadbe468d379961caeab64, type: 3}
+  - {fileID: 21300000, guid: b8a97497b7e2f1b46b1d907a12041130, type: 3}
+  - {fileID: 21300000, guid: fae7fcb7f5971bc4a8179bdc7142187d, type: 3}
+  - {fileID: 21300000, guid: 4e8ed0e73724aff47a3c55e9ed3d47cd, type: 3}
+  - {fileID: 21300000, guid: a247dc480665de94eb2f44c027c17ac0, type: 3}
+  - {fileID: 21300000, guid: 8ed63468a1c29f645b48a2d8c67b28a7, type: 3}
+  - {fileID: 21300000, guid: de98cf68398a4cd4184d8e42053d758a, type: 3}
+  - {fileID: 21300000, guid: 5deaa7c997b68de4188eed6dd1144662, type: 3}
+  - {fileID: 21300000, guid: 7c23914aa39095544988d43cc108a615, type: 3}
+  - {fileID: 21300000, guid: 387c795a66ef6af4c8c2b247bd17256a, type: 3}
+  - {fileID: 21300000, guid: 1dd4237bc3007984ebcd77562ea5ff60, type: 3}
+  - {fileID: 21300000, guid: d2a06f3c4c375b24b9b849502a8614d6, type: 3}
+  - {fileID: 21300000, guid: a6dd41ecbb25a854087611b98a2ca75f, type: 3}
+  - {fileID: 21300000, guid: ac48c10ef9d02cd4081e1162d544f532, type: 3}
+  - {fileID: 21300000, guid: ef4144efe9807fb44acdf19937a3e159, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - Arrow_6
+  - Icon_0
+  - Arrow_5
+  - Arrow_7
+  - DialogMore
+  - Hand_Down
+  - Icon_7
+  - Icon_3
+  - Arrow_3
+  - Icon_8
+  - Arrow_2
+  - Icon_4
+  - Icon_6
+  - Arrow_4
+  - Arrow_0
+  - CardFrame
+  - Icon_9
+  - Hand_Up
+  - Icon_1
+  - CardDone
+  - Icon_5
+  - Arrow_1
+  - Icon_2
+  m_RenderDataMap: {}
+  m_Tag: Quest
+  m_IsVariant: 0
+  m_Guid: e9739bd9ff17111429016e59eadfab98

@@ -1,0 +1,14 @@
+# Hình, âm thanh, font: nhị phân (không so sánh / gộp theo dòng)
+*.png binary
+*.psd binary
+*.aseprite binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.zip binary
+# File YAML của Unity: gộp bằng UnityYAMLMerge nếu đã cấu hình
+*.unity merge=unityyamlmerge
+*.prefab merge=unityyamlmerge
+*.asset merge=unityyamlmerge

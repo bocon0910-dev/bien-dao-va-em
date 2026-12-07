@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0f01ea1c09ede4d8631e930aae7817, type: 3}
+  m_Name: Kind0
+  m_EditorClassIdentifier: Assembly-CSharp::Beach.PredatorArtAsset
+  swim:
+  - {fileID: 709944810942494579, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: 5311893799301506570, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: -835178845309408416, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: 3019026990962962073, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: -6733654704170186131, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: 7125213762018936199, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: 2872359604137211683, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: -5883974075821289703, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: -256831985026723377, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: 1858669832559871973, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: -8828571607803048862, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: 3224212079787389665, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  surf:
+  - {fileID: -1585775913164378524, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: -3479910070703671666, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: -6723216802741185, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: -851896410278432926, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: -3036646593482352235, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: 889227038126594131, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  bite:
+  - {fileID: -3202609176664791114, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: 4218697022025351718, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  biteLow:
+  - {fileID: 6300336538638558421, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: -7859141362541480064, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  carcass:
+  - {fileID: -1756874489389514976, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: 1083139480915625224, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  - {fileID: 3433595945743363426, guid: d391ffecce724bd4481394a6afdc496c, type: 3}
+  breach: []
+  harpoonFly: []
+  harpoonStuck: []
+  hpBar: []
+  arrows: []
+  ropeDot: {fileID: 0}
+  buoyBody: []
+  buoyLamp: []
+  buoyLightCookie: {fileID: 0}

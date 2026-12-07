@@ -1,0 +1,665 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c43c61b76e86d74ba2440ba586bf8b5, type: 3}
+  m_Name: FishSprites
+  m_EditorClassIdentifier: Assembly-CSharp::Beach.Fishing.FishSpriteAsset
+  species:
+  - name: "C\xE1 N\u1EE5c"
+    lengths: 0e0000001000000012000000
+    body:
+    - {fileID: -9138251843269424496, guid: ed6af88946d19b64a8d917988859a2c9, type: 3}
+    - {fileID: 5715589605162752183, guid: ed6af88946d19b64a8d917988859a2c9, type: 3}
+    - {fileID: -6786657334201432498, guid: ed6af88946d19b64a8d917988859a2c9, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 H\u1ED3ng"
+    lengths: 120000001600000019000000
+    body:
+    - {fileID: -6650075006214382769, guid: ac717d5bddf538e48aaa7b2d7afc2d3f, type: 3}
+    - {fileID: -7947622407585979028, guid: ac717d5bddf538e48aaa7b2d7afc2d3f, type: 3}
+    - {fileID: 6909986529688881232, guid: ac717d5bddf538e48aaa7b2d7afc2d3f, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "M\u1EF1c \u1ED0ng"
+    lengths: 0e0000001200000015000000
+    body:
+    - {fileID: -5228379287104837266, guid: cadc81fccbed24c4a9877e8aef9da3c2, type: 3}
+    - {fileID: 5973701548247606493, guid: cadc81fccbed24c4a9877e8aef9da3c2, type: 3}
+    - {fileID: -8856702180199231625, guid: cadc81fccbed24c4a9877e8aef9da3c2, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 M\xFA Ch\u1EA5m"
+    lengths: 13000000190000001d000000
+    body:
+    - {fileID: -6363861508185325832, guid: 720bf147e136adb4fb60115486985068, type: 3}
+    - {fileID: -111482849492283768, guid: 720bf147e136adb4fb60115486985068, type: 3}
+    - {fileID: 8389148346831233617, guid: 720bf147e136adb4fb60115486985068, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 Ng\u1EEB V\xE2y V\xE0ng"
+    lengths: 1b0000002100000027000000
+    body:
+    - {fileID: -2980656203170864226, guid: 440753242f0356747ba50f7fee91e557, type: 3}
+    - {fileID: 7397962139315181188, guid: 440753242f0356747ba50f7fee91e557, type: 3}
+    - {fileID: -8645081696033552070, guid: 440753242f0356747ba50f7fee91e557, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 \u0110\xE8n L\u1ED3ng"
+    lengths: 100000001400000017000000
+    body:
+    - {fileID: -5865539398822141020, guid: 63dec7aa9ac33934b8103bc6c7831f3a, type: 3}
+    - {fileID: 4066833857989565692, guid: 63dec7aa9ac33934b8103bc6c7831f3a, type: 3}
+    - {fileID: 3354555587068739921, guid: 63dec7aa9ac33934b8103bc6c7831f3a, type: 3}
+    glow:
+    - {fileID: 967603321, guid: 63dec7aa9ac33934b8103bc6c7831f3a, type: 3}
+    - {fileID: 958644318, guid: 63dec7aa9ac33934b8103bc6c7831f3a, type: 3}
+    - {fileID: 823731821, guid: 63dec7aa9ac33934b8103bc6c7831f3a, type: 3}
+  - name: "C\xE1 Ki\u1EBFm"
+    lengths: 280000003000000037000000
+    body:
+    - {fileID: -934196843085510681, guid: b20e84040ded964479277bcb244881a2, type: 3}
+    - {fileID: -1287955294456518937, guid: b20e84040ded964479277bcb244881a2, type: 3}
+    - {fileID: -7421556736862741288, guid: b20e84040ded964479277bcb244881a2, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 \u0110u\u1ED1i Manta"
+    lengths: 37000000420000004b000000
+    body:
+    - {fileID: 764814487652681712, guid: c98cad4b55c042b4e9dfda730a89171e, type: 3}
+    - {fileID: 7965699933115215827, guid: c98cad4b55c042b4e9dfda730a89171e, type: 3}
+    - {fileID: -9102593735337596009, guid: c98cad4b55c042b4e9dfda730a89171e, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 M\u1EADp H\u1ED5"
+    lengths: 320000003b00000042000000
+    body:
+    - {fileID: -5934157517366723060, guid: f68f84e911cc9ba4bae4f6a35c870fbb, type: 3}
+    - {fileID: -5854032460111885910, guid: f68f84e911cc9ba4bae4f6a35c870fbb, type: 3}
+    - {fileID: -5527995017965958614, guid: f68f84e911cc9ba4bae4f6a35c870fbb, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 M\u1EADp Th\u01B0\u1EDDng"
+    lengths: 280000002e00000032000000
+    body:
+    - {fileID: -9089950377375702376, guid: f8919548c6fc298479497c461057e662, type: 3}
+    - {fileID: -2153419269951163287, guid: f8919548c6fc298479497c461057e662, type: 3}
+    - {fileID: 7997825762734748071, guid: f8919548c6fc298479497c461057e662, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 M\u1EADp \u0110\u1EA7u B\xFAa"
+    lengths: 320000003900000040000000
+    body:
+    - {fileID: 1227593841245839140, guid: cb6ed010d548a284a94bc828cb151feb, type: 3}
+    - {fileID: 5987196264206426308, guid: cb6ed010d548a284a94bc828cb151feb, type: 3}
+    - {fileID: -9052794139000404721, guid: cb6ed010d548a284a94bc828cb151feb, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 M\u1EADp Tr\u1EAFng L\u1EDBn"
+    lengths: 3e000000450000004b000000
+    body:
+    - {fileID: -6392877332213310305, guid: 22fd4d1341590c44d87e83c5d7362edc, type: 3}
+    - {fileID: 6918199772476023941, guid: 22fd4d1341590c44d87e83c5d7362edc, type: 3}
+    - {fileID: -7489202744403907904, guid: 22fd4d1341590c44d87e83c5d7362edc, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 Thu"
+    lengths: 160000001b00000020000000
+    body:
+    - {fileID: -4649757165376710804, guid: cce33cd236408b44ba9e266ea3711f28, type: 3}
+    - {fileID: -8230432032892228406, guid: cce33cd236408b44ba9e266ea3711f28, type: 3}
+    - {fileID: -1036624639354993798, guid: cce33cd236408b44ba9e266ea3711f28, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 Chu\u1ED3n"
+    lengths: 100000001300000016000000
+    body:
+    - {fileID: 1447024251685867396, guid: 6e72fa9b1663b644cb4ece29ffc8b023, type: 3}
+    - {fileID: -6443122933693419570, guid: 6e72fa9b1663b644cb4ece29ffc8b023, type: 3}
+    - {fileID: -2504091433652890606, guid: 6e72fa9b1663b644cb4ece29ffc8b023, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 N\u1EE5c Heo"
+    lengths: 1b0000002200000028000000
+    body:
+    - {fileID: -6091719736497759059, guid: 2876eda4e7acd654cbd691e94be4e7ec, type: 3}
+    - {fileID: -7084877783471581596, guid: 2876eda4e7acd654cbd691e94be4e7ec, type: 3}
+    - {fileID: 5660605159635471724, guid: 2876eda4e7acd654cbd691e94be4e7ec, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "M\u1EF1c Nang"
+    lengths: 0e0000001300000016000000
+    body:
+    - {fileID: -182111409887406634, guid: a53a93e1a6d6492489c1fa9b9f22071a, type: 3}
+    - {fileID: 7187949803034054543, guid: a53a93e1a6d6492489c1fa9b9f22071a, type: 3}
+    - {fileID: -7889179765419917527, guid: a53a93e1a6d6492489c1fa9b9f22071a, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 H\u1ED1"
+    lengths: 1e000000270000002e000000
+    body:
+    - {fileID: -5907792492709149139, guid: d49b6fd772f34b34db7315c8bf7c7ac4, type: 3}
+    - {fileID: 2396380353321510777, guid: d49b6fd772f34b34db7315c8bf7c7ac4, type: 3}
+    - {fileID: -3441181216866217885, guid: d49b6fd772f34b34db7315c8bf7c7ac4, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 C\u1EDD"
+    lengths: 2b0000003200000038000000
+    body:
+    - {fileID: 1459072256071664300, guid: c308a6272dd093a4eb09b146f386d000, type: 3}
+    - {fileID: 3740825107504715049, guid: c308a6272dd093a4eb09b146f386d000, type: 3}
+    - {fileID: 9091985733164271164, guid: c308a6272dd093a4eb09b146f386d000, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 M\u1EB7t Tr\u0103ng"
+    lengths: 280000003000000037000000
+    body:
+    - {fileID: 7484556838354183622, guid: 13604036073824c499db598bcbb0eb81, type: 3}
+    - {fileID: 8582809755984321258, guid: 13604036073824c499db598bcbb0eb81, type: 3}
+    - {fileID: -3409661685642865013, guid: 13604036073824c499db598bcbb0eb81, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 Ng\u1EEB \u0110\u1EA1i D\u01B0\u01A1ng"
+    lengths: 2e0000003400000039000000
+    body:
+    - {fileID: -6846770603706738459, guid: f20c11e60f78eeb44984e0fab8877427, type: 3}
+    - {fileID: -1184732392913830834, guid: f20c11e60f78eeb44984e0fab8877427, type: 3}
+    - {fileID: 7728256730344900826, guid: f20c11e60f78eeb44984e0fab8877427, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 R\xECu B\u1EA1c"
+    lengths: 0a0000000b0000000d000000
+    body:
+    - {fileID: -252087949262629610, guid: 40b7f9b839f33b041ade7afde8917edc, type: 3}
+    - {fileID: -6103214738706416510, guid: 40b7f9b839f33b041ade7afde8917edc, type: 3}
+    - {fileID: -7019388377967945349, guid: 40b7f9b839f33b041ade7afde8917edc, type: 3}
+    glow:
+    - {fileID: -1599976010, guid: 40b7f9b839f33b041ade7afde8917edc, type: 3}
+    - {fileID: -930667412, guid: 40b7f9b839f33b041ade7afde8917edc, type: 3}
+    - {fileID: -1951713638, guid: 40b7f9b839f33b041ade7afde8917edc, type: 3}
+  - name: "C\xE1 R\u0103ng Nanh"
+    lengths: 0d0000000e0000000f000000
+    body:
+    - {fileID: -4091366638276511604, guid: cb3e6cbedf4a5b9419cd896c888619be, type: 3}
+    - {fileID: -2562628922616231109, guid: cb3e6cbedf4a5b9419cd896c888619be, type: 3}
+    - {fileID: -4871659269175797663, guid: cb3e6cbedf4a5b9419cd896c888619be, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 R\u1EAFn V\u1EF1c"
+    lengths: 100000001300000015000000
+    body:
+    - {fileID: 4372199885064169506, guid: d865fe653006da3418103da54a372413, type: 3}
+    - {fileID: -4556400754518566694, guid: d865fe653006da3418103da54a372413, type: 3}
+    - {fileID: 3954120566857796025, guid: d865fe653006da3418103da54a372413, type: 3}
+    glow:
+    - {fileID: -1326123650, guid: d865fe653006da3418103da54a372413, type: 3}
+    - {fileID: 128726601, guid: d865fe653006da3418103da54a372413, type: 3}
+    - {fileID: -891603012, guid: d865fe653006da3418103da54a372413, type: 3}
+  - name: "C\xE1 Ch\xECnh Mi\u1EC7ng T\xFAi"
+    lengths: 1b0000001e00000021000000
+    body:
+    - {fileID: -5051270414601898861, guid: 8e23cc6b7e7521e4a9425eeb486cea39, type: 3}
+    - {fileID: 601675324634798785, guid: 8e23cc6b7e7521e4a9425eeb486cea39, type: 3}
+    - {fileID: -6712399523435648883, guid: 8e23cc6b7e7521e4a9425eeb486cea39, type: 3}
+    glow:
+    - {fileID: 1590107423, guid: 8e23cc6b7e7521e4a9425eeb486cea39, type: 3}
+    - {fileID: -907352845, guid: 8e23cc6b7e7521e4a9425eeb486cea39, type: 3}
+    - {fileID: 1652098081, guid: 8e23cc6b7e7521e4a9425eeb486cea39, type: 3}
+  - name: "C\xE1 M\u1EAFt Th\xF9ng"
+    lengths: 0c0000000d0000000e000000
+    body:
+    - {fileID: 4033254201589131185, guid: 22c1d8b8d0704254abec8d053210242d, type: 3}
+    - {fileID: 9206856451967579243, guid: 22c1d8b8d0704254abec8d053210242d, type: 3}
+    - {fileID: -1984251082286183908, guid: 22c1d8b8d0704254abec8d053210242d, type: 3}
+    glow:
+    - {fileID: -1396168946, guid: 22c1d8b8d0704254abec8d053210242d, type: 3}
+    - {fileID: 1346828769, guid: 22c1d8b8d0704254abec8d053210242d, type: 3}
+    - {fileID: 196334619, guid: 22c1d8b8d0704254abec8d053210242d, type: 3}
+  - name: "B\u1EA1ch Tu\u1ED9c Tai Voi"
+    lengths: 100000001200000013000000
+    body:
+    - {fileID: -282228336237399559, guid: c769e88fb460a2145bd9523ecb51cf48, type: 3}
+    - {fileID: 8865059936233711085, guid: c769e88fb460a2145bd9523ecb51cf48, type: 3}
+    - {fileID: 855533881128399285, guid: c769e88fb460a2145bd9523ecb51cf48, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 M\xE1i Ch\xE8o"
+    lengths: 370000004800000050000000
+    body:
+    - {fileID: -2979631864921634893, guid: b2409c22803d0ef4a848d6f7181fa237, type: 3}
+    - {fileID: 3910449803630603358, guid: b2409c22803d0ef4a848d6f7181fa237, type: 3}
+    - {fileID: -7089358941336821449, guid: b2409c22803d0ef4a848d6f7181fa237, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 M\u1EADp Y\xEAu Tinh"
+    lengths: 32000000380000003d000000
+    body:
+    - {fileID: 7638331101777377336, guid: 913ab94d53e3ac34a8b5ddb982d06d0a, type: 3}
+    - {fileID: -4296943049490703975, guid: 913ab94d53e3ac34a8b5ddb982d06d0a, type: 3}
+    - {fileID: 180233622781119109, guid: 913ab94d53e3ac34a8b5ddb982d06d0a, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "M\u1EF1c Kh\u1ED5ng L\u1ED3"
+    lengths: 4b0000005000000050000000
+    body:
+    - {fileID: -6277182721525413394, guid: 04dba22f688edeb45b67976586bc4d1b, type: 3}
+    - {fileID: 5951376998216965632, guid: 04dba22f688edeb45b67976586bc4d1b, type: 3}
+    - {fileID: -3956264033703910815, guid: 04dba22f688edeb45b67976586bc4d1b, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "S\u1EE9a L\u1EEDa"
+    lengths: 0c0000001200000016000000
+    body:
+    - {fileID: 2636004391496485066, guid: 5b91afc16d68c354581e86627f325d75, type: 3}
+    - {fileID: -3173583376097796161, guid: 5b91afc16d68c354581e86627f325d75, type: 3}
+    - {fileID: -8719763540747024317, guid: 5b91afc16d68c354581e86627f325d75, type: 3}
+    glow:
+    - {fileID: 723431986, guid: 5b91afc16d68c354581e86627f325d75, type: 3}
+    - {fileID: -729732665, guid: 5b91afc16d68c354581e86627f325d75, type: 3}
+    - {fileID: -920393531, guid: 5b91afc16d68c354581e86627f325d75, type: 3}
+  - name: "C\xE1 \u1ED0c V\u1EF1c Th\u1EB3m"
+    lengths: 0e0000001100000013000000
+    body:
+    - {fileID: -2405191037441042441, guid: 0588024599f70e84ea2e02a01ce712c5, type: 3}
+    - {fileID: 2333580249660095237, guid: 0588024599f70e84ea2e02a01ce712c5, type: 3}
+    - {fileID: -2504426311007544458, guid: 0588024599f70e84ea2e02a01ce712c5, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 Ba Ch\xE2n"
+    lengths: 120000001400000016000000
+    body:
+    - {fileID: 706939557098384576, guid: d2ec4d6163a7eca498e1fac21fb4c9d2, type: 3}
+    - {fileID: 5084167548161537501, guid: d2ec4d6163a7eca498e1fac21fb4c9d2, type: 3}
+    - {fileID: -1995500467184962530, guid: d2ec4d6163a7eca498e1fac21fb4c9d2, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "M\u1EF1c Ma C\xE0 R\u1ED3ng"
+    lengths: 0e0000001100000013000000
+    body:
+    - {fileID: -2030613567887465249, guid: ded57b0f816545544b157d2222b0f349, type: 3}
+    - {fileID: -6652430631946646287, guid: ded57b0f816545544b157d2222b0f349, type: 3}
+    - {fileID: 7889764142002092811, guid: ded57b0f816545544b157d2222b0f349, type: 3}
+    glow:
+    - {fileID: -1670624038, guid: ded57b0f816545544b157d2222b0f349, type: 3}
+    - {fileID: 1537070777, guid: ded57b0f816545544b157d2222b0f349, type: 3}
+    - {fileID: 1121341675, guid: ded57b0f816545544b157d2222b0f349, type: 3}
+  - name: "C\xE1 R\u1ED3ng \u0110en"
+    lengths: 130000001500000017000000
+    body:
+    - {fileID: 4600445668791690782, guid: c97e49f2053840b47b3536ea74373305, type: 3}
+    - {fileID: -2931620062456697759, guid: c97e49f2053840b47b3536ea74373305, type: 3}
+    - {fileID: -5550755214588996271, guid: c97e49f2053840b47b3536ea74373305, type: 3}
+    glow:
+    - {fileID: -359930465, guid: c97e49f2053840b47b3536ea74373305, type: 3}
+    - {fileID: 1951789374, guid: c97e49f2053840b47b3536ea74373305, type: 3}
+    - {fileID: -1163746475, guid: c97e49f2053840b47b3536ea74373305, type: 3}
+  - name: "C\xE1 V\xE2y Tay"
+    lengths: 24000000290000002e000000
+    body:
+    - {fileID: 8330321744847870245, guid: 589cf33a936e30f498f886ba267736c1, type: 3}
+    - {fileID: 3199636790954530160, guid: 589cf33a936e30f498f886ba267736c1, type: 3}
+    - {fileID: 6206123925574365649, guid: 589cf33a936e30f498f886ba267736c1, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 C\xE2u Kh\u1ED5ng L\u1ED3"
+    lengths: 1b0000002000000024000000
+    body:
+    - {fileID: 6641444624629335615, guid: ed6527494ccee78499b516d3b0d2e409, type: 3}
+    - {fileID: -8441624008520016909, guid: ed6527494ccee78499b516d3b0d2e409, type: 3}
+    - {fileID: -8196264696510671019, guid: ed6527494ccee78499b516d3b0d2e409, type: 3}
+    glow:
+    - {fileID: -2162819980067964043, guid: ed6527494ccee78499b516d3b0d2e409, type: 3}
+    - {fileID: -4783088648371337243, guid: ed6527494ccee78499b516d3b0d2e409, type: 3}
+    - {fileID: 5836629271259399989, guid: ed6527494ccee78499b516d3b0d2e409, type: 3}
+  - name: "C\xE1 M\u1EADp Ng\u1EE7"
+    lengths: 3e000000460000004d000000
+    body:
+    - {fileID: -6936327207145565269, guid: bd38f03e42cef054db4f09e01356df5e, type: 3}
+    - {fileID: 3548695480820110674, guid: bd38f03e42cef054db4f09e01356df5e, type: 3}
+    - {fileID: -2362758603811178282, guid: bd38f03e42cef054db4f09e01356df5e, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "Th\u1EE7y Qu\xE1i V\u1EF1c Th\u1EB3m"
+    lengths: 500000005000000050000000
+    body:
+    - {fileID: -4960772858655009649, guid: 89f95cf8e87edcc479cd1f601efc8421, type: 3}
+    - {fileID: -4700137157142011477, guid: 89f95cf8e87edcc479cd1f601efc8421, type: 3}
+    - {fileID: -8812187931864006984, guid: 89f95cf8e87edcc479cd1f601efc8421, type: 3}
+    glow:
+    - {fileID: 969501274, guid: 89f95cf8e87edcc479cd1f601efc8421, type: 3}
+    - {fileID: 516466406, guid: 89f95cf8e87edcc479cd1f601efc8421, type: 3}
+    - {fileID: -2090616970, guid: 89f95cf8e87edcc479cd1f601efc8421, type: 3}
+  - name: "C\xE1 H\u1ED3i B\u1EAFc C\u1EF1c"
+    lengths: 10000000170000001c000000
+    body:
+    - {fileID: 636513168797377369, guid: d21acd8762005b348ba4e5dc1ec01870, type: 3}
+    - {fileID: 4054618429922177549, guid: d21acd8762005b348ba4e5dc1ec01870, type: 3}
+    - {fileID: -1583055422240293821, guid: d21acd8762005b348ba4e5dc1ec01870, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 Tr\u1EAFng H\u1ED3"
+    lengths: 0e0000001300000017000000
+    body:
+    - {fileID: 2893832983738558066, guid: 1736e0cacd63b72478bfc865f63655dd, type: 3}
+    - {fileID: 3513653788942537512, guid: 1736e0cacd63b72478bfc865f63655dd, type: 3}
+    - {fileID: -4351525250438164297, guid: 1736e0cacd63b72478bfc865f63655dd, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 R\xF4 Ph\u01B0\u01A1ng B\u1EAFc"
+    lengths: 0e0000001300000017000000
+    body:
+    - {fileID: 5874470845609949366, guid: 43c24d5675351dc488c24c604019ae9d, type: 3}
+    - {fileID: 426845875744473854, guid: 43c24d5675351dc488c24c604019ae9d, type: 3}
+    - {fileID: -2075927755115315404, guid: 43c24d5675351dc488c24c604019ae9d, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 Ch\xF3 Ph\u01B0\u01A1ng B\u1EAFc"
+    lengths: 180000002000000026000000
+    body:
+    - {fileID: -6336273848077397727, guid: 748d32e17cb978c4a80c0b28edbec690, type: 3}
+    - {fileID: 8563418005494104205, guid: 748d32e17cb978c4a80c0b28edbec690, type: 3}
+    - {fileID: 7054874201877072922, guid: 748d32e17cb978c4a80c0b28edbec690, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 H\u1ED3i Taimen"
+    lengths: 21000000280000002e000000
+    body:
+    - {fileID: -3342825310923066560, guid: 3d5cd0ec2e2388847abdd5047254c5a3, type: 3}
+    - {fileID: -1625054875445131066, guid: 3d5cd0ec2e2388847abdd5047254c5a3, type: 3}
+    - {fileID: 9095269012527895939, guid: 3d5cd0ec2e2388847abdd5047254c5a3, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "Th\u1EE7y Linh N\xF8kken"
+    lengths: 240000002d00000033000000
+    body:
+    - {fileID: -1833201479728685566, guid: 0d383836e62a6154a8e11d9e13925714, type: 3}
+    - {fileID: 8651066070380068219, guid: 0d383836e62a6154a8e11d9e13925714, type: 3}
+    - {fileID: -1817661363010573047, guid: 0d383836e62a6154a8e11d9e13925714, type: 3}
+    glow:
+    - {fileID: 1142427792, guid: 0d383836e62a6154a8e11d9e13925714, type: 3}
+    - {fileID: -653780537, guid: 0d383836e62a6154a8e11d9e13925714, type: 3}
+    - {fileID: 1414036523, guid: 0d383836e62a6154a8e11d9e13925714, type: 3}
+  - name: "C\xE1 Tuy\u1EBFt B\u1EAFc C\u1EF1c"
+    lengths: 0e0000001300000016000000
+    body:
+    - {fileID: -7771283184206639853, guid: fcf1225843833734dbff77f2a7bfe211, type: 3}
+    - {fileID: -2225791735709145317, guid: fcf1225843833734dbff77f2a7bfe211, type: 3}
+    - {fileID: -6154760077043692825, guid: fcf1225843833734dbff77f2a7bfe211, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 Tr\u1EE9ng"
+    lengths: 0c0000000f00000011000000
+    body:
+    - {fileID: -5232955595016461621, guid: a50d9ba93a5379b47a988343fe3a5924, type: 3}
+    - {fileID: -8162080290562139801, guid: a50d9ba93a5379b47a988343fe3a5924, type: 3}
+    - {fileID: -3831954006602943272, guid: a50d9ba93a5379b47a988343fe3a5924, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 R\xF4 \u0110\u1ECF Na Uy"
+    lengths: 12000000170000001b000000
+    body:
+    - {fileID: 4210771359226793989, guid: 1be8a29098aed4440aa2e95164f3e37b, type: 3}
+    - {fileID: 6223169311280789939, guid: 1be8a29098aed4440aa2e95164f3e37b, type: 3}
+    - {fileID: -2893890170212791781, guid: 1be8a29098aed4440aa2e95164f3e37b, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 S\xF3i Bi\u1EC3n"
+    lengths: 1b0000002200000028000000
+    body:
+    - {fileID: 7627659351731620884, guid: fba335417095ed648a6d2e5d068f3c52, type: 3}
+    - {fileID: -4357085144043112264, guid: fba335417095ed648a6d2e5d068f3c52, type: 3}
+    - {fileID: -1669144697710232199, guid: fba335417095ed648a6d2e5d068f3c52, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 B\u01A1n L\u01B0\u1EE1i Ng\u1EF1a"
+    lengths: 210000002b00000033000000
+    body:
+    - {fileID: -8102201807723749694, guid: d05616125abb1e24b8fd12093337e196, type: 3}
+    - {fileID: 8825789317711488891, guid: d05616125abb1e24b8fd12093337e196, type: 3}
+    - {fileID: -2583822553679204783, guid: d05616125abb1e24b8fd12093337e196, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "Th\u1EE7y Qu\xE1i Hafgufa"
+    lengths: 4b0000005000000050000000
+    body:
+    - {fileID: 8979798773030829156, guid: e544ce36081d61648bba2b0364b98f74, type: 3}
+    - {fileID: 6341683448895726743, guid: e544ce36081d61648bba2b0364b98f74, type: 3}
+    - {fileID: 8060053628731942506, guid: e544ce36081d61648bba2b0364b98f74, type: 3}
+    glow:
+    - {fileID: 1975051025, guid: e544ce36081d61648bba2b0364b98f74, type: 3}
+    - {fileID: 1834982434, guid: e544ce36081d61648bba2b0364b98f74, type: 3}
+    - {fileID: 1678762890, guid: e544ce36081d61648bba2b0364b98f74, type: 3}
+  - name: "C\xE1 B\u0103ng M\xE1u Tr\u1EAFng"
+    lengths: 12000000170000001b000000
+    body:
+    - {fileID: -4801657936619444327, guid: 6c251a7720fc38442bfffc2f04e16ec2, type: 3}
+    - {fileID: -5344923834811734269, guid: 6c251a7720fc38442bfffc2f04e16ec2, type: 3}
+    - {fileID: 8905182786785513496, guid: 6c251a7720fc38442bfffc2f04e16ec2, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 B\u1EA1c Nam C\u1EF1c"
+    lengths: 0c0000000f00000012000000
+    body:
+    - {fileID: 5893036782680508693, guid: 97f646d8635884c4a9c5a6126d183d9a, type: 3}
+    - {fileID: 6632044867188308731, guid: 97f646d8635884c4a9c5a6126d183d9a, type: 3}
+    - {fileID: -2304650595629842812, guid: 97f646d8635884c4a9c5a6126d183d9a, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 Ch\xECnh B\u0103ng"
+    lengths: 100000001500000019000000
+    body:
+    - {fileID: -4520363720596242613, guid: 3d984cef545e6774f86f3a7a43ab2ff2, type: 3}
+    - {fileID: 255604797314015812, guid: 3d984cef545e6774f86f3a7a43ab2ff2, type: 3}
+    - {fileID: -8609646641522148812, guid: 3d984cef545e6774f86f3a7a43ab2ff2, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 Chu\u1ED9t B\u1EAFc C\u1EF1c"
+    lengths: 180000001e00000023000000
+    body:
+    - {fileID: -5320606581994732170, guid: facab54ed1e5071489d7ecf72e70d27a, type: 3}
+    - {fileID: 8254844514945628966, guid: facab54ed1e5071489d7ecf72e70d27a, type: 3}
+    - {fileID: -6038259078590635415, guid: facab54ed1e5071489d7ecf72e70d27a, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 R\u0103ng Nam C\u1EF1c"
+    lengths: 21000000280000002e000000
+    body:
+    - {fileID: -6370659189180798343, guid: 357546d8375be374b9e5162dbff61a37, type: 3}
+    - {fileID: -6952485182538512543, guid: 357546d8375be374b9e5162dbff61a37, type: 3}
+    - {fileID: 6646004802851292276, guid: 357546d8375be374b9e5162dbff61a37, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: Kraken
+    lengths: 450000005000000050000000
+    body:
+    - {fileID: 4027769095175634028, guid: 08be96c3f7ce3c24fac8565b5f96f0ab, type: 3}
+    - {fileID: -5293911996413027780, guid: 08be96c3f7ce3c24fac8565b5f96f0ab, type: 3}
+    - {fileID: 675071700193951101, guid: 08be96c3f7ce3c24fac8565b5f96f0ab, type: 3}
+    glow:
+    - {fileID: -412728524, guid: 08be96c3f7ce3c24fac8565b5f96f0ab, type: 3}
+    - {fileID: 142706642, guid: 08be96c3f7ce3c24fac8565b5f96f0ab, type: 3}
+    - {fileID: -513932741, guid: 08be96c3f7ce3c24fac8565b5f96f0ab, type: 3}
+  - name: "S\u1EE9a B\u1EDDm S\u01B0 T\u1EED"
+    lengths: 130000001d00000024000000
+    body:
+    - {fileID: -6725626189706105951, guid: e9416cd4c8a217c47bf17904f11b980e, type: 3}
+    - {fileID: -192600217957975569, guid: e9416cd4c8a217c47bf17904f11b980e, type: 3}
+    - {fileID: -7377562707162516830, guid: e9416cd4c8a217c47bf17904f11b980e, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 \u0110\xE8n Nam C\u1EF1c"
+    lengths: 0a0000000b0000000d000000
+    body:
+    - {fileID: -906596206473604099, guid: 7e7190ac5ee6e8641a74f57bb0060fbf, type: 3}
+    - {fileID: -5469777519387159932, guid: 7e7190ac5ee6e8641a74f57bb0060fbf, type: 3}
+    - {fileID: -7978583351581987335, guid: 7e7190ac5ee6e8641a74f57bb0060fbf, type: 3}
+    glow:
+    - {fileID: -844463872, guid: 7e7190ac5ee6e8641a74f57bb0060fbf, type: 3}
+    - {fileID: 863513562, guid: 7e7190ac5ee6e8641a74f57bb0060fbf, type: 3}
+    - {fileID: 484741251, guid: 7e7190ac5ee6e8641a74f57bb0060fbf, type: 3}
+  - name: "C\xE1 R\u1ED3ng B\u0103ng"
+    lengths: 100000001300000016000000
+    body:
+    - {fileID: 3790688880669674808, guid: 64f67cfab858f4b4cb75f98fb21bd295, type: 3}
+    - {fileID: 4411461897433292963, guid: 64f67cfab858f4b4cb75f98fb21bd295, type: 3}
+    - {fileID: 6317975417172770116, guid: 64f67cfab858f4b4cb75f98fb21bd295, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "B\u1EA1ch Tu\u1ED9c B\u0103ng"
+    lengths: 13000000170000001b000000
+    body:
+    - {fileID: 7689416781376352535, guid: 1b55ca119ad43be478585c9144dc4025, type: 3}
+    - {fileID: 8406222963652358504, guid: 1b55ca119ad43be478585c9144dc4025, type: 3}
+    - {fileID: 8778930181659940364, guid: 1b55ca119ad43be478585c9144dc4025, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "M\u1EF1c Kh\u1ED5ng L\u1ED3 Nam C\u1EF1c"
+    lengths: 450000005000000050000000
+    body:
+    - {fileID: 2056545942475311452, guid: c323f27d7c534a34c8140e80fc8e32ec, type: 3}
+    - {fileID: -2454441530968564097, guid: c323f27d7c534a34c8140e80fc8e32ec, type: 3}
+    - {fileID: -7858483469834928208, guid: c323f27d7c534a34c8140e80fc8e32ec, type: 3}
+    glow:
+    - {fileID: -1499267733, guid: c323f27d7c534a34c8140e80fc8e32ec, type: 3}
+    - {fileID: 2140775193, guid: c323f27d7c534a34c8140e80fc8e32ec, type: 3}
+    - {fileID: -2069137935, guid: c323f27d7c534a34c8140e80fc8e32ec, type: 3}
+  - name: "R\u1EAFn J\xF6rmungandr"
+    lengths: 500000005000000050000000
+    body:
+    - {fileID: -5481859175391452532, guid: edaee732c0c88594bbce6d2812b64eb9, type: 3}
+    - {fileID: 133909435427865147, guid: edaee732c0c88594bbce6d2812b64eb9, type: 3}
+    - {fileID: -2075366011171291259, guid: edaee732c0c88594bbce6d2812b64eb9, type: 3}
+    glow:
+    - {fileID: 42515829, guid: edaee732c0c88594bbce6d2812b64eb9, type: 3}
+    - {fileID: -85682841, guid: edaee732c0c88594bbce6d2812b64eb9, type: 3}
+    - {fileID: -1782596404, guid: edaee732c0c88594bbce6d2812b64eb9, type: 3}
+  - name: "H\u1EA3i C\u1EA9u B\xE1o"
+    lengths: 32000000370000003b000000
+    body:
+    - {fileID: -716883439895896155, guid: 80076f8d9b046c94ba8efb50253a92c3, type: 3}
+    - {fileID: 1391502611916344927, guid: 80076f8d9b046c94ba8efb50253a92c3, type: 3}
+    - {fileID: -7380660870768222151, guid: 80076f8d9b046c94ba8efb50253a92c3, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 M\u1EADp Greenland"
+    lengths: 3e000000460000004d000000
+    body:
+    - {fileID: 4519829025279273582, guid: 768144ef35e8ab74aaca084056d0f524, type: 3}
+    - {fileID: 8018930078101985523, guid: 768144ef35e8ab74aaca084056d0f524, type: 3}
+    - {fileID: 20905431473563209, guid: 768144ef35e8ab74aaca084056d0f524, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - name: "C\xE1 Voi S\xE1t Th\u1EE7"
+    lengths: 4b0000005000000050000000
+    body:
+    - {fileID: -2708558449237587759, guid: 9877cb9122618dc48af85f13519b5bdd, type: 3}
+    - {fileID: 1156464135836186141, guid: 9877cb9122618dc48af85f13519b5bdd, type: 3}
+    - {fileID: 6426141811629163761, guid: 9877cb9122618dc48af85f13519b5bdd, type: 3}
+    glow:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}

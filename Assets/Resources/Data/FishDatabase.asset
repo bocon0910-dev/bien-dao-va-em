@@ -1,0 +1,1051 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6e06ff6bbe541a0a55fd84fc8e7284e, type: 3}
+  m_Name: FishDatabase
+  m_EditorClassIdentifier: Assembly-CSharp:Beach.Data:FishDatabase
+  fish:
+  - name: "C\xE1 N\u1EE5c"
+    rarity: 0
+    zone: 0
+    weight: 40
+    minCm: 14
+    maxCm: 24
+    kgAtMax: 0.25
+    biteWindow: 1.3
+    minPrice: 8
+    pricePerKg: 40
+    strength: 20
+    giant: 0
+    huntPrice: 0
+    shape: 0
+    info: "\u0110\xE0n c\xE1 nh\u1ECF \xE1nh b\u1EA1c, quanh b\u1EBFn l\xFAc n\xE0o
+      c\u0169ng c\xF3."
+  - name: "C\xE1 H\u1ED3ng"
+    rarity: 1
+    zone: 0
+    weight: 22
+    minCm: 25
+    maxCm: 55
+    kgAtMax: 3
+    biteWindow: 1.2
+    minPrice: 20
+    pricePerKg: 25
+    strength: 32
+    giant: 0
+    huntPrice: 0
+    shape: 1
+    info: "M\xE0u \u0111\u1ECF h\u1ED3ng r\u1EF1c, th\u1ECBt ng\u1ECDt \u2013 m\xF3n
+      kho\xE1i kh\u1EA9u c\u1EE7a \xF4ng T\u01B0."
+  - name: "M\u1EF1c \u1ED0ng"
+    rarity: 1
+    zone: 0
+    weight: 18
+    minCm: 15
+    maxCm: 35
+    kgAtMax: 0.6
+    biteWindow: 1.2
+    minPrice: 25
+    pricePerKg: 60
+    strength: 28
+    giant: 0
+    huntPrice: 0
+    shape: 2
+    info: "B\u01A1i gi\u1EADt l\xF9i r\u1EA5t nhanh, phun m\u1EF1c khi ho\u1EA3ng."
+  - name: "C\xE1 M\xFA Ch\u1EA5m"
+    rarity: 2
+    zone: 0
+    weight: 11
+    minCm: 30
+    maxCm: 75
+    kgAtMax: 7.5
+    biteWindow: 1.1
+    minPrice: 60
+    pricePerKg: 30
+    strength: 45
+    giant: 0
+    huntPrice: 0
+    shape: 3
+    info: "N\u1EB1m r\xECnh d\u01B0\u1EDBi \u0111\xE1 ng\u1EA7m, \u0111\u1ED1m n\xE2u
+      nh\u01B0 da b\xE1o."
+  - name: "C\xE1 Ng\u1EEB V\xE2y V\xE0ng"
+    rarity: 3
+    zone: 0
+    weight: 7
+    minCm: 60
+    maxCm: 140
+    kgAtMax: 45
+    biteWindow: 1
+    minPrice: 150
+    pricePerKg: 12
+    strength: 65
+    giant: 0
+    huntPrice: 0
+    shape: 4
+    info: "V\xE2y v\xE0ng \xF3ng, b\u01A1i nhanh nh\u01B0 t\xEAn b\u1EAFn."
+  - name: "C\xE1 \u0110\xE8n L\u1ED3ng"
+    rarity: 4
+    zone: 0
+    weight: 2
+    minCm: 20
+    maxCm: 45
+    kgAtMax: 2.2
+    biteWindow: 0.9
+    minPrice: 500
+    pricePerKg: 200
+    strength: 85
+    giant: 0
+    huntPrice: 0
+    shape: 5
+    info: "Ng\u1ECDn \u0111\xE8n tr\xEAn \u0111\u1EA7u d\u1EE5 m\u1ED3i trong \u0111\xEAm
+      t\u1ED1i."
+  - name: "C\xE1 Ki\u1EBFm"
+    rarity: 2
+    zone: 0
+    weight: 6
+    minCm: 150
+    maxCm: 300
+    kgAtMax: 140
+    biteWindow: 1
+    minPrice: 300
+    pricePerKg: 6
+    strength: 55
+    giant: 1
+    huntPrice: 0
+    shape: 6
+    info: "M\u1ECF d\xE0i nh\u01B0 thanh ki\u1EBFm, qu\u1EABy m\u1ED9t c\xE1i l\xE0
+      \u0111\u1EE9t d\xE2y."
+  - name: "C\xE1 \u0110u\u1ED1i Manta"
+    rarity: 3
+    zone: 0
+    weight: 4
+    minCm: 300
+    maxCm: 600
+    kgAtMax: 500
+    biteWindow: 0.95
+    minPrice: 400
+    pricePerKg: 4
+    strength: 75
+    giant: 1
+    huntPrice: 0
+    shape: 7
+    info: "S\u1EA3i c\xE1nh r\u1ED9ng nh\u01B0 chi\u1EBFc thuy\u1EC1n, l\u01B0\u1EE3n
+      ch\u1EADm r\xE3i d\u01B0\u1EDBi tr\u0103ng."
+  - name: "C\xE1 M\u1EADp H\u1ED5"
+    rarity: 4
+    zone: 0
+    weight: 2.5
+    minCm: 250
+    maxCm: 450
+    kgAtMax: 650
+    biteWindow: 0.9
+    minPrice: 700
+    pricePerKg: 5
+    strength: 100
+    giant: 1
+    huntPrice: 0
+    shape: 8
+    info: "S\u1ECDc v\u1EB1n nh\u01B0 h\u1ED5, th\u1EE9 g\xEC c\u0169ng \u0111\u1EDBp."
+  - name: "C\xE1 M\u1EADp Th\u01B0\u1EDDng"
+    rarity: 2
+    zone: 1
+    weight: 0
+    minCm: 150
+    maxCm: 250
+    kgAtMax: 120
+    biteWindow: 1
+    minPrice: 0
+    pricePerKg: 0
+    strength: 0
+    giant: 1
+    huntPrice: 600
+    shape: 9
+    info: "K\u1EBB tu\u1EA7n tra bi\u1EC3n kh\u01A1i, ch\xF3p v\xE2y \u0111en. Ch\u1EC9
+      s\u0103n \u0111\u01B0\u1EE3c b\u1EB1ng lao."
+  - name: "C\xE1 M\u1EADp \u0110\u1EA7u B\xFAa"
+    rarity: 3
+    zone: 2
+    weight: 0
+    minCm: 250
+    maxCm: 420
+    kgAtMax: 380
+    biteWindow: 1
+    minPrice: 0
+    pricePerKg: 0
+    strength: 0
+    giant: 1
+    huntPrice: 1500
+    shape: 10
+    info: "\u0110\xF4i m\u1EAFt \u1EDF hai \u0111\u1EA7u c\xE1i b\xFAa nh\xECn th\u1EA5y
+      m\u1ECDi ph\xEDa. Ch\u1EC9 s\u0103n \u0111\u01B0\u1EE3c b\u1EB1ng lao."
+  - name: "C\xE1 M\u1EADp Tr\u1EAFng L\u1EDBn"
+    rarity: 4
+    zone: 3
+    weight: 0
+    minCm: 400
+    maxCm: 600
+    kgAtMax: 1500
+    biteWindow: 1
+    minPrice: 0
+    pricePerKg: 0
+    strength: 0
+    giant: 1
+    huntPrice: 4000
+    shape: 11
+    info: "Ch\xFAa t\u1EC3 \u0111\u1EA1i d\u01B0\u01A1ng, h\xE0m r\u0103ng c\u01B0a
+      \u0111\xE1ng s\u1EE3. Ch\u1EC9 s\u0103n \u0111\u01B0\u1EE3c b\u1EB1ng lao."
+  - name: "C\xE1 Thu"
+    rarity: 0
+    zone: 1
+    weight: 40
+    minCm: 40
+    maxCm: 90
+    kgAtMax: 6
+    biteWindow: 1.15
+    minPrice: 30
+    pricePerKg: 18
+    strength: 40
+    giant: 0
+    huntPrice: 0
+    shape: 12
+    info: "Th\xE2n s\u1ECDc r\u1EB1n ri, b\u01A1i th\xE0nh \u0111\xE0n l\u1EDBn ngo\xE0i
+      kh\u01A1i."
+  - name: "C\xE1 Chu\u1ED3n"
+    rarity: 0
+    zone: 1
+    weight: 30
+    minCm: 20
+    maxCm: 40
+    kgAtMax: 0.6
+    biteWindow: 1.1
+    minPrice: 35
+    pricePerKg: 70
+    strength: 36
+    giant: 0
+    huntPrice: 0
+    shape: 13
+    info: "X\xF2e v\xE2y nh\u01B0 c\xE1nh, l\u01B0\u1EDBt bay tr\xEAn m\u1EB7t s\xF3ng
+      c\u1EA3 ch\u1EE5c m\xE9t."
+  - name: "C\xE1 N\u1EE5c Heo"
+    rarity: 1
+    zone: 1
+    weight: 20
+    minCm: 60
+    maxCm: 150
+    kgAtMax: 25
+    biteWindow: 1.05
+    minPrice: 70
+    pricePerKg: 10
+    strength: 64
+    giant: 0
+    huntPrice: 0
+    shape: 14
+    info: "Tr\xE1n g\u1ED3, xanh v\xE0ng r\u1EF1c r\u1EE1, \u0111\u1ED5i m\xE0u khi
+      \u0111\u01B0\u1EE3c k\xE9o l\xEAn."
+  - name: "M\u1EF1c Nang"
+    rarity: 1
+    zone: 1
+    weight: 18
+    minCm: 15
+    maxCm: 40
+    kgAtMax: 3
+    biteWindow: 1.1
+    minPrice: 60
+    pricePerKg: 45
+    strength: 56
+    giant: 0
+    huntPrice: 0
+    shape: 15
+    info: "\u0110\u1ED5i m\xE0u da trong ch\u1EDBp m\u1EAFt, mai b\xEAn trong c\u1EE9ng
+      nh\u01B0 x\u01B0\u01A1ng."
+  - name: "C\xE1 H\u1ED1"
+    rarity: 2
+    zone: 1
+    weight: 10
+    minCm: 80
+    maxCm: 200
+    kgAtMax: 5
+    biteWindow: 1
+    minPrice: 140
+    pricePerKg: 35
+    strength: 90
+    giant: 0
+    huntPrice: 0
+    shape: 16
+    info: "D\xE0i nh\u01B0 d\u1EA3i l\u1EE5a b\u1EA1c, r\u0103ng nh\u1ECDn ho\u1EAFt."
+  - name: "C\xE1 C\u1EDD"
+    rarity: 2
+    zone: 1
+    weight: 7
+    minCm: 180
+    maxCm: 320
+    kgAtMax: 90
+    biteWindow: 0.95
+    minPrice: 550
+    pricePerKg: 9
+    strength: 110
+    giant: 1
+    huntPrice: 0
+    shape: 17
+    info: "V\xE2y l\u01B0ng nh\u01B0 c\xE1nh bu\u1ED3m, nhanh nh\u1EA5t \u0111\u1EA1i
+      d\u01B0\u01A1ng."
+  - name: "C\xE1 M\u1EB7t Tr\u0103ng"
+    rarity: 3
+    zone: 1
+    weight: 4
+    minCm: 150
+    maxCm: 300
+    kgAtMax: 1000
+    biteWindow: 0.95
+    minPrice: 900
+    pricePerKg: 2
+    strength: 140
+    giant: 1
+    huntPrice: 0
+    shape: 18
+    info: "Tr\xF2n nh\u01B0 c\xE1i m\xE2m, n\u1EB7ng c\u1EA3 t\u1EA5n m\xE0 hi\u1EC1n
+      kh\xF4."
+  - name: "C\xE1 Ng\u1EEB \u0110\u1EA1i D\u01B0\u01A1ng"
+    rarity: 4
+    zone: 1
+    weight: 2.5
+    minCm: 200
+    maxCm: 330
+    kgAtMax: 680
+    biteWindow: 0.9
+    minPrice: 1600
+    pricePerKg: 5
+    strength: 200
+    giant: 1
+    huntPrice: 0
+    shape: 19
+    info: "Vua c\u1EE7a c\xE1c lo\xE0i c\xE1 ng\u1EEB \u2013 m\u1ED9t con \u0111\u1ED5i
+      \u0111\u01B0\u1EE3c c\u1EA3 chi\u1EBFc thuy\u1EC1n."
+  - name: "C\xE1 R\xECu B\u1EA1c"
+    rarity: 0
+    zone: 2
+    weight: 38
+    minCm: 5
+    maxCm: 12
+    kgAtMax: 0.05
+    biteWindow: 1.05
+    minPrice: 70
+    pricePerKg: 300
+    strength: 72
+    giant: 0
+    huntPrice: 0
+    shape: 20
+    info: "Nh\u1ECF x\xEDu, m\u1ECFng nh\u01B0 l\u01B0\u1EE1i r\xECu, b\u1EE5ng ph\xE1t
+      s\xE1ng xanh."
+  - name: "C\xE1 R\u0103ng Nanh"
+    rarity: 0
+    zone: 2
+    weight: 32
+    minCm: 12
+    maxCm: 18
+    kgAtMax: 0.12
+    biteWindow: 1
+    minPrice: 80
+    pricePerKg: 250
+    strength: 80
+    giant: 0
+    huntPrice: 0
+    shape: 21
+    info: "R\u0103ng to nh\u1EA5t so v\u1EDBi th\xE2n trong m\u1ECDi lo\xE0i c\xE1."
+  - name: "C\xE1 R\u1EAFn V\u1EF1c"
+    rarity: 1
+    zone: 2
+    weight: 22
+    minCm: 20
+    maxCm: 35
+    kgAtMax: 0.3
+    biteWindow: 0.95
+    minPrice: 140
+    pricePerKg: 300
+    strength: 115
+    giant: 0
+    huntPrice: 0
+    shape: 22
+    info: "Nanh d\xE0i th\xF2 ra ngo\xE0i mi\u1EC7ng, \u0111\xE8n nh\u1ECF d\u1EE5
+      m\u1ED3i tr\xEAn l\u01B0ng."
+  - name: "C\xE1 Ch\xECnh Mi\u1EC7ng T\xFAi"
+    rarity: 1
+    zone: 2
+    weight: 18
+    minCm: 60
+    maxCm: 100
+    kgAtMax: 1.5
+    biteWindow: 0.95
+    minPrice: 180
+    pricePerKg: 100
+    strength: 128
+    giant: 0
+    huntPrice: 0
+    shape: 23
+    info: "C\xE1i mi\u1EC7ng nh\u01B0 c\xE1i t\xFAi nu\u1ED1t \u0111\u01B0\u1EE3c
+      con m\u1ED3i to h\u01A1n m\xECnh."
+  - name: "C\xE1 M\u1EAFt Th\xF9ng"
+    rarity: 2
+    zone: 2
+    weight: 10
+    minCm: 10
+    maxCm: 15
+    kgAtMax: 0.1
+    biteWindow: 0.9
+    minPrice: 450
+    pricePerKg: 1000
+    strength: 170
+    giant: 0
+    huntPrice: 0
+    shape: 24
+    info: "\u0110\u1EA7u trong su\u1ED1t nh\u01B0 v\xF2m k\xEDnh, m\u1EAFt xanh nh\xECn
+      ng\u01B0\u1EE3c l\xEAn tr\xEAn."
+  - name: "B\u1EA1ch Tu\u1ED9c Tai Voi"
+    rarity: 2
+    zone: 2
+    weight: 9
+    minCm: 20
+    maxCm: 30
+    kgAtMax: 0.8
+    biteWindow: 0.95
+    minPrice: 380
+    pricePerKg: 200
+    strength: 185
+    giant: 0
+    huntPrice: 0
+    shape: 25
+    info: "Hai c\xE1i 'tai' phe ph\u1EA9y nh\u01B0 ch\xFA voi con bi\u1EBFt b\u01A1i."
+  - name: "C\xE1 M\xE1i Ch\xE8o"
+    rarity: 3
+    zone: 2
+    weight: 4.5
+    minCm: 300
+    maxCm: 800
+    kgAtMax: 270
+    biteWindow: 0.9
+    minPrice: 1300
+    pricePerKg: 4
+    strength: 260
+    giant: 1
+    huntPrice: 0
+    shape: 26
+    info: "D\xE0i c\u1EA3 ch\u1EE5c m\xE9t, m\xE0o \u0111\u1ECF \u2013 ng\u01B0\u1EDDi
+      x\u01B0a t\u01B0\u1EDFng l\xE0 r\u1ED3ng bi\u1EC3n."
+  - name: "C\xE1 M\u1EADp Y\xEAu Tinh"
+    rarity: 3
+    zone: 2
+    weight: 3.5
+    minCm: 250
+    maxCm: 380
+    kgAtMax: 210
+    biteWindow: 0.9
+    minPrice: 1600
+    pricePerKg: 6
+    strength: 280
+    giant: 1
+    huntPrice: 0
+    shape: 27
+    info: "M\xF5m d\u1EB9t nh\u01B0 l\u01B0\u1EE1i dao, h\xE0m ph\xF3ng ra \u0111\u1EDBp
+      m\u1ED3i."
+  - name: "M\u1EF1c Kh\u1ED5ng L\u1ED3"
+    rarity: 4
+    zone: 2
+    weight: 2
+    minCm: 600
+    maxCm: 1300
+    kgAtMax: 275
+    biteWindow: 0.85
+    minPrice: 2800
+    pricePerKg: 8
+    strength: 400
+    giant: 1
+    huntPrice: 0
+    shape: 28
+    info: "M\u1EAFt to b\u1EB1ng c\xE1i \u0111\u0129a \u2013 qu\xE1i v\u1EADt trong
+      truy\u1EC7n th\u1EE7y th\u1EE7."
+  - name: "S\u1EE9a L\u1EEDa"
+    rarity: 0
+    zone: 3
+    weight: 36
+    minCm: 10
+    maxCm: 40
+    kgAtMax: 0.5
+    biteWindow: 1
+    minPrice: 130
+    pricePerKg: 200
+    strength: 145
+    giant: 0
+    huntPrice: 0
+    shape: 29
+    info: "Chu\xF4ng l\u1EEDa tr\xF4i d\u1EA1t, x\xFAc tu l\u1EA5p l\xE1nh nh\u01B0
+      than h\u1ED3ng."
+  - name: "C\xE1 \u1ED0c V\u1EF1c Th\u1EB3m"
+    rarity: 0
+    zone: 3
+    weight: 30
+    minCm: 15
+    maxCm: 30
+    kgAtMax: 0.2
+    biteWindow: 1
+    minPrice: 150
+    pricePerKg: 400
+    strength: 160
+    giant: 0
+    huntPrice: 0
+    shape: 30
+    info: "S\u1ED1ng \u1EDF n\u01A1i s\xE2u nh\u1EA5t \u0111\u1EA1i d\u01B0\u01A1ng,
+      m\u1EC1m nh\u01B0 th\u1EA1ch."
+  - name: "C\xE1 Ba Ch\xE2n"
+    rarity: 1
+    zone: 3
+    weight: 20
+    minCm: 25
+    maxCm: 40
+    kgAtMax: 0.6
+    biteWindow: 0.95
+    minPrice: 240
+    pricePerKg: 300
+    strength: 230
+    giant: 0
+    huntPrice: 0
+    shape: 31
+    info: "\u0110\u1EE9ng ch\u1EDD m\u1ED3i tr\xEAn ba chi\u1EBFc v\xE2y d\xE0i nh\u01B0
+      ch\xE2n ki\u1EC1ng."
+  - name: "M\u1EF1c Ma C\xE0 R\u1ED3ng"
+    rarity: 2
+    zone: 3
+    weight: 11
+    minCm: 15
+    maxCm: 30
+    kgAtMax: 0.45
+    biteWindow: 0.9
+    minPrice: 550
+    pricePerKg: 600
+    strength: 340
+    giant: 0
+    huntPrice: 0
+    shape: 32
+    info: "\xC1o cho\xE0ng \u0111\u1ECF th\u1EABm, l\u1ED9n ng\u01B0\u1EE3c ng\u01B0\u1EDDi
+      khi g\u1EB7p nguy."
+  - name: "C\xE1 R\u1ED3ng \u0110en"
+    rarity: 2
+    zone: 3
+    weight: 9
+    minCm: 30
+    maxCm: 45
+    kgAtMax: 0.3
+    biteWindow: 0.9
+    minPrice: 650
+    pricePerKg: 900
+    strength: 370
+    giant: 0
+    huntPrice: 0
+    shape: 33
+    info: "\u0110en tuy\u1EC1n, r\xE2u c\u1EB1m treo b\xF3ng \u0111\xE8n h\u1ED3ng."
+  - name: "C\xE1 V\xE2y Tay"
+    rarity: 3
+    zone: 3
+    weight: 5
+    minCm: 120
+    maxCm: 200
+    kgAtMax: 90
+    biteWindow: 0.85
+    minPrice: 1900
+    pricePerKg: 15
+    strength: 520
+    giant: 0
+    huntPrice: 0
+    shape: 34
+    info: "H\xF3a th\u1EA1ch s\u1ED1ng 400 tri\u1EC7u n\u0103m, v\xE2y nh\u01B0 nh\u1EEFng
+      b\xE0n tay."
+  - name: "C\xE1 C\xE2u Kh\u1ED5ng L\u1ED3"
+    rarity: 3
+    zone: 3
+    weight: 4
+    minCm: 60
+    maxCm: 120
+    kgAtMax: 50
+    biteWindow: 0.85
+    minPrice: 2100
+    pricePerKg: 30
+    strength: 560
+    giant: 0
+    huntPrice: 0
+    shape: 35
+    info: "Ng\u1ECDn \u0111\xE8n cam l\u1EDBn d\u1EABn l\u1ED1i con m\u1ED3i v\xE0o
+      h\xE0m r\u0103ng."
+  - name: "C\xE1 M\u1EADp Ng\u1EE7"
+    rarity: 4
+    zone: 3
+    weight: 1.3
+    minCm: 400
+    maxCm: 640
+    kgAtMax: 1000
+    biteWindow: 0.85
+    minPrice: 3200
+    pricePerKg: 4
+    strength: 720
+    giant: 1
+    huntPrice: 0
+    shape: 36
+    info: "C\xE1 m\u1EADp ng\u1EE7 Th\xE1i B\xECnh D\u01B0\u01A1ng, h\u1ECD h\xE0ng
+      c\xE1 m\u1EADp Greenland. L\u01A1 l\u1EEDng ng\u1EE7 \u1EDF v\u1EF1c s\xE2u."
+  - name: "Th\u1EE7y Qu\xE1i V\u1EF1c Th\u1EB3m"
+    rarity: 4
+    zone: 3
+    weight: 0.6
+    minCm: 800
+    maxCm: 1500
+    kgAtMax: 1500
+    biteWindow: 0.8
+    minPrice: 8000
+    pricePerKg: 6
+    strength: 800
+    giant: 1
+    huntPrice: 0
+    shape: 37
+    info: "Ch\u01B0a ai k\xE9o \u0111\u01B0\u1EE3c n\xF3 l\xEAn\u2026 cho t\u1EDBi
+      b\xE2y gi\u1EDD?"
+  - name: "C\xE1 H\u1ED3i B\u1EAFc C\u1EF1c"
+    rarity: 0
+    zone: 4
+    weight: 40
+    minCm: 20
+    maxCm: 70
+    kgAtMax: 4.5
+    biteWindow: 1.15
+    minPrice: 40
+    pricePerKg: 22
+    strength: 320
+    giant: 0
+    huntPrice: 0
+    shape: 38
+    info: "C\xE1 h\u1ED3i B\u1EAFc C\u1EF1c, s\u1ED1ng \u1EDF h\u1ED3 l\u1EA1nh nh\u1EA5t
+      Tr\xE1i \u0110\u1EA5t. B\u1EE5ng \u0111\u1ECF r\u1EF1c nh\u01B0 than h\u1ED3ng."
+  - name: "C\xE1 Tr\u1EAFng H\u1ED3"
+    rarity: 0
+    zone: 4
+    weight: 34
+    minCm: 15
+    maxCm: 45
+    kgAtMax: 1.2
+    biteWindow: 1.15
+    minPrice: 35
+    pricePerKg: 40
+    strength: 280
+    giant: 0
+    huntPrice: 0
+    shape: 39
+    info: "B\u1EA1c trong nh\u01B0 th\u1EE7y tinh, c\u1EA3 \u0111\xE0n l\u1EA5p l\xE1nh
+      d\u01B0\u1EDBi l\u1EDBp b\u0103ng."
+  - name: "C\xE1 R\xF4 Ph\u01B0\u01A1ng B\u1EAFc"
+    rarity: 1
+    zone: 4
+    weight: 22
+    minCm: 15
+    maxCm: 45
+    kgAtMax: 1.5
+    biteWindow: 1.1
+    minPrice: 60
+    pricePerKg: 45
+    strength: 450
+    giant: 0
+    huntPrice: 0
+    shape: 40
+    info: "S\u1ECDc \u0111en nh\u01B0 r\u1EB1n ri, v\xE2y l\u01B0ng \u0111\u1EA7y
+      gai nh\u1ECDn \u2013 c\u1EA7m c\u1EA9n th\u1EADn!"
+  - name: "C\xE1 Ch\xF3 Ph\u01B0\u01A1ng B\u1EAFc"
+    rarity: 2
+    zone: 4
+    weight: 10
+    minCm: 50
+    maxCm: 130
+    kgAtMax: 18
+    biteWindow: 1
+    minPrice: 180
+    pricePerKg: 18
+    strength: 690
+    giant: 0
+    huntPrice: 0
+    shape: 41
+    info: "K\u1EBB ph\u1EE5c k\xEDch c\u1EE7a h\u1ED3 ph\u01B0\u01A1ng B\u1EAFc,
+      mi\u1EC7ng nh\u01B0 m\u1ECF v\u1ECBt \u0111\u1EA7y r\u0103ng."
+  - name: "C\xE1 H\u1ED3i Taimen"
+    rarity: 3
+    zone: 4
+    weight: 4.5
+    minCm: 100
+    maxCm: 200
+    kgAtMax: 60
+    biteWindow: 0.92
+    minPrice: 900
+    pricePerKg: 10
+    strength: 1070
+    giant: 1
+    huntPrice: 0
+    shape: 42
+    info: "C\xE1 h\u1ED3i l\u1EDBn nh\u1EA5t th\u1EBF gi\u1EDBi, c\xF3 trong S\xE1ch
+      \u0110\u1ECF. N\u1EB7ng ngang m\u1ED9t ng\u01B0\u1EDDi l\u1EDBn."
+  - name: "Th\u1EE7y Linh N\xF8kken"
+    rarity: 4
+    zone: 4
+    weight: 1.5
+    minCm: 120
+    maxCm: 260
+    kgAtMax: 80
+    biteWindow: 0.85
+    minPrice: 3000
+    pricePerKg: 12
+    strength: 1600
+    giant: 1
+    huntPrice: 0
+    shape: 43
+    info: "Th\u1EE7y linh N\xF8kken trong truy\u1EC1n thuy\u1EBFt Na Uy, c\u1EA5t
+      ti\u1EBFng \u0111\xE0n d\u1EE5 ng\u01B0\u1EDDi xu\u1ED1ng h\u1ED3."
+  - name: "C\xE1 Tuy\u1EBFt B\u1EAFc C\u1EF1c"
+    rarity: 0
+    zone: 5
+    weight: 40
+    minCm: 15
+    maxCm: 40
+    kgAtMax: 0.4
+    biteWindow: 1.1
+    minPrice: 60
+    pricePerKg: 80
+    strength: 570
+    giant: 0
+    huntPrice: 0
+    shape: 44
+    info: "C\xE1 tuy\u1EBFt B\u1EAFc C\u1EF1c, s\u1ED1ng s\xE1t m\xE9p b\u0103ng.
+      M\xE1u c\xF3 ch\u1EA5t ch\u1ED1ng \u0111\xF4ng."
+  - name: "C\xE1 Tr\u1EE9ng"
+    rarity: 0
+    zone: 5
+    weight: 34
+    minCm: 10
+    maxCm: 22
+    kgAtMax: 0.06
+    biteWindow: 1.1
+    minPrice: 55
+    pricePerKg: 300
+    strength: 490
+    giant: 0
+    huntPrice: 0
+    shape: 45
+    info: "Nh\u1ECF m\xE0 quan tr\u1ECDng: c\u1EA3 v\xF9ng B\u1EAFc C\u1EF1c s\u1ED1ng
+      nh\u1EDD \u0111\xE0n c\xE1 tr\u1EE9ng."
+  - name: "C\xE1 R\xF4 \u0110\u1ECF Na Uy"
+    rarity: 1
+    zone: 5
+    weight: 20
+    minCm: 25
+    maxCm: 60
+    kgAtMax: 3
+    biteWindow: 1
+    minPrice: 140
+    pricePerKg: 40
+    strength: 860
+    giant: 0
+    huntPrice: 0
+    shape: 46
+    info: "\u0110\u1ECF nh\u01B0 san h\xF4, s\u1ED1ng h\u01A1n 70 n\u0103m. C\xF3
+      t\xEAn trong S\xE1ch \u0110\u1ECF."
+  - name: "C\xE1 S\xF3i Bi\u1EC3n"
+    rarity: 2
+    zone: 5
+    weight: 10
+    minCm: 60
+    maxCm: 150
+    kgAtMax: 18
+    biteWindow: 0.95
+    minPrice: 400
+    pricePerKg: 22
+    strength: 1380
+    giant: 0
+    huntPrice: 0
+    shape: 47
+    info: "H\xE0m r\u0103ng nghi\u1EC1n n\xE1t c\u1EA3 v\u1ECF cua. D\xE2n ch\xE0i
+      g\u1ECDi l\xE0 c\xE1 s\xF3i."
+  - name: "C\xE1 B\u01A1n L\u01B0\u1EE1i Ng\u1EF1a"
+    rarity: 3
+    zone: 5
+    weight: 4
+    minCm: 100
+    maxCm: 260
+    kgAtMax: 300
+    biteWindow: 0.9
+    minPrice: 1500
+    pricePerKg: 5
+    strength: 2070
+    giant: 1
+    huntPrice: 0
+    shape: 48
+    info: "C\xE1 d\u1EB9t kh\u1ED5ng l\u1ED3, hai m\u1EAFt n\u1EB1m c\xF9ng m\u1ED9t
+      b\xEAn. C\xF3 t\xEAn trong S\xE1ch \u0110\u1ECF."
+  - name: "Th\u1EE7y Qu\xE1i Hafgufa"
+    rarity: 4
+    zone: 5
+    weight: 1
+    minCm: 600
+    maxCm: 1400
+    kgAtMax: 2000
+    biteWindow: 0.82
+    minPrice: 8000
+    pricePerKg: 2
+    strength: 3200
+    giant: 1
+    huntPrice: 0
+    shape: 49
+    info: "Hafgufa \u2013 th\u1EE7y qu\xE1i to nh\u01B0 h\xF2n \u0111\u1EA3o. Th\u1EE7y
+      th\u1EE7 Viking t\u1EEBng neo nh\u1EA7m thuy\u1EC1n l\xEAn l\u01B0ng n\xF3."
+  - name: "C\xE1 B\u0103ng M\xE1u Tr\u1EAFng"
+    rarity: 0
+    zone: 6
+    weight: 38
+    minCm: 25
+    maxCm: 60
+    kgAtMax: 1.5
+    biteWindow: 1
+    minPrice: 110
+    pricePerKg: 60
+    strength: 1160
+    giant: 0
+    huntPrice: 0
+    shape: 50
+    info: "C\xE1 b\u0103ng m\xE1u tr\u1EAFng: kh\xF4ng c\xF3 h\u1ED3ng c\u1EA7u,
+      th\xE2n trong nh\u01B0 th\u1EA1ch."
+  - name: "C\xE1 B\u1EA1c Nam C\u1EF1c"
+    rarity: 0
+    zone: 6
+    weight: 32
+    minCm: 10
+    maxCm: 25
+    kgAtMax: 0.08
+    biteWindow: 1.05
+    minPrice: 90
+    pricePerKg: 400
+    strength: 1020
+    giant: 0
+    huntPrice: 0
+    shape: 51
+    info: "C\xE1 b\u1EA1c Nam C\u1EF1c, b\u01A1i th\xE0nh \u0111\xE0n kh\u1ED5ng
+      l\u1ED3 d\u01B0\u1EDBi th\u1EC1m b\u0103ng."
+  - name: "C\xE1 Ch\xECnh B\u0103ng"
+    rarity: 1
+    zone: 6
+    weight: 20
+    minCm: 20
+    maxCm: 55
+    kgAtMax: 1
+    biteWindow: 1
+    minPrice: 200
+    pricePerKg: 120
+    strength: 1730
+    giant: 0
+    huntPrice: 0
+    shape: 52
+    info: "Th\xE2n nh\u01B0 l\u01B0\u01A1n, n\u1EB1m im d\u01B0\u1EDBi b\xF9n \u0111\xE1y
+      bi\u1EC3n l\u1EA1nh."
+  - name: "C\xE1 Chu\u1ED9t B\u1EAFc C\u1EF1c"
+    rarity: 2
+    zone: 6
+    weight: 10
+    minCm: 50
+    maxCm: 110
+    kgAtMax: 2.5
+    biteWindow: 0.9
+    minPrice: 600
+    pricePerKg: 150
+    strength: 2670
+    giant: 0
+    huntPrice: 0
+    shape: 53
+    info: "H\u1ECD h\xE0ng c\xE1 m\u1EADp c\u1ED5 \u0111\u1EA1i, m\u1EAFt xanh \xF3ng
+      \xE1nh, \u0111u\xF4i nh\u01B0 roi."
+  - name: "C\xE1 R\u0103ng Nam C\u1EF1c"
+    rarity: 3
+    zone: 6
+    weight: 4
+    minCm: 100
+    maxCm: 200
+    kgAtMax: 130
+    biteWindow: 0.88
+    minPrice: 2000
+    pricePerKg: 12
+    strength: 4090
+    giant: 1
+    huntPrice: 0
+    shape: 54
+    info: "C\xE1 r\u0103ng Nam C\u1EF1c s\u1ED1ng h\u01A1n 40 n\u0103m, m\xE1u c\xF3
+      ch\u1EA5t ch\u1ED1ng \u0111\xF4ng."
+  - name: Kraken
+    rarity: 4
+    zone: 6
+    weight: 1
+    minCm: 500
+    maxCm: 1200
+    kgAtMax: 900
+    biteWindow: 0.82
+    minPrice: 9000
+    pricePerKg: 6
+    strength: 6400
+    giant: 1
+    huntPrice: 0
+    shape: 55
+    info: "Kraken \u2013 qu\xE1i v\u1EADt Na Uy k\xE9o ch\xECm c\u1EA3 chi\u1EBFn
+      thuy\u1EC1n ch\u1EC9 b\u1EB1ng m\u1ED9t x\xFAc tu."
+  - name: "S\u1EE9a B\u1EDDm S\u01B0 T\u1EED"
+    rarity: 0
+    zone: 7
+    weight: 36
+    minCm: 30
+    maxCm: 120
+    kgAtMax: 3
+    biteWindow: 1
+    minPrice: 200
+    pricePerKg: 120
+    strength: 2400
+    giant: 0
+    huntPrice: 0
+    shape: 56
+    info: "S\u1EE9a b\u1EDDm s\u01B0 t\u1EED, lo\xE0i s\u1EE9a l\u1EDBn nh\u1EA5t
+      th\u1EBF gi\u1EDBi. X\xFAc tu d\xE0i h\u01A1n c\xE1 voi xanh."
+  - name: "C\xE1 \u0110\xE8n Nam C\u1EF1c"
+    rarity: 0
+    zone: 7
+    weight: 30
+    minCm: 5
+    maxCm: 12
+    kgAtMax: 0.03
+    biteWindow: 1
+    minPrice: 220
+    pricePerKg: 1500
+    strength: 2160
+    giant: 0
+    huntPrice: 0
+    shape: 57
+    info: "C\xE1 \u0111\xE8n Nam C\u1EF1c, hai h\xE0ng \u0111\xE8n xanh l\u01A1 s\xE1ng
+      l\u1EA5p l\xE1nh trong b\xF3ng t\u1ED1i."
+  - name: "C\xE1 R\u1ED3ng B\u0103ng"
+    rarity: 1
+    zone: 7
+    weight: 20
+    minCm: 20
+    maxCm: 40
+    kgAtMax: 0.4
+    biteWindow: 0.95
+    minPrice: 380
+    pricePerKg: 300
+    strength: 3520
+    giant: 0
+    huntPrice: 0
+    shape: 58
+    info: "C\xE1 r\u1ED3ng b\u0103ng m\xF5m nh\u1ECDn ho\u1EAFt, \u0111\xF4i m\u1EAFt
+      to nh\xECn r\xF5 trong b\xF3ng t\u1ED1i."
+  - name: "B\u1EA1ch Tu\u1ED9c B\u0103ng"
+    rarity: 2
+    zone: 7
+    weight: 10
+    minCm: 30
+    maxCm: 60
+    kgAtMax: 2
+    biteWindow: 0.9
+    minPrice: 900
+    pricePerKg: 250
+    strength: 5440
+    giant: 0
+    huntPrice: 0
+    shape: 59
+    info: "B\u1EA1ch tu\u1ED9c Nam C\u1EF1c, m\xE1u c\xF3 s\u1EAFc t\u1ED1 ri\xEAng
+      n\xEAn kh\xF4ng \u0111\xF4ng c\u1EE9ng."
+  - name: "M\u1EF1c Kh\u1ED5ng L\u1ED3 Nam C\u1EF1c"
+    rarity: 3
+    zone: 7
+    weight: 4
+    minCm: 500
+    maxCm: 1000
+    kgAtMax: 500
+    biteWindow: 0.85
+    minPrice: 3500
+    pricePerKg: 8
+    strength: 8640
+    giant: 1
+    huntPrice: 0
+    shape: 60
+    info: "M\u1EF1c kh\u1ED5ng l\u1ED3 Nam C\u1EF1c, m\u1EAFt to b\u1EB1ng qu\u1EA3
+      b\xF3ng \u2013 l\u1EDBn nh\u1EA5t gi\u1EDBi \u0111\u1ED9ng v\u1EADt."
+  - name: "R\u1EAFn J\xF6rmungandr"
+    rarity: 4
+    zone: 7
+    weight: 0.6
+    minCm: 1000
+    maxCm: 2000
+    kgAtMax: 2500
+    biteWindow: 0.8
+    minPrice: 15000
+    pricePerKg: 5
+    strength: 12800
+    giant: 1
+    huntPrice: 0
+    shape: 61
+    info: "J\xF6rmungandr \u2013 R\u1EAFn Th\u1EBF Gi\u1EDBi qu\u1EA5n quanh Midgard.
+      Khi n\xF3 nh\u1EA3 \u0111u\xF4i, t\u1EADn th\u1EBF b\u1EAFt \u0111\u1EA7u."
+  - name: "H\u1EA3i C\u1EA9u B\xE1o"
+    rarity: 2
+    zone: 5
+    weight: 0
+    minCm: 250
+    maxCm: 350
+    kgAtMax: 450
+    biteWindow: 1
+    minPrice: 0
+    pricePerKg: 0
+    strength: 0
+    giant: 1
+    huntPrice: 2000
+    shape: 62
+    info: "H\u1EA3i c\u1EA9u b\xE1o: n\u1EB1m ph\u01A1i tr\xEAn t\u1EA3ng b\u0103ng,
+      th\u1EA5y thuy\u1EC1n l\xE0 tr\u01B0\u1EE3t xu\u1ED1ng ph\u1EE5c k\xEDch. Ch\u1EC9
+      s\u0103n \u0111\u01B0\u1EE3c b\u1EB1ng lao."
+  - name: "C\xE1 M\u1EADp Greenland"
+    rarity: 3
+    zone: 6
+    weight: 0
+    minCm: 400
+    maxCm: 640
+    kgAtMax: 1000
+    biteWindow: 1
+    minPrice: 0
+    pricePerKg: 0
+    strength: 0
+    giant: 1
+    huntPrice: 4500
+    shape: 36
+    info: "Ch\u1EADm ch\u1EA1p nh\u01B0ng b\xE1m dai, s\u1ED1ng h\u01A1n 400 n\u0103m
+      d\u01B0\u1EDBi bi\u1EC3n gi\xE1. Ch\u1EC9 s\u0103n \u0111\u01B0\u1EE3c b\u1EB1ng
+      lao."
+  - name: "C\xE1 Voi S\xE1t Th\u1EE7"
+    rarity: 4
+    zone: 7
+    weight: 0
+    minCm: 600
+    maxCm: 900
+    kgAtMax: 5500
+    biteWindow: 1
+    minPrice: 0
+    pricePerKg: 0
+    strength: 0
+    giant: 1
+    huntPrice: 10000
+    shape: 63
+    info: "Ch\xFAa t\u1EC3 bi\u1EC3n c\u1EF1c, nh\u1EA3y v\u1ECDt kh\u1ECFi m\u1EB7t
+      n\u01B0\u1EDBc tr\u01B0\u1EDBc khi h\xFAc thuy\u1EC1n. Ch\u1EC9 s\u0103n \u0111\u01B0\u1EE3c
+      b\u1EB1ng lao."

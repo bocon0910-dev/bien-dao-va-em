@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cc160e08e5e6554cb665e86c32e1b7e, type: 3}
+  m_Name: Wonders
+  m_EditorClassIdentifier: Assembly-CSharp::Beach.OffshoreArtAsset
+  boneTiles:
+  - {fileID: 21300000, guid: 910c8b68185121f42b9a62b3a4a0d62d, type: 3}
+  - {fileID: 21300000, guid: acbf158c684384641a137caf234cecf6, type: 3}
+  - {fileID: 21300000, guid: 8dcc709a498abc04798213d665c314dd, type: 3}
+  - {fileID: 21300000, guid: 23a6c4505d531b040ab172ce2a836f0f, type: 3}
+  - {fileID: 21300000, guid: f90de01d66d58c14588af38b65a7691c, type: 3}
+  - {fileID: 21300000, guid: cc5e7fbbac4f3dd4a87c8dc32d81b082, type: 3}
+  - {fileID: 21300000, guid: e7af2ce268fb7684a82fa021a0b6d90d, type: 3}
+  - {fileID: 21300000, guid: 39d57c565c7194140912f3e770ec5f91, type: 3}
+  - {fileID: 21300000, guid: 9e97307278dd0ec4fa34b7889f9cdeb8, type: 3}
+  - {fileID: 21300000, guid: 1dbb30d4ad18dc144ba82e5a85905bd7, type: 3}
+  - {fileID: 21300000, guid: ab9501ed3968caf44895a5506dc68511, type: 3}
+  - {fileID: 21300000, guid: d551a3a858c28fb49a19c692d6111c06, type: 3}
+  - {fileID: 21300000, guid: 1f5437b937b574b49b003a02fdbc0b2b, type: 3}
+  - {fileID: 21300000, guid: fddd0c17e7bd0754d94f098f2679f2bd, type: 3}
+  - {fileID: 21300000, guid: 32758fc3929628d43a95905021fb62aa, type: 3}
+  - {fileID: 21300000, guid: dafa6b3a294b120458d0a9a3fdf5e475, type: 3}
+  - {fileID: 21300000, guid: bb6b300953145ab42a01073bf8fa295d, type: 3}
+  - {fileID: 21300000, guid: 0b61a32c9e3c75048be82d7757e09bad, type: 3}
+  - {fileID: 21300000, guid: 1eddb4d1f320dd6488bc26a8d3de667e, type: 3}
+  - {fileID: 21300000, guid: 08e1a6dbbcb93a842a5559469d6fd6ae, type: 3}
+  - {fileID: 21300000, guid: b1d3c3055046de54fb5c42230517c438, type: 3}
+  - {fileID: 21300000, guid: 76c25c953a0352b4fb9c2e5f632aa3aa, type: 3}
+  - {fileID: 21300000, guid: 326fbea2fda19854eb4f39e410761f78, type: 3}
+  - {fileID: 21300000, guid: d793f2a70ebf5ca419b7b988c151ca30, type: 3}
+  - {fileID: 21300000, guid: d5a936d56c407a643a6bd45ec6d09841, type: 3}
+  - {fileID: 21300000, guid: 5258f0cf1b3b1a946ac21f962cfabc53, type: 3}
+  - {fileID: 21300000, guid: ce1466974fb41c44d92e1f71250bdb4b, type: 3}
+  - {fileID: 21300000, guid: e1c839b5787df6142b3a140df4660849, type: 3}
+  - {fileID: 21300000, guid: e69968d5a4939b24dba9f69039a744f1, type: 3}
+  - {fileID: 21300000, guid: 613cc44a783ae194bb54e374b86ad398, type: 3}
+  bonePos:
+  - {x: -1909, y: -3680}
+  - {x: -589, y: -3631}
+  - {x: -424, y: -3645}
+  - {x: -168, y: -3642}
+  - {x: 94, y: -3713}
+  - {x: 344, y: -3758}
+  - {x: 716, y: -3606}
+  - {x: 1083, y: -3676}
+  - {x: 1112, y: -3659}
+  - {x: -1938, y: -3604}
+  - {x: -1704, y: -3554}
+  - {x: -1448, y: -3482}
+  - {x: -1192, y: -3526}
+  - {x: -936, y: -3582}
+  - {x: -680, y: -3604}
+  - {x: -424, y: -3604}
+  - {x: -168, y: -3604}
+  - {x: 88, y: -3604}
+  - {x: 344, y: -3604}
+  - {x: 600, y: -3604}
+  - {x: 856, y: -3604}
+  - {x: 1112, y: -3604}
+  - {x: 1368, y: -3584}
+  - {x: 1624, y: -3588}
+  - {x: -1926, y: -3348}
+  - {x: 232, y: -3348}
+  - {x: 458, y: -3348}
+  - {x: 600, y: -3348}
+  - {x: 856, y: -3348}
+  - {x: 1112, y: -3348}
+  wreck: {fileID: 21300000, guid: 9fb04e0525efd404ca969dd38d3d7045, type: 3}
+  chestClosedA: {fileID: 21300000, guid: 77de92a8539bfca4a8bee8ee2d34d13d, type: 3}
+  chestClosedB: {fileID: 21300000, guid: eef8053d6bd784c489128f0b231f67f1, type: 3}
+  chestOpen: {fileID: 21300000, guid: 20a2f50028ff38445a6e29c5a53295e3, type: 3}
+  whirl:
+  - {fileID: 21300000, guid: 7abd68878272a3b41b4dbfed6df42e42, type: 3}
+  - {fileID: 21300000, guid: 32a85dddd7d7fae45a4d8dc0f57c8aed, type: 3}
+  - {fileID: 21300000, guid: c67cb83ac62e8fd49803be9f0d03faaa, type: 3}
+  - {fileID: 21300000, guid: b5c1db8f147a38746b77054562e9bb2f, type: 3}
+  - {fileID: 21300000, guid: dc18c6cc735d4954796e51a3162daa23, type: 3}
+  - {fileID: 21300000, guid: ea7a4b46ebef3b148aa20701dafd5578, type: 3}
+  - {fileID: 21300000, guid: d85302671b93085419797b7a8844bfd5, type: 3}
+  - {fileID: 21300000, guid: e3e9e8ba122f2164e9e269b903aaa097, type: 3}
+  whirlWarn:
+  - {fileID: 21300000, guid: b4b8d2689cccd4f4b998cf421ad27601, type: 3}
+  - {fileID: 21300000, guid: f7c582824847b004da2178194abe8774, type: 3}
+  - {fileID: 21300000, guid: 6e4c7cf85765ca34b9ae6f2deb37c209, type: 3}
+  - {fileID: 21300000, guid: dc98daf565e63954393ddd27f789d4bf, type: 3}
+  - {fileID: 21300000, guid: 419c587013d355b4e81d1ff4bae933a8, type: 3}
+  - {fileID: 21300000, guid: 974ee301299e3d84fa8bf8ccb9fb912c, type: 3}
+  treasureRing:
+  - {fileID: 21300000, guid: 18a3ba4448046be48a32d6710e0b1329, type: 3}
+  - {fileID: 21300000, guid: ad5a81d7cdab4534b9332fdafe3ba76e, type: 3}
+  - {fileID: 21300000, guid: c3833a57e9702054d8b013011527b54c, type: 3}
+  - {fileID: 21300000, guid: 00165ba776417244bb11bf7f7a2f06ba, type: 3}
+  - {fileID: 21300000, guid: 9d04607310735d94a9a103621bae525f, type: 3}
+  - {fileID: 21300000, guid: f29084c0e0338cf47a15f471212d4a5e, type: 3}
+  - {fileID: 21300000, guid: 6b33a3b18c6d721428164c5d806eaa30, type: 3}
+  - {fileID: 21300000, guid: 24800b1313c3e5141a2ad8ef3e2cd8cd, type: 3}
+  chestIcon:
+  - {fileID: 21300000, guid: b8a4f5c338d9f414187dd6b2692641ca, type: 3}
+  - {fileID: 21300000, guid: d7651f44c0758b74aa17565d6fb19611, type: 3}
+  - {fileID: 21300000, guid: 730418c39fb118e4f91f6001971666b1, type: 3}
+  - {fileID: 21300000, guid: 6211afcf91ccaa74ea57be2e6ba722fe, type: 3}
+  isleGround: {fileID: 0}
+  tower: {fileID: 0}
+  khai: []
+  campfire: []
+  lighthouseIcon: []
+  fireCookie: {fileID: 0}

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77138c7ce46ab2444bbef90c2622bb9b, type: 3}
+  m_Name: LoadingArt
+  m_EditorClassIdentifier: Assembly-CSharp::Beach.UI.LoadingArtAsset
+  idle:
+  - {fileID: 21300000, guid: 417b1fbef0f7fa2498a1b9e387fc1295, type: 3}
+  - {fileID: 21300000, guid: 219f1b55e74a9b2439285dfc784d403a, type: 3}
+  - {fileID: 21300000, guid: dd413e5b8d8582b49ab2eb1d80199905, type: 3}
+  - {fileID: 21300000, guid: 2c672928698ca0b4da48c1e09519ad13, type: 3}
+  bite:
+  - {fileID: 21300000, guid: 366de9d84178dc94e9cc737430fd4248, type: 3}
+  - {fileID: 21300000, guid: 5e73595eba12a624d9fc64f1fc343565, type: 3}
+  pull:
+  - {fileID: 21300000, guid: 134ef65ef9cf3dd4e99ec26b64b59d7c, type: 3}
+  - {fileID: 21300000, guid: 23d0b5a7f5953744c9ba945d48da7073, type: 3}
+  fish:
+  - label: "C\xE1 Ki\u1EBFm \xB7 2,70 m"
+    lift:
+    - {fileID: 21300000, guid: f84a3272faf296a448d005a0fca60dfe, type: 3}
+    - {fileID: 21300000, guid: a7272b1db2a11174e90698406ad6f3d7, type: 3}
+  - label: "C\xE1 C\u1EDD \xB7 2,92 m"
+    lift:
+    - {fileID: 21300000, guid: 526f52e1137ba9e45b553c001b09ceec, type: 3}
+    - {fileID: 21300000, guid: 00859559a6d84b04c963fba6b1dfeeed, type: 3}
+  - label: "C\xE1 Ng\u1EEB \u0110\u1EA1i D\u01B0\u01A1ng \xB7 3,04 m"
+    lift:
+    - {fileID: 21300000, guid: 2826218980134b442810e7b2c52d37e8, type: 3}
+    - {fileID: 21300000, guid: 5e7d489aef53ebe49a83e9832e7922b0, type: 3}
+  - label: "C\xE1 M\u1EADp H\u1ED5 \xB7 4,10 m"
+    lift:
+    - {fileID: 21300000, guid: 0e6b865046b2c0a439f26a0d1c997701, type: 3}
+    - {fileID: 21300000, guid: ccce282119bb8824384e3c339a3dffcf, type: 3}
+  - label: "C\xE1 Ng\u1EEB V\xE2y V\xE0ng \xB7 1,24 m"
+    lift:
+    - {fileID: 21300000, guid: 33ef3b877c419544e82725c58794b78a, type: 3}
+    - {fileID: 21300000, guid: 4cf9b3a3b7686cf459b1c7f69aa6f442, type: 3}
+  - label: "C\xE1 M\u1EB7t Tr\u0103ng \xB7 2,70 m"
+    lift:
+    - {fileID: 21300000, guid: 8f47514b36703b741b8115f12d22af49, type: 3}
+    - {fileID: 21300000, guid: 7192f60b121c68e409ed3e9fcc0b82a9, type: 3}

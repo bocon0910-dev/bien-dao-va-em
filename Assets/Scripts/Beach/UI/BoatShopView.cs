@@ -1,0 +1,190 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using Beach.Pixel;
+
+namespace Beach.UI
+{
+    /// Bảng mua thuyền của chú Sáu trên Canvas (BoatShopUI giữ logic, bảng này chỉ hiển thị + báo nút bấm).
+    /// Mọi thứ nằm sẵn trong scene (UI/View/BoatShop): khung, 3 thẻ thuyền, nút, chữ, màu – chỉnh tay được.
+    /// Chuột phải component → "Xem thử …" để xem mà không cần ra bến.
+    public class BoatShopView : MonoBehaviour
+    {
+        public static BoatShopView Instance { get; private set; }
+
+        /// Một kiểu nút: hình + màu chữ + màu bóng chữ.
+        [System.Serializable]
+        public struct Look { public Sprite sprite; public Color32 label, shadow; }
+
+        /// Dữ liệu một thẻ thuyền (BoatShopUI điền từ Progress / BoatTypes).
+        public struct CardData
+        {
+            public int boat; public string name; public int hp, speed, bonusPct; public string reach, price;
+            public bool owned, equipped, broken, canBuy;
+        }
+
+        /// Các phần của một thẻ thuyền.
+        [System.Serializable]
+        public class Card
+        {
+            public Image border, icon;
+            public PixelText nameText, brokenText, hpText, speedText, bonusText, reachText, equippedText;
+            public Button button; public Image buttonImage;
+            public PixelText buttonLabel, priceText; public Image coin;
+            [System.NonSerialized] public int boat;
+        }
+
+        public UiPanel panel;
+        public Button closeButton, outsideButton;
+        public PixelText moneyText; public Image moneyCoin;
+        public UiTip toast;
+        public Card[] cards;
+        [Tooltip("Hình minh hoạ thuyền theo số loại thuyền (0 chèo, 1 máy, 2 tàu cá, 3 tàu phá băng).")]
+        public Sprite[] boatIcons;
+
+        [Header("Kích thước ô hình / vị trí (px)")]
+        public Vector2 boxSize = new Vector2(58, 38);
+        public int buttonWidth = 50;
+        public float closeRightX = 112f;     // mép phải chữ tiền = CloseRect.x - 6
+
+        [Header("Màu viền thẻ")]
+        public Color32 borderEquipped = new Color32(120, 236, 140, 255), borderOwned = new Color32(110, 140, 200, 255), borderLocked = new Color32(52, 64, 108, 255);
+        [Header("Màu chữ")]
+        public Color32 bonusColor = new Color32(255, 214, 80, 255), startColor = new Color32(150, 164, 200, 255);
+        [Header("Nút")]
+        public Look lookUse, lookBuyOn, lookBuyOff;
+        public Color32 priceOn = new Color32(255, 252, 244, 255), priceOff = new Color32(150, 154, 170, 255);
+
+        /// BoatShopUI đặt: bấm đóng / bấm nút của thuyền có số loại `boat`.
+        public System.Action CloseClicked;
+        public System.Action<int> BoatClicked;
+
+        UnityEngine.Events.UnityAction[] slotActions;
+
+        void OnEnable()
+        {
+            Instance = this;
+            if (!Application.isPlaying) return;
+            if (closeButton != null) closeButton.onClick.AddListener(OnClose);
+            if (outsideButton != null) outsideButton.onClick.AddListener(OnClose);
+            slotActions = new UnityEngine.Events.UnityAction[cards.Length];
+            for (int i = 0; i < cards.Length; i++)
+            {
+                int s = i;
+                slotActions[i] = () => { if (!panel.JustOpened()) BoatClicked?.Invoke(cards[s].boat); };
+                if (cards[i].button != null) cards[i].button.onClick.AddListener(slotActions[i]);
+            }
+        }
+
+        void OnDisable()
+        {
+            if (Instance == this) Instance = null;
+            if (closeButton != null) closeButton.onClick.RemoveListener(OnClose);
+            if (outsideButton != null) outsideButton.onClick.RemoveListener(OnClose);
+            if (slotActions != null)
+                for (int i = 0; i < cards.Length && i < slotActions.Length; i++)
+                    if (cards[i].button != null) cards[i].button.onClick.RemoveListener(slotActions[i]);
+            slotActions = null;
+        }
+
+        void OnClose() { if (!panel.JustOpened()) CloseClicked?.Invoke(); }
+
+        public void Show() => panel.Show();
+        public void Hide() => panel.Hide();
+        public void Toast(string text, Color32 col) { if (toast != null) toast.Show(text, col); }
+
+        public void SetMoney(string m)
+        {
+            moneyText.Set(m);
+            if (moneyCoin != null)
+            {
+                int mx = Mathf.RoundToInt(closeRightX) - PixelFont.Measure(m);
+                var r = moneyCoin.rectTransform;
+                r.anchoredPosition = new Vector2(mx - 10, -4);
+            }
+        }
+
+        static void On(PixelText t, bool on)
+        {
+            if (t == null) return;
+            t.gameObject.SetActive(on);
+            if (t.under != null) t.under.gameObject.SetActive(on);
+        }
+        static void Col(PixelText t, Color32 main) { t.GetComponent<TMP_Text>().color = main; }
+        static void Apply(Image img, PixelText label, Look l)
+        {
+            img.sprite = l.sprite;
+            var t = label.GetComponent<TMP_Text>(); t.color = l.label;
+            if (label.under != null) label.under.color = l.shadow;
+        }
+
+        public void SetCard(int slot, CardData d)
+        {
+            var c = cards[slot];
+            c.boat = d.boat;
+            c.border.color = d.equipped ? borderEquipped : d.owned ? borderOwned : borderLocked;
+
+            Sprite ic = boatIcons != null && d.boat >= 0 && d.boat < boatIcons.Length ? boatIcons[d.boat] : null;
+            c.icon.sprite = ic; c.icon.enabled = ic != null;
+            if (ic != null)
+            {
+                var r = c.icon.rectTransform;
+                r.anchorMin = r.anchorMax = r.pivot = new Vector2(0, 1);
+                r.sizeDelta = ic.rect.size;
+                r.anchoredPosition = new Vector2((int)(boxSize.x - ic.rect.width) / 2, -((int)(boxSize.y - ic.rect.height) / 2));
+            }
+
+            c.nameText.Set(d.name);
+            On(c.brokenText, d.broken);
+            c.hpText.Set(d.hp.ToString());
+            c.speedText.Set(d.speed.ToString());
+            if (d.bonusPct > 0) { c.bonusText.Set("Câu +" + d.bonusPct + "%"); Col(c.bonusText, bonusColor); }
+            else { c.bonusText.Set("Khởi đầu"); Col(c.bonusText, startColor); }
+            c.reachText.Set(d.reach);
+
+            On(c.equippedText, d.equipped);
+            c.button.gameObject.SetActive(!d.equipped);
+            if (d.equipped) return;
+            if (d.owned)
+            {
+                Apply(c.buttonImage, c.buttonLabel, lookUse);
+                On(c.buttonLabel, true); On(c.priceText, false); c.coin.gameObject.SetActive(false);
+                c.buttonLabel.Set("Dùng");
+            }
+            else
+            {
+                var l = d.canBuy ? lookBuyOn : lookBuyOff;
+                Apply(c.buttonImage, c.buttonLabel, l);
+                On(c.buttonLabel, false);
+                On(c.priceText, true); c.coin.gameObject.SetActive(true);
+                c.priceText.Set(d.price);
+                Col(c.priceText, d.canBuy ? priceOn : priceOff);
+                if (c.priceText.under != null) c.priceText.under.color = l.shadow;
+                int w = PixelFont.Measure(d.price) + 10;
+                int x = (buttonWidth - w) / 2;
+                c.coin.rectTransform.anchoredPosition = new Vector2(x, -4);
+                var pr = c.priceText.GetComponent<RectTransform>();
+                pr.anchoredPosition = new Vector2(x + 10, pr.anchoredPosition.y);
+                if (c.priceText.under != null) c.priceText.under.rectTransform.anchoredPosition = new Vector2(x + 10, pr.anchoredPosition.y - 1);
+            }
+        }
+
+        // ---- xem thử: chuột phải vào component BoatShopView trong Inspector ----
+        [ContextMenu("Xem thử: 3 thuyền (đang dùng / đã có / chưa đủ tiền)")]
+        void PreviewMenu()
+        {
+            Preview();
+            if (Application.isPlaying) panel.Show(); else panel.previewInEditor = true;
+        }
+
+        /// Điền dữ liệu mẫu (builder cũng gọi để bảng trong scene có sẵn nội dung).
+        public void Preview()
+        {
+            SetMoney("1.250");
+            if (cards == null || cards.Length < 3) return;
+            SetCard(0, new CardData { boat = 0, name = "Thuyền chèo", hp = 100, speed = 40, bonusPct = 0, reach = "Tới 200 m", price = "0", owned = true, equipped = true });
+            SetCard(1, new CardData { boat = 1, name = "Thuyền máy", hp = 220, speed = 70, bonusPct = 5, reach = "Tới 600 m", price = "1.200", owned = true });
+            SetCard(2, new CardData { boat = 2, name = "Tàu cá", hp = 400, speed = 90, bonusPct = 10, reach = "Tới 1500 m", price = "8.000", canBuy = false });
+        }
+    }
+}

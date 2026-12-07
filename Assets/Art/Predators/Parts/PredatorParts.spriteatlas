@@ -1,0 +1,210 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PredatorParts
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 4
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 1a04b4b5a0d93da498f26777e32cdd46, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - cf0df640f5ea48f4c8a44290acca798d: 21300000
+    - 07314470e15e3fe4383187d19224e588: 21300000
+    - 218179f0336126942869e0aac88a2983: 21300000
+    - 4fe3810155711484d9d5d6f9bf5ba891: 21300000
+    - 9b99df019a8680f41a389f6f58d0b429: 21300000
+    - 6c518421d697199489a6eec093ee357b: 21300000
+    - 0673f682a94f85f4691696a2bd43667f: 21300000
+    - 3ce629139b741754abf8de0c4413e820: 21300000
+    - 8f515ae337a9913428d28c75668a3c64: 21300000
+    - d007bdf37bf5fc346a32e55d24ce28cb: 21300000
+    - b728bf045dda5974f9f7c1dec0093cb6: 21300000
+    - 43b183b48d0e7e441ae8a4b1aca8871c: 21300000
+    - e0ceadc42038e7e4da33b35fab0a276b: 21300000
+    - 6c836c455c5e0684aa207c6812612a97: 21300000
+    - d71eaea59b92a124ab8790615179098a: 21300000
+    - d558721612d2df84fbe8c4f4250cf080: 21300000
+    - 535bd146ff3865a4183a876f44ef182b: 21300000
+    - 8b87cd462bc0eaa4abee8c22387a87f3: 21300000
+    - 1b6d3bf64cf51ba4db8dc84523ca11e9: 21300000
+    - 8a6c7087c0beb0948a2a6697c150e1a5: 21300000
+    - b299fbd71418a8243902e8819746afdf: 21300000
+    - c9221be73f7b54846b4b05d3dbe22413: 21300000
+    - 00179be7402cb7745a236af4afbc7b3d: 21300000
+    - 3420b8a80b1029244b9b11ab9edfba9b: 21300000
+    - 1e320aa8e74266743a9ef556319d6ff0: 21300000
+    - f90c71c8ba33f5044a5cc1ee6cc2ec37: 21300000
+    - 8e0dd9c87ef41d549a5688f76aa193f2: 21300000
+    - d979b519da9bc4246b076cf257fac47d: 21300000
+    - 7ba808597690c964e8e5886bc8ac6c45: 21300000
+    - 61e8b4894dda108488fb49501f0e3756: 21300000
+    - bca075ea905be9a49a35d9f3db91d81f: 21300000
+    - fd52540b799fb364baa088ce3bac7a00: 21300000
+    - 9fcd470b0f61c1c479013c9d131aa634: 21300000
+    - e3da06eb0f4b7584eab23c82e2173c1c: 21300000
+    - 857815fb013ad0e42873c3b11f5aa5dd: 21300000
+    - 0564cc6c42fa4004ba68a424128dca48: 21300000
+    - db07240dc6222644b82a3448ee1e4986: 21300000
+    - a3588b5df1f0c4449b86db24fa83a773: 21300000
+    - 93705e8da8ade754bb7e3d35cabbcfff: 21300000
+    - f5a7d0dd67b2d9843b58572643ce2ec6: 21300000
+    - ed94f45e8444f5445bc3c5c32c90ac7b: 21300000
+    - 4264b46e0e08744479726058b68cd7f6: 21300000
+    - d6fc087e00e337f4b8112c957b9c3d5d: 21300000
+    - aa70797e4249f6a45aebadbd5f593a2a: 21300000
+    - c195a0fe3d6a7bd4bb73ebf83766f479: 21300000
+    - cc6f04fe46ae6384dbf1627fd68b5b7c: 21300000
+    - 11f4351fb5bb07d4f993a589a353e632: 21300000
+    - 765e3d3f23bc4e54992993eb2f501f49: 21300000
+    - 41f335af40be3a0418240922e95f1a52: 21300000
+    - de5adaeff2c228f4bab70ed50684e8f1: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: cf0df640f5ea48f4c8a44290acca798d, type: 3}
+  - {fileID: 21300000, guid: 07314470e15e3fe4383187d19224e588, type: 3}
+  - {fileID: 21300000, guid: 218179f0336126942869e0aac88a2983, type: 3}
+  - {fileID: 21300000, guid: 4fe3810155711484d9d5d6f9bf5ba891, type: 3}
+  - {fileID: 21300000, guid: 9b99df019a8680f41a389f6f58d0b429, type: 3}
+  - {fileID: 21300000, guid: 6c518421d697199489a6eec093ee357b, type: 3}
+  - {fileID: 21300000, guid: 0673f682a94f85f4691696a2bd43667f, type: 3}
+  - {fileID: 21300000, guid: 3ce629139b741754abf8de0c4413e820, type: 3}
+  - {fileID: 21300000, guid: 8f515ae337a9913428d28c75668a3c64, type: 3}
+  - {fileID: 21300000, guid: d007bdf37bf5fc346a32e55d24ce28cb, type: 3}
+  - {fileID: 21300000, guid: b728bf045dda5974f9f7c1dec0093cb6, type: 3}
+  - {fileID: 21300000, guid: 43b183b48d0e7e441ae8a4b1aca8871c, type: 3}
+  - {fileID: 21300000, guid: e0ceadc42038e7e4da33b35fab0a276b, type: 3}
+  - {fileID: 21300000, guid: 6c836c455c5e0684aa207c6812612a97, type: 3}
+  - {fileID: 21300000, guid: d71eaea59b92a124ab8790615179098a, type: 3}
+  - {fileID: 21300000, guid: d558721612d2df84fbe8c4f4250cf080, type: 3}
+  - {fileID: 21300000, guid: 535bd146ff3865a4183a876f44ef182b, type: 3}
+  - {fileID: 21300000, guid: 8b87cd462bc0eaa4abee8c22387a87f3, type: 3}
+  - {fileID: 21300000, guid: 1b6d3bf64cf51ba4db8dc84523ca11e9, type: 3}
+  - {fileID: 21300000, guid: 8a6c7087c0beb0948a2a6697c150e1a5, type: 3}
+  - {fileID: 21300000, guid: b299fbd71418a8243902e8819746afdf, type: 3}
+  - {fileID: 21300000, guid: c9221be73f7b54846b4b05d3dbe22413, type: 3}
+  - {fileID: 21300000, guid: 00179be7402cb7745a236af4afbc7b3d, type: 3}
+  - {fileID: 21300000, guid: 3420b8a80b1029244b9b11ab9edfba9b, type: 3}
+  - {fileID: 21300000, guid: 1e320aa8e74266743a9ef556319d6ff0, type: 3}
+  - {fileID: 21300000, guid: f90c71c8ba33f5044a5cc1ee6cc2ec37, type: 3}
+  - {fileID: 21300000, guid: 8e0dd9c87ef41d549a5688f76aa193f2, type: 3}
+  - {fileID: 21300000, guid: d979b519da9bc4246b076cf257fac47d, type: 3}
+  - {fileID: 21300000, guid: 7ba808597690c964e8e5886bc8ac6c45, type: 3}
+  - {fileID: 21300000, guid: 61e8b4894dda108488fb49501f0e3756, type: 3}
+  - {fileID: 21300000, guid: bca075ea905be9a49a35d9f3db91d81f, type: 3}
+  - {fileID: 21300000, guid: fd52540b799fb364baa088ce3bac7a00, type: 3}
+  - {fileID: 21300000, guid: 9fcd470b0f61c1c479013c9d131aa634, type: 3}
+  - {fileID: 21300000, guid: e3da06eb0f4b7584eab23c82e2173c1c, type: 3}
+  - {fileID: 21300000, guid: 857815fb013ad0e42873c3b11f5aa5dd, type: 3}
+  - {fileID: 21300000, guid: 0564cc6c42fa4004ba68a424128dca48, type: 3}
+  - {fileID: 21300000, guid: db07240dc6222644b82a3448ee1e4986, type: 3}
+  - {fileID: 21300000, guid: a3588b5df1f0c4449b86db24fa83a773, type: 3}
+  - {fileID: 21300000, guid: 93705e8da8ade754bb7e3d35cabbcfff, type: 3}
+  - {fileID: 21300000, guid: f5a7d0dd67b2d9843b58572643ce2ec6, type: 3}
+  - {fileID: 21300000, guid: ed94f45e8444f5445bc3c5c32c90ac7b, type: 3}
+  - {fileID: 21300000, guid: 4264b46e0e08744479726058b68cd7f6, type: 3}
+  - {fileID: 21300000, guid: d6fc087e00e337f4b8112c957b9c3d5d, type: 3}
+  - {fileID: 21300000, guid: aa70797e4249f6a45aebadbd5f593a2a, type: 3}
+  - {fileID: 21300000, guid: c195a0fe3d6a7bd4bb73ebf83766f479, type: 3}
+  - {fileID: 21300000, guid: cc6f04fe46ae6384dbf1627fd68b5b7c, type: 3}
+  - {fileID: 21300000, guid: 11f4351fb5bb07d4f993a589a353e632, type: 3}
+  - {fileID: 21300000, guid: 765e3d3f23bc4e54992993eb2f501f49, type: 3}
+  - {fileID: 21300000, guid: 41f335af40be3a0418240922e95f1a52, type: 3}
+  - {fileID: 21300000, guid: de5adaeff2c228f4bab70ed50684e8f1, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - HarpoonFly_13
+  - SharkHp_1
+  - HarpoonFly_7
+  - Arrow_Red_0
+  - Arrow_Yellow_0
+  - BuoyLamp_Green
+  - HarpoonStuck_1
+  - SharkHp_4
+  - Arrow_Red_4
+  - Arrow_Yellow_3
+  - HarpoonFly_3
+  - Arrow_Yellow_7
+  - HarpoonFly_11
+  - BuoyLamp_Red
+  - HarpoonFly_12
+  - Arrow_Yellow_2
+  - SharkHp_2
+  - HarpoonFly_9
+  - Arrow_Red_6
+  - SharkHp_8
+  - HarpoonFly_4
+  - SharkHp_3
+  - HarpoonFly_15
+  - HarpoonFly_2
+  - Arrow_Red_2
+  - Buoy_Green
+  - HarpoonFly_0
+  - SharkHp_10
+  - SharkHp_5
+  - HarpoonFly_10
+  - TowRopeDot
+  - HarpoonFly_14
+  - HarpoonFly_1
+  - HarpoonFly_6
+  - HarpoonFly_8
+  - Arrow_Yellow_1
+  - HarpoonFly_5
+  - SharkHp_9
+  - Arrow_Yellow_6
+  - HarpoonStuck_0
+  - Arrow_Red_1
+  - SharkHp_0
+  - Arrow_Yellow_5
+  - SharkHp_7
+  - Arrow_Red_7
+  - Arrow_Yellow_4
+  - Arrow_Red_5
+  - SharkHp_6
+  - Arrow_Red_3
+  - Buoy_Red
+  m_RenderDataMap: {}
+  m_Tag: PredatorParts
+  m_IsVariant: 0
+  m_Guid: d32c4891d07a88b4282904355126cfa7

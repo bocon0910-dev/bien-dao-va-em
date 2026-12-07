@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56828c0cd51705d4fa832d677e823631, type: 3}
+  m_Name: FightTuning
+  m_EditorClassIdentifier: Assembly-CSharp::Beach.Fishing.FightTuning
+  rarity:
+  - name: "Th\u01B0\u1EDDng"
+    greenWidth: 0.32
+    greenSpeed: 0.13
+    greenRetarget: 2.2
+    greenDart: 0
+    holdSeconds: 6
+    escapeSeconds: 4.5
+    sleepRateDrain: 0
+    tiredFill: 1
+    jerkDeg: 14
+    burstMin: 1
+    burstMax: 1
+    burstMaxChance: 0
+    firstWaveBursts: {x: 2, y: 3}
+    laterWaveBursts: {x: 2, y: 3}
+    firstWaveMul: 1
+    waveFade: 0.8
+    rageGap: {x: 0.8, y: 1.4}
+  - name: "Kh\xE1 hi\u1EBFm"
+    greenWidth: 0.28
+    greenSpeed: 0.17
+    greenRetarget: 1.9
+    greenDart: 0.08
+    holdSeconds: 7
+    escapeSeconds: 4.2
+    sleepRateDrain: 0
+    tiredFill: 1
+    jerkDeg: 14
+    burstMin: 1
+    burstMax: 1
+    burstMaxChance: 0
+    firstWaveBursts: {x: 2, y: 3}
+    laterWaveBursts: {x: 2, y: 3}
+    firstWaveMul: 1
+    waveFade: 0.8
+    rageGap: {x: 0.8, y: 1.4}
+  - name: "Hi\u1EBFm"
+    greenWidth: 0.24
+    greenSpeed: 0.22
+    greenRetarget: 1.6
+    greenDart: 0.12
+    holdSeconds: 8
+    escapeSeconds: 3.9
+    sleepRateDrain: 0
+    tiredFill: 1.5
+    jerkDeg: 14
+    burstMin: 1
+    burstMax: 2
+    burstMaxChance: 0.6
+    firstWaveBursts: {x: 3, y: 3}
+    laterWaveBursts: {x: 3, y: 3}
+    firstWaveMul: 1
+    waveFade: 0.8
+    rageGap: {x: 0.8, y: 1.4}
+  - name: "C\u1EF1c hi\u1EBFm"
+    greenWidth: 0.19
+    greenSpeed: 0.27
+    greenRetarget: 1.3
+    greenDart: 0.2
+    holdSeconds: 7.5
+    escapeSeconds: 3.5
+    sleepRateDrain: 1
+    tiredFill: 1.5
+    jerkDeg: 18
+    burstMin: 2
+    burstMax: 3
+    burstMaxChance: 0.75
+    firstWaveBursts: {x: 6, y: 7}
+    laterWaveBursts: {x: 4, y: 5}
+    firstWaveMul: 1
+    waveFade: 0.6
+    rageGap: {x: 0.5, y: 0.9}
+  - name: "Huy\u1EC1n tho\u1EA1i"
+    greenWidth: 0.19
+    greenSpeed: 0.34
+    greenRetarget: 1.1
+    greenDart: 0.28
+    holdSeconds: 8.5
+    escapeSeconds: 3.2
+    sleepRateDrain: 1
+    tiredFill: 1.5
+    jerkDeg: 22
+    burstMin: 2
+    burstMax: 3
+    burstMaxChance: 0.4
+    firstWaveBursts: {x: 6, y: 7}
+    laterWaveBursts: {x: 4, y: 5}
+    firstWaveMul: 1
+    waveFade: 0.6
+    rageGap: {x: 0.5, y: 0.9}
+  arcDeg: 84
+  maxJerkDeg: 35
+  holdJerkMul: 0.7
+  knockDamp: 25
+  tutorialJerkDeg: 6
+  zoneRodK: 2.8
+  minRodScale: 0.35
+  maxRodScale: 2
+  openingJerks: 2
+  openingKnockMul: 2.16
+  openingSecondShare: 0.8
+  bulgeSpeed: 0.75
+  bulgeGapSeconds: {x: 0.28, y: 0.42}
+  dartMul: 2.5
+  rageSwim: 1
+  tiredSwim: 0.35
+  tiredWobble: 0.02
+  swimByWave:
+  - 1
+  - 0.5
+  - 0.12
+  rangeByWave:
+  - 1
+  - 0.45
+  - 0.08
+  tiredSeconds: {x: 3, y: 4}
+  wakeDelay: 0.6
+  holdAccel: 1.4
+  releaseGravity: 1.4
+  markerDrag: 2.2
+  tapPush: 0.1
+  streakBonus: 0.5
+  streakFull: 1

@@ -1,0 +1,41 @@
+using UnityEngine;
+
+namespace Beach.Fishing
+{
+    /// Hình câu cá đã xuất ra PNG (menu BienDao/Dựng lại (đã chạy)/Xuất hình câu cá) – Assets/Art/Fishing. Sửa tay PNG thoải mái,
+    /// bấm xuất lại sẽ GHI ĐÈ. Chưa xuất thì game tạm vẽ bằng code.
+    public class FishingArtAsset : ScriptableObject
+    {
+        [Tooltip("Tư thế câu: [hướng * 6 + tư thế]. Hướng: Xuống, Lên, Phải, Trái. Tư thế: Hold, Windup, Pull1, Pull2, Lift1, Lift2 (theo BeachArt.Pose).")]
+        public Sprite[] poses;
+        public Sprite bobber, bobberGlow;
+        [Tooltip("Bong bóng chờ cá: 1 / 2 / 3 chấm.")] public Sprite[] bubbleDots;
+        [Tooltip("Bong bóng \"!\" cá cắn: thường / nháy.")] public Sprite alert, alertFlash;
+        [Tooltip("Icon cần câu trên đầu: thường / sáng.")] public Sprite rodBadge, rodBadgeGlow;
+        public Sprite[] sparkle;
+        [Tooltip("Mặt cá khi kéo: đang giận / đang mệt ngủ.")] public Sprite[] moodAngry, moodSleep;
+        [Tooltip("Gợn tròn chỗ chạm màn hình.")] public Sprite[] tapRipple;
+        [Tooltip("Khuôn đèn phao (đỏ) và đèn rọi khi khoe cá.")] public Sprite bobberLightCookie, showLightCookie;
+
+        static FishingArtAsset inst;
+        static bool looked;
+        public static FishingArtAsset Get
+        {
+            get
+            {
+                if (!looked) { inst = Resources.Load<FishingArtAsset>("Fishing/FishingArt"); looked = true; }
+                return inst;
+            }
+        }
+
+        public Sprite[,] Poses()
+        {
+            var r = new Sprite[4, 6];
+            for (int d = 0; d < 4; d++) for (int p = 0; p < 6; p++) r[d, p] = poses[d * 6 + p];
+            return r;
+        }
+
+        /// Tư thế câu: file đã xuất nếu có, không thì vẽ bằng code.
+        public static Sprite[,] LoadPoses() => Get != null && Get.poses != null && Get.poses.Length == 24 ? Get.Poses() : BeachArt.FishingPoses();
+    }
+}

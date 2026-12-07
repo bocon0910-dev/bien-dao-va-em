@@ -1,0 +1,897 @@
+fileFormatVersion: 2
+guid: 0f150dd85a420df49ac8fba9a177ccb4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5168256856490909138
+    second: Kind5_0
+  - first:
+      213: 2770787116971964908
+    second: Kind5_1
+  - first:
+      213: -1250949088608038566
+    second: Kind5_2
+  - first:
+      213: 7766475929078901893
+    second: Kind5_3
+  - first:
+      213: 5845294391482827980
+    second: Kind5_4
+  - first:
+      213: 7476830571403336620
+    second: Kind5_5
+  - first:
+      213: -5978961713448130466
+    second: Kind5_6
+  - first:
+      213: 2793037828006360651
+    second: Kind5_7
+  - first:
+      213: 702360931504221233
+    second: Kind5_8
+  - first:
+      213: -8419369289573484339
+    second: Kind5_9
+  - first:
+      213: 4789290327197959464
+    second: Kind5_10
+  - first:
+      213: 341940756060644253
+    second: Kind5_11
+  - first:
+      213: 7014300510108325341
+    second: Kind5_12
+  - first:
+      213: 8014360238171794732
+    second: Kind5_13
+  - first:
+      213: 3639997419403984463
+    second: Kind5_14
+  - first:
+      213: -4084383858560068304
+    second: Kind5_15
+  - first:
+      213: 1342009023903062399
+    second: Kind5_16
+  - first:
+      213: -6655862106905818854
+    second: Kind5_17
+  - first:
+      213: 961644213786059491
+    second: Kind5_18
+  - first:
+      213: 5228563156915718935
+    second: Kind5_19
+  - first:
+      213: -2992273741001117784
+    second: Kind5_20
+  - first:
+      213: 2893385401908908682
+    second: Kind5_21
+  - first:
+      213: 7581092816710524997
+    second: Kind5_22
+  - first:
+      213: 4009399455824189450
+    second: Kind5_23
+  - first:
+      213: -4804807020076663858
+    second: Kind5_24
+  - first:
+      213: 9047597982387302263
+    second: Kind5_25
+  - first:
+      213: 656553015860845650
+    second: Kind5_26
+  - first:
+      213: -195062632018766063
+    second: Kind5_27
+  - first:
+      213: -9127607061242621532
+    second: Kind5_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Kind5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd1e177a3659b740800000000000000
+      internalID: 5168256856490909138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_1
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 0
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce9b75fd330d37620800000000000000
+      internalID: 2770787116971964908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_2
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 0
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a515b658e6cb3aee0800000000000000
+      internalID: -1250949088608038566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_3
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 0
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58cae5d75b018cb60800000000000000
+      internalID: 7766475929078901893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_4
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 0
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc4cae38748ae1150800000000000000
+      internalID: 5845294391482827980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_5
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 0
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cabd64e6ac903c760800000000000000
+      internalID: 7476830571403336620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_6
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 0
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e586340eff5760da0800000000000000
+      internalID: -5978961713448130466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_7
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 0
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b463c8e3b1dd2c620800000000000000
+      internalID: 2793037828006360651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_8
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 0
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ceb62cb894fb900800000000000000
+      internalID: 702360931504221233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_9
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 0
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc8b3262d34682b80800000000000000
+      internalID: -8419369289573484339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_10
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 0
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82549d68d2af67240800000000000000
+      internalID: 4789290327197959464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9329335e41deb400800000000000000
+      internalID: 341940756060644253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_12
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 80
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd519dc862dc75160800000000000000
+      internalID: 7014300510108325341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_13
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 80
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2dae3abc2ab83f60800000000000000
+      internalID: 8014360238171794732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_14
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 80
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4eb9ee0e5ed38230800000000000000
+      internalID: 3639997419403984463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_15
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 80
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0351038458a5157c0800000000000000
+      internalID: -4084383858560068304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_16
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 80
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f795c13d816cf9210800000000000000
+      internalID: 1342009023903062399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_17
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 80
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1945e39da0a1a3a0800000000000000
+      internalID: -6655862106905818854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_18
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 80
+        width: 96
+        height: 84
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.2857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e227034152785d00800000000000000
+      internalID: 961644213786059491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_19
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 80
+        width: 96
+        height: 84
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.2857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b08a53d769f8840800000000000000
+      internalID: 5228563156915718935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_20
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 80
+        width: 96
+        height: 84
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.2857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af26e4e2ee4976d0800000000000000
+      internalID: -2992273741001117784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 166
+        width: 96
+        height: 84
+      alignment: 9
+      pivot: {x: 0.4375, y: 0.2857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a82d41771be572820800000000000000
+      internalID: 2893385401908908682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_22
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 166
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 540eb4d10c3753960800000000000000
+      internalID: 7581092816710524997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_23
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 166
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a089b07ff8f34a730800000000000000
+      internalID: 4009399455824189450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_24
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 166
+        width: 90
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecbf602e875e15db0800000000000000
+      internalID: -4804807020076663858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_25
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 166
+        width: 128
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f6cb2cd668f8d70800000000000000
+      internalID: 9047597982387302263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_26
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 166
+        width: 128
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25cd8964d7b8c1900800000000000000
+      internalID: 656553015860845650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_27
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 166
+        width: 128
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1179195d19ffa4df0800000000000000
+      internalID: -195062632018766063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kind5_28
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 166
+        width: 128
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a15949ecb9345180800000000000000
+      internalID: -9127607061242621532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c38b2c5fe9e6b3e499ccde31a9af0e85
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Kind5_0: 5168256856490909138
+      Kind5_1: 2770787116971964908
+      Kind5_10: 4789290327197959464
+      Kind5_11: 341940756060644253
+      Kind5_12: 7014300510108325341
+      Kind5_13: 8014360238171794732
+      Kind5_14: 3639997419403984463
+      Kind5_15: -4084383858560068304
+      Kind5_16: 1342009023903062399
+      Kind5_17: -6655862106905818854
+      Kind5_18: 961644213786059491
+      Kind5_19: 5228563156915718935
+      Kind5_2: -1250949088608038566
+      Kind5_20: -2992273741001117784
+      Kind5_21: 2893385401908908682
+      Kind5_22: 7581092816710524997
+      Kind5_23: 4009399455824189450
+      Kind5_24: -4804807020076663858
+      Kind5_25: 9047597982387302263
+      Kind5_26: 656553015860845650
+      Kind5_27: -195062632018766063
+      Kind5_28: -9127607061242621532
+      Kind5_3: 7766475929078901893
+      Kind5_4: 5845294391482827980
+      Kind5_5: 7476830571403336620
+      Kind5_6: -5978961713448130466
+      Kind5_7: 2793037828006360651
+      Kind5_8: 702360931504221233
+      Kind5_9: -8419369289573484339
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

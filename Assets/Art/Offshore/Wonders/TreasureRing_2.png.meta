@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: c3833a57e9702054d8b013011527b54c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1098736413224608585
+    second: TreasureRing_2_0
+  - first:
+      213: 2308155929087932745
+    second: TreasureRing_2_1
+  - first:
+      213: -3845032260519961124
+    second: TreasureRing_2_2
+  - first:
+      213: 7055635475258510812
+    second: TreasureRing_2_3
+  - first:
+      213: 2272836591398711659
+    second: TreasureRing_2_4
+  - first:
+      213: -7084141365873348586
+    second: TreasureRing_2_5
+  - first:
+      213: -498463816722574399
+    second: TreasureRing_2_6
+  - first:
+      213: -5658619846824970896
+    second: TreasureRing_2_7
+  - first:
+      213: -7065787791227599248
+    second: TreasureRing_2_8
+  - first:
+      213: -3224711330576961146
+    second: TreasureRing_2_9
+  - first:
+      213: -8422949057385607203
+    second: TreasureRing_2_10
+  - first:
+      213: 8967485795481489408
+    second: TreasureRing_2_11
+  - first:
+      213: -7472118448147293841
+    second: TreasureRing_2_12
+  - first:
+      213: -6743384704712740516
+    second: TreasureRing_2_13
+  - first:
+      213: -4093965396724414633
+    second: TreasureRing_2_14
+  - first:
+      213: 1990530116902578595
+    second: TreasureRing_2_15
+  - first:
+      213: 8953107508607461413
+    second: TreasureRing_2_16
+  - first:
+      213: 2372459786861251872
+    second: TreasureRing_2_17
+  - first:
+      213: -5821014208456310156
+    second: TreasureRing_2_18
+  - first:
+      213: 6394594038837619749
+    second: TreasureRing_2_19
+  - first:
+      213: 6366407896793358369
+    second: TreasureRing_2_20
+  - first:
+      213: -7453868825241849844
+    second: TreasureRing_2_21
+  - first:
+      213: 5833268219112006141
+    second: TreasureRing_2_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TreasureRing_2_0
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 118
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bcd5f3bd0180c0f0800000000000000
+      internalID: -1098736413224608585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_1
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 126
+        width: 33
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9497f7f9697380020800000000000000
+      internalID: 2308155929087932745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_2
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 130
+        width: 29
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd5ac9e783b3aac0800000000000000
+      internalID: -3845032260519961124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_3
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 130
+        width: 27
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd8d671517aae160800000000000000
+      internalID: 7055635475258510812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_4
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 126
+        width: 33
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6174de76dcba8f10800000000000000
+      internalID: 2272836591398711659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_5
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 118
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610f77c06f210bd90800000000000000
+      internalID: -7084141365873348586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_6
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 86
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c39dd6bcc91519f0800000000000000
+      internalID: -498463816722574399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_7
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 102
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 075b50fda3b8871b0800000000000000
+      internalID: -5658619846824970896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_8
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 102
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0764695a07741fd90800000000000000
+      internalID: -7065787791227599248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_9
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 90
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68178cd41268f33d0800000000000000
+      internalID: -3224711330576961146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_10
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 47
+        width: 9
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddfc151857cab1b80800000000000000
+      internalID: -8422949057385607203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_11
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 52
+        width: 17
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0001908b1d8e27c70800000000000000
+      internalID: 8967485795481489408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_12
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 32
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6999824cd3bd4890800000000000000
+      internalID: -7472118448147293841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_13
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 44
+        width: 23
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c517bcbc65faa62a0800000000000000
+      internalID: -6743384704712740516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_14
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 19
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 757008599205f27c0800000000000000
+      internalID: -4093965396724414633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_15
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 9
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a9e1b45898cf9b10800000000000000
+      internalID: 1990530116902578595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_16
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 17
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5282e6ee7d3df3c70800000000000000
+      internalID: 8953107508607461413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_17
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 29
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d83c73b9bace020800000000000000
+      internalID: 2372459786861251872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_18
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 3
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 472c5702b6a973fa0800000000000000
+      internalID: -5821014208456310156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_19
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 0
+        width: 31
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52c2fb7f5692eb850800000000000000
+      internalID: 6394594038837619749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_20
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 0
+        width: 29
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1202c9f50460a5850800000000000000
+      internalID: 6366407896793358369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_21
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 2
+        width: 29
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c00f915bbc98e8890800000000000000
+      internalID: -7453868825241849844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreasureRing_2_22
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 8
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df12fbf0a8ee3f050800000000000000
+      internalID: 5833268219112006141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TreasureRing_2_0: -1098736413224608585
+      TreasureRing_2_1: 2308155929087932745
+      TreasureRing_2_10: -8422949057385607203
+      TreasureRing_2_11: 8967485795481489408
+      TreasureRing_2_12: -7472118448147293841
+      TreasureRing_2_13: -6743384704712740516
+      TreasureRing_2_14: -4093965396724414633
+      TreasureRing_2_15: 1990530116902578595
+      TreasureRing_2_16: 8953107508607461413
+      TreasureRing_2_17: 2372459786861251872
+      TreasureRing_2_18: -5821014208456310156
+      TreasureRing_2_19: 6394594038837619749
+      TreasureRing_2_2: -3845032260519961124
+      TreasureRing_2_20: 6366407896793358369
+      TreasureRing_2_21: -7453868825241849844
+      TreasureRing_2_22: 5833268219112006141
+      TreasureRing_2_3: 7055635475258510812
+      TreasureRing_2_4: 2272836591398711659
+      TreasureRing_2_5: -7084141365873348586
+      TreasureRing_2_6: -498463816722574399
+      TreasureRing_2_7: -5658619846824970896
+      TreasureRing_2_8: -7065787791227599248
+      TreasureRing_2_9: -3224711330576961146
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

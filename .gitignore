@@ -1,0 +1,35 @@
+# Unity – thư mục Unity tự tạo lại (không đưa lên git)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]serSettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# bản build (zip / WebGL) – xuất lại bằng menu BienDao/Build WebGL
+/[Bb]uild/
+/[Bb]uilds/
+
+# file project của IDE – Unity tự sinh
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+.vs/
+.idea/
+
+# rác hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Unity crash / recovery
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+sysinfo.txt
+crashlytics-build.properties

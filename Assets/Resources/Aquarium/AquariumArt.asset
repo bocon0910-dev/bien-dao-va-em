@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb681f88c1729054e8b15ff6ade52fde, type: 3}
+  m_Name: AquariumArt
+  m_EditorClassIdentifier: Assembly-CSharp::Beach.AquariumArtAsset
+  plotBeach: {fileID: 21300000, guid: 3c2cd308cf6d8f548b99be8424784491, type: 3}
+  plotIce: {fileID: 21300000, guid: 6818b31618cf3234b9231610ed6203e9, type: 3}
+  buildingBeach: {fileID: 21300000, guid: 267b83a7e753583498f6d75746f26880, type: 3}
+  buildingIce: {fileID: 21300000, guid: ed99862a74ee50640a245e809f914bb2, type: 3}
+  buildingGlow: {fileID: 21300000, guid: da7ec1d5c25a86f49b0835b009083b02, type: 3}
+  dust: {fileID: 21300000, guid: 6de58459e8443184096e1fe7855066dd, type: 3}
+  roomBackBeach: {fileID: 21300000, guid: 15698306e7906844eb1730782d4dc34b, type: 3}
+  roomBackIce: {fileID: 21300000, guid: eb4d4e17f75c7054e8f807a70e3d3413, type: 3}
+  tankDecor: {fileID: 21300000, guid: 14e0e4f764f27e74da079d33a767d57c, type: 3}
+  glass: {fileID: 21300000, guid: f7d6e5acf0b4e6e4f9bb0ead0ba88adc, type: 3}
+  tankGlow: {fileID: 21300000, guid: ac7e2aaaeccf0044dab60e7025b56b9c, type: 3}
+  backdrop: {fileID: 21300000, guid: a249192fdf442f3478a1924393c820fd, type: 3}
+  kelp:
+  - {fileID: 21300000, guid: b4dbbf985721b254fab174621247b8c0, type: 3}
+  - {fileID: 21300000, guid: 6069a590df2e88a40a0a4cc68511f167, type: 3}
+  - {fileID: 21300000, guid: 309a8def505d32b48a07db14637ebbb5, type: 3}
+  - {fileID: 21300000, guid: 58b421bf8b692b04ab2dddcd25db4c10, type: 3}
+  - {fileID: 21300000, guid: 5914df7836a2cb640b033682802a9203, type: 3}
+  - {fileID: 21300000, guid: ebc7cf72ee95a474db7a588bf9db2122, type: 3}
+  kelpRear:
+  - {fileID: 21300000, guid: 5eced38e856547642a16616475f806f1, type: 3}
+  - {fileID: 21300000, guid: 103745ece772f2d4497be19de58e3325, type: 3}
+  - {fileID: 21300000, guid: 237ffb667756d86499fcef1b8bd368ae, type: 3}
+  - {fileID: 21300000, guid: d9a684dc1be0aca46b8c8b9471f22837, type: 3}
+  - {fileID: 21300000, guid: 102f60f2f917b0a40a3d34fe4731893b, type: 3}
+  - {fileID: 21300000, guid: 326972c345ace9f4c85432578b99c1bf, type: 3}
+  light:
+  - {fileID: 21300000, guid: 724e1a053a39ab14e927731eeb9196da, type: 3}
+  - {fileID: 21300000, guid: f71b0541c64b8124b9b404a8930d7e64, type: 3}
+  - {fileID: 21300000, guid: add34b9fd82840648bebff60dd163a4a, type: 3}
+  - {fileID: 21300000, guid: 3d71621f899ebca47a3e1f131e0d2eee, type: 3}
+  - {fileID: 21300000, guid: c175767cd0f4c724fa33e78910a8bafe, type: 3}
+  - {fileID: 21300000, guid: 85f6b461ec8b1b649b6bf5e3a56dc068, type: 3}
+  caustic:
+  - {fileID: 21300000, guid: a248349bd5087ad428153daddc477faf, type: 3}
+  - {fileID: 21300000, guid: 023481360a6a3b940b2d7836bec14cec, type: 3}
+  - {fileID: 21300000, guid: 33435ddaa600da0468ce8b88aea513bc, type: 3}
+  - {fileID: 21300000, guid: f0c31122027ffbe488605fb4e63f9794, type: 3}
+  glare:
+  - {fileID: 21300000, guid: e7501c4566a5f2d428f30b5660241762, type: 3}
+  - {fileID: 21300000, guid: 7ace1d271b9cac44a95e0fb2dc83e586, type: 3}
+  - {fileID: 21300000, guid: 3cb9995b6d589d64b9f4841c123c3748, type: 3}
+  - {fileID: 21300000, guid: 241bc60658fe8ab4b873fea3d54694e3, type: 3}
+  - {fileID: 21300000, guid: da2271ea2695cbb448a49a0e864ba957, type: 3}
+  - {fileID: 21300000, guid: 9bbbbd3119aff79429fba3473744943e, type: 3}
+  - {fileID: 21300000, guid: d28925466356a9a429342303b00ff341, type: 3}
+  - {fileID: 21300000, guid: 6bd160c33a0fcb840b509e3b5bea4112, type: 3}
+  - {fileID: 21300000, guid: 7427b51bd7058024187e064bad8153dd, type: 3}
+  - {fileID: 21300000, guid: f08c486d0edace84682e8636380702ed, type: 3}
+  - {fileID: 21300000, guid: 852d8ed6f4dc3c444aa850996420e759, type: 3}
+  - {fileID: 21300000, guid: f08639265a365b04caa3ab0ec34a2438, type: 3}
+  bubbles:
+  - {fileID: 21300000, guid: e3fd4841a0ba34548a95daa77803d5be, type: 3}
+  - {fileID: 21300000, guid: 74de1c0038196fd439a9f25f2462eb33, type: 3}
+  - {fileID: 21300000, guid: 8394a75d44e9b0c469048c3ebac0c63e, type: 3}
+  - {fileID: 21300000, guid: 99cb4c579be28364aa2244e5123a4d4a, type: 3}
+  props:
+  - name: bench
+    frames:
+    - {fileID: 21300000, guid: 10b758b9736fc2c4396885db800e7825, type: 3}
+  - name: info
+    frames:
+    - {fileID: 21300000, guid: 02c36a64dfb5bd94f8b5cd9b59ca0bcf, type: 3}
+  - name: plant
+    frames:
+    - {fileID: 21300000, guid: 7d62801e3a21c1d48b29db1bb7f2cf84, type: 3}
+    - {fileID: 21300000, guid: 8f7338ada5292824a8813bb53829dc39, type: 3}
+    - {fileID: 21300000, guid: c8dae92cd425bfa41980e13e138c5090, type: 3}
+  - name: fern
+    frames:
+    - {fileID: 21300000, guid: 871ac204953a1114190659c6ba6076be, type: 3}
+    - {fileID: 21300000, guid: 2729238c4c227a343aaacbd602dea684, type: 3}
+    - {fileID: 21300000, guid: 5c3f1d14eef067148ac08cfb91dc3a0b, type: 3}
+  - name: lamp
+    frames:
+    - {fileID: 21300000, guid: 683beee8170df3a4fad37eab2c6df2dd, type: 3}
+  - name: minitank
+    frames:
+    - {fileID: 21300000, guid: 4c0640131cd3fad4bafe68806e7efe25, type: 3}
+  exitBadgeA: {fileID: 21300000, guid: e77345430fb12d44b8205a41355f2c2c, type: 3}
+  exitBadgeB: {fileID: 21300000, guid: b8cb05ea2fee3e045aaa9809b2142a97, type: 3}
+  editButton: {fileID: 21300000, guid: 311d8574adfd1d2429f3ca3666c8d83b, type: 3}
+  ringFrames:
+  - {fileID: 21300000, guid: 31a4f1a2affe80e4788dbfa5352c2301, type: 3}
+  - {fileID: 21300000, guid: 3eecde54bad003f48a47b6664e8d823c, type: 3}
+  - {fileID: 21300000, guid: ffc71f19ee789e34fb354e3e9b1e37de, type: 3}
+  - {fileID: 21300000, guid: be11d233685ab7346a66d665d2fb419e, type: 3}
+  - {fileID: 21300000, guid: 5ed58abb5a028dc4189c31b8b96c0320, type: 3}
+  - {fileID: 21300000, guid: dcd31ac247a5cde40b88714e8b21d8a9, type: 3}
+  - {fileID: 21300000, guid: 4c7d2d35510277a49976d7624d36c8fc, type: 3}
+  centerDot: {fileID: 21300000, guid: 2ba7e3ac75fca5d43ad183783d23c4d7, type: 3}
+  pathDot: {fileID: 21300000, guid: fe44f223683cd7b42b58cfea8f8f4972, type: 3}
+  avatarFrames:
+  - {fileID: 21300000, guid: 1bfb115265ffb1b4eba0c5980e3523f8, type: 3}
+  - {fileID: 21300000, guid: 4920635ed24aa294da3a70e1435bcd47, type: 3}
+  - {fileID: 21300000, guid: 39d79d77d73760e43819d4283e5a46bc, type: 3}
+  - {fileID: 21300000, guid: 7862b00572a27234c962b9db829bcdbc, type: 3}
+  - {fileID: 21300000, guid: 47c9376a836940f408a92f34f7b3ef32, type: 3}
+  - {fileID: 21300000, guid: f349f9862740d16468d3e632df1c79e6, type: 3}
+  - {fileID: 21300000, guid: 886ae33749da6814a9dab66e06e65b3e, type: 3}
+  - {fileID: 21300000, guid: 1bbdd28ed4e393243aa5f6218e5e36bf, type: 3}
+  - {fileID: 21300000, guid: c355767b4ea917644bab9502c4d28db8, type: 3}
+  - {fileID: 21300000, guid: 1f2e077f9dbfad04096e5d32d2fb6787, type: 3}
+  - {fileID: 21300000, guid: 21697f521dafec049914aeae79d283ce, type: 3}
+  - {fileID: 21300000, guid: 2d910570135beb048a20fda964c377f5, type: 3}
+  - {fileID: 21300000, guid: cd3170e11754ed6418b5da7c8db316c5, type: 3}
+  - {fileID: 21300000, guid: 6b02082ea30bee24a88820d2f9b32357, type: 3}
+  - {fileID: 21300000, guid: 4f069f5784b8e584592ca64aba6bc612, type: 3}
+  - {fileID: 21300000, guid: 66643e54234b3344f9e1c106d785c0ec, type: 3}
+  - {fileID: 21300000, guid: da66de67172e8a7489a0b83ac34661f9, type: 3}
+  - {fileID: 21300000, guid: 9beac6f59ca0704469ccef9299d710b3, type: 3}
+  - {fileID: 21300000, guid: fa7629e3775bf794394338e7114811b9, type: 3}
+  - {fileID: 21300000, guid: 894cb6d838612a1409a367b688df83eb, type: 3}
+  - {fileID: 21300000, guid: 3122463d8106a3a4cb50d5312746efd5, type: 3}
+  - {fileID: 21300000, guid: 8cfda08c99458734d955fbdf7d71eaf1, type: 3}
+  - {fileID: 21300000, guid: a9e8ffe7f4783764daac15dd58a5bf1a, type: 3}
+  - {fileID: 21300000, guid: 8de936279ae63b748a3c11027dec2e13, type: 3}
+  doorLightCookie: {fileID: 21300000, guid: a0ecd5e388c6b554da3101a9d0db7910, type: 3}

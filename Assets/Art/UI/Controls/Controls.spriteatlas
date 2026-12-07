@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Controls
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 4
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: bb4e14aad5e11124da8805f5d5dd8c2b, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - f1ae7fe0cb5a5c240b107d34adb36a65: 21300000
+    - 5c04cf628a8fb2b42ade197d45bf32a3: 21300000
+    - 492082c4e796b6443bf44cc193bfb0dd: 21300000
+    - ed3b2035a8ddcf84b877e907f571cfa3: 21300000
+    - 3634cc85d8c42784597c865885b9202a: 21300000
+    - 5b6c8046f7591cf4181d1017c97cf09a: 21300000
+    - 4d6852b71cb10b74ab7d8d1e9e58f078: 21300000
+    - 79e9eaf7aae2ac347b34eac2cd1965f5: 21300000
+    - ee37dc487fc92f3428178f62c1846cb5: 21300000
+    - a1f5761a665f02d4c8e6f81f2329c436: 21300000
+    - c3fb9f9ac1f92a649be012061fae8969: 21300000
+    - ed865fca4ff3bdd43ad8ac43a4849027: 21300000
+    - 234d7e9bf4827c04da7fd461322efa52: 21300000
+    - c8121a2dc63c49343a7803f04c96fed7: 21300000
+    - 2c85488dd1bb1e048bd3d29a80ab1439: 21300000
+    - c88e0f8e1e78c6349ba9979c3f5a63d6: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: f1ae7fe0cb5a5c240b107d34adb36a65, type: 3}
+  - {fileID: 21300000, guid: 5c04cf628a8fb2b42ade197d45bf32a3, type: 3}
+  - {fileID: 21300000, guid: 492082c4e796b6443bf44cc193bfb0dd, type: 3}
+  - {fileID: 21300000, guid: ed3b2035a8ddcf84b877e907f571cfa3, type: 3}
+  - {fileID: 21300000, guid: 3634cc85d8c42784597c865885b9202a, type: 3}
+  - {fileID: 21300000, guid: 5b6c8046f7591cf4181d1017c97cf09a, type: 3}
+  - {fileID: 21300000, guid: 4d6852b71cb10b74ab7d8d1e9e58f078, type: 3}
+  - {fileID: 21300000, guid: 79e9eaf7aae2ac347b34eac2cd1965f5, type: 3}
+  - {fileID: 21300000, guid: ee37dc487fc92f3428178f62c1846cb5, type: 3}
+  - {fileID: 21300000, guid: a1f5761a665f02d4c8e6f81f2329c436, type: 3}
+  - {fileID: 21300000, guid: c3fb9f9ac1f92a649be012061fae8969, type: 3}
+  - {fileID: 21300000, guid: ed865fca4ff3bdd43ad8ac43a4849027, type: 3}
+  - {fileID: 21300000, guid: 234d7e9bf4827c04da7fd461322efa52, type: 3}
+  - {fileID: 21300000, guid: c8121a2dc63c49343a7803f04c96fed7, type: 3}
+  - {fileID: 21300000, guid: 2c85488dd1bb1e048bd3d29a80ab1439, type: 3}
+  - {fileID: 21300000, guid: c88e0f8e1e78c6349ba9979c3f5a63d6, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - JoystickBase_Active
+  - TapRing_6
+  - JoystickKnob_Active
+  - HomeLabelDot
+  - HomeButton_Idle
+  - TapRing_5
+  - TapCenter
+  - TapRing_0
+  - HomeButton_Active
+  - TapRing_3
+  - TapRing_4
+  - TapRing_2
+  - TapDot
+  - TapRing_1
+  - JoystickKnob_Idle
+  - JoystickBase_Idle
+  m_RenderDataMap: {}
+  m_Tag: Controls
+  m_IsVariant: 0
+  m_Guid: 834597d617108b04097251d8ad871cea

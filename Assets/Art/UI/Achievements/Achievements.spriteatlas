@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Achievements
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 4
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 006866ea3b3a21449a553ab59e84af23, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 5631523582231944ca70a0440750360c: 21300000
+    - 357fa006de50b80468a0d8e9620714a5: 21300000
+    - 601b7307ed263ff44a8bacae69f824f6: 21300000
+    - f247ed27774798144925730c1347c5d8: 21300000
+    - 4177660bdf706114c8f9417449c3d63b: 21300000
+    - 3ad1b62b20c73e445a68ea30c3fdfc25: 21300000
+    - 3d4012fb2aba5a04b9a0489cd3b41f65: 21300000
+    - ebc8d2bee43949a4bba80c0e89b2d3b6: 21300000
+    - 6a97a30ffff91c344aa4c21783166d09: 21300000
+    - e7f22c3f7dbc4e8489d4edd8bfe3cf16: 21300000
+    - df42704f8cdb45a4cbf9b0066f926a3c: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 5631523582231944ca70a0440750360c, type: 3}
+  - {fileID: 21300000, guid: 357fa006de50b80468a0d8e9620714a5, type: 3}
+  - {fileID: 21300000, guid: 601b7307ed263ff44a8bacae69f824f6, type: 3}
+  - {fileID: 21300000, guid: f247ed27774798144925730c1347c5d8, type: 3}
+  - {fileID: 21300000, guid: 4177660bdf706114c8f9417449c3d63b, type: 3}
+  - {fileID: 21300000, guid: 3ad1b62b20c73e445a68ea30c3fdfc25, type: 3}
+  - {fileID: 21300000, guid: 3d4012fb2aba5a04b9a0489cd3b41f65, type: 3}
+  - {fileID: 21300000, guid: ebc8d2bee43949a4bba80c0e89b2d3b6, type: 3}
+  - {fileID: 21300000, guid: 6a97a30ffff91c344aa4c21783166d09, type: 3}
+  - {fileID: 21300000, guid: e7f22c3f7dbc4e8489d4edd8bfe3cf16, type: 3}
+  - {fileID: 21300000, guid: df42704f8cdb45a4cbf9b0066f926a3c, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - DiamondBg
+  - Icon_2
+  - Icon_0
+  - Trophy
+  - Icon_1
+  - RowReady
+  - Diamond11
+  - Close
+  - AlertDot
+  - Row
+  - Diamond9
+  m_RenderDataMap: {}
+  m_Tag: Achievements
+  m_IsVariant: 0
+  m_Guid: 4ad47a7c50659f14587e549df75860ed

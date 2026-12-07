@@ -1,0 +1,611 @@
+fileFormatVersion: 2
+guid: 724e1a053a39ab14e927731eeb9196da
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6573007568610082879
+    second: tank_light_0_0
+  - first:
+      213: -651972804019116312
+    second: tank_light_0_1
+  - first:
+      213: 7585090544954549149
+    second: tank_light_0_2
+  - first:
+      213: -5789831052648453460
+    second: tank_light_0_3
+  - first:
+      213: 210031618158557733
+    second: tank_light_0_4
+  - first:
+      213: -7141943760238590120
+    second: tank_light_0_5
+  - first:
+      213: 6457342611087767676
+    second: tank_light_0_6
+  - first:
+      213: -1697394065411208619
+    second: tank_light_0_7
+  - first:
+      213: -1550563864935368874
+    second: tank_light_0_8
+  - first:
+      213: -3014028671538407619
+    second: tank_light_0_9
+  - first:
+      213: -4785857728113179228
+    second: tank_light_0_10
+  - first:
+      213: -8915730170680911960
+    second: tank_light_0_11
+  - first:
+      213: 5959403481157254525
+    second: tank_light_0_12
+  - first:
+      213: -6509131371577965316
+    second: tank_light_0_13
+  - first:
+      213: -9195218249204618179
+    second: tank_light_0_14
+  - first:
+      213: 1424361530419837033
+    second: tank_light_0_15
+  - first:
+      213: -6561551492611305196
+    second: tank_light_0_16
+  - first:
+      213: -3276621694988051636
+    second: tank_light_0_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tank_light_0_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 165
+        width: 58
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cfba0f017cf7c4a0800000000000000
+      internalID: -6573007568610082879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 319
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6a935603ab3f6f0800000000000000
+      internalID: -651972804019116312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_2
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 312
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93a031c9a7a34960800000000000000
+      internalID: 7585090544954549149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_3
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 322
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caaec5d555366afa0800000000000000
+      internalID: -5789831052648453460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_4
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 250
+        width: 47
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52af0f7d4ae2ae200800000000000000
+      internalID: 210031618158557733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_5
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 315
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 857492d5df7b2ec90800000000000000
+      internalID: -7141943760238590120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_6
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 292
+        width: 28
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7831ee64e61d9950800000000000000
+      internalID: 6457342611087767676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_7
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 300
+        width: 28
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a0f473715a178e0800000000000000
+      internalID: -1697394065411208619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_8
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 298
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65778fc416a4b7ae0800000000000000
+      internalID: -1550563864935368874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_9
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 260
+        width: 21
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d375c1a64e40c26d0800000000000000
+      internalID: -3014028671538407619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_10
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 288
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a5814ab0c7359db0800000000000000
+      internalID: -4785857728113179228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_11
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 165
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7d457b5a6f44480800000000000000
+      internalID: -8915730170680911960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_12
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 248
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7dba9f44ed04b250800000000000000
+      internalID: 5959403481157254525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_13
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 190
+        width: 21
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf48eb0218beaa5a0800000000000000
+      internalID: -6509131371577965316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_14
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 165
+        width: 29
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c28ff78b5046080800000000000000
+      internalID: -9195218249204618179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_15
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 165
+        width: 44
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 968f76ce34954c310800000000000000
+      internalID: 1424361530419837033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_16
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 165
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411187b9eafa0f4a0800000000000000
+      internalID: -6561551492611305196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tank_light_0_17
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 254
+        width: 12
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4b16eebde91782d0800000000000000
+      internalID: -3276621694988051636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tank_light_0_0: -6573007568610082879
+      tank_light_0_1: -651972804019116312
+      tank_light_0_10: -4785857728113179228
+      tank_light_0_11: -8915730170680911960
+      tank_light_0_12: 5959403481157254525
+      tank_light_0_13: -6509131371577965316
+      tank_light_0_14: -9195218249204618179
+      tank_light_0_15: 1424361530419837033
+      tank_light_0_16: -6561551492611305196
+      tank_light_0_17: -3276621694988051636
+      tank_light_0_2: 7585090544954549149
+      tank_light_0_3: -5789831052648453460
+      tank_light_0_4: 210031618158557733
+      tank_light_0_5: -7141943760238590120
+      tank_light_0_6: 6457342611087767676
+      tank_light_0_7: -1697394065411208619
+      tank_light_0_8: -1550563864935368874
+      tank_light_0_9: -3014028671538407619
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: bake:590C429792802EBE505399B54BE9714C
+  assetBundleName: 
+  assetBundleVariant: 

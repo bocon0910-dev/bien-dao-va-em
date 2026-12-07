@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BoatShop
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 4
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: e8b9f216c96be2b4591bbb7ff07c414a, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 93bc73508c5400c41ba043055a7d61f3: 21300000
+    - 2f07e338164a8944f914ff83f0f451af: 21300000
+    - 21fa5e4b43d78804695ed1ca52bfea2d: 21300000
+    - b0d5f72d6d6c0154e9efef46bf631760: 21300000
+    - 24e3492e60d66684ab2aafd9741d9186: 21300000
+    - 930442de645f6164f8811e3786f5e794: 21300000
+    - 33134eee6ffbc994b8aa4db4bd81847c: 21300000
+    - cda054efe20ea1b4d8e6b28044332d27: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 93bc73508c5400c41ba043055a7d61f3, type: 3}
+  - {fileID: 21300000, guid: 2f07e338164a8944f914ff83f0f451af, type: 3}
+  - {fileID: 21300000, guid: 21fa5e4b43d78804695ed1ca52bfea2d, type: 3}
+  - {fileID: 21300000, guid: b0d5f72d6d6c0154e9efef46bf631760, type: 3}
+  - {fileID: 21300000, guid: 24e3492e60d66684ab2aafd9741d9186, type: 3}
+  - {fileID: 21300000, guid: 930442de645f6164f8811e3786f5e794, type: 3}
+  - {fileID: 21300000, guid: 33134eee6ffbc994b8aa4db4bd81847c, type: 3}
+  - {fileID: 21300000, guid: cda054efe20ea1b4d8e6b28044332d27, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - BoatIcon_1
+  - BoatBox
+  - BoatIcon_3
+  - BoatIcon_2
+  - BoatMark
+  - Coin
+  - CloseButton
+  - BoatIcon_0
+  m_RenderDataMap: {}
+  m_Tag: BoatShop
+  m_IsVariant: 0
+  m_Guid: 5333c3722c4ffeb4791048f256b16841

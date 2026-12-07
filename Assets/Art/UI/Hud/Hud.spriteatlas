@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Hud
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 4
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 9a1ee110020c2dc4b904bfda866ed8c9, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - d12e0e51739dac8498fcfc208c6bf2da: 21300000
+    - 5abb61321110afd4691d05bb9022dfe6: 21300000
+    - c0b26b37f96f5d64ea953ab464ff9cd8: 21300000
+    - a1a2173b5f99b0b40a083dac53031a55: 21300000
+    - 3ce40fee9ddcaab49911d7622517e185: 21300000
+    - 397f048ffb0b54f45857acf1bab70042: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: d12e0e51739dac8498fcfc208c6bf2da, type: 3}
+  - {fileID: 21300000, guid: 5abb61321110afd4691d05bb9022dfe6, type: 3}
+  - {fileID: 21300000, guid: c0b26b37f96f5d64ea953ab464ff9cd8, type: 3}
+  - {fileID: 21300000, guid: a1a2173b5f99b0b40a083dac53031a55, type: 3}
+  - {fileID: 21300000, guid: 3ce40fee9ddcaab49911d7622517e185, type: 3}
+  - {fileID: 21300000, guid: 397f048ffb0b54f45857acf1bab70042, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - BagButton_1
+  - MoneyBg
+  - BagButton_3
+  - Coin
+  - BagButton_2
+  - BagButton_0
+  m_RenderDataMap: {}
+  m_Tag: Hud
+  m_IsVariant: 0
+  m_Guid: 5688e78cbed621544ac04b67795bab02

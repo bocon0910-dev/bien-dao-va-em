@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f492ed330c00d4785dc6ae3dab251b, type: 3}
+  m_Name: FishingArt
+  m_EditorClassIdentifier: Assembly-CSharp::Beach.Fishing.FishingArtAsset
+  poses:
+  - {fileID: 21300000, guid: 5c3abd7eba4cca8459b956c9408bbf38, type: 3}
+  - {fileID: 21300000, guid: d0dc558432c23b245b0bff8d6430aec8, type: 3}
+  - {fileID: 21300000, guid: 19a0fa9b1e5c04a4493012e75163632c, type: 3}
+  - {fileID: 21300000, guid: 6e302f863a758344496e978daee86b8a, type: 3}
+  - {fileID: 21300000, guid: 025fa7ca63bfc9f4cb104892dcbfe601, type: 3}
+  - {fileID: 21300000, guid: 74da3d5ea73f19e43ad0d63889d1fac7, type: 3}
+  - {fileID: 21300000, guid: c4393c581b0aa704ebea8afd9d47326d, type: 3}
+  - {fileID: 21300000, guid: bffdc0e8d604b1440bf98a324311ec02, type: 3}
+  - {fileID: 21300000, guid: f3085416216f86c468a6fd589da28327, type: 3}
+  - {fileID: 21300000, guid: 0eab63631007bc64c9f4d59133f05ff2, type: 3}
+  - {fileID: 21300000, guid: 9c6d0c5924afbdd4a83d1c0c7db5a057, type: 3}
+  - {fileID: 21300000, guid: b65ea2a871af89340aa0a80651cb1c99, type: 3}
+  - {fileID: 21300000, guid: 1dab21b7cbc99f14ba1d3ccf5e2e2b50, type: 3}
+  - {fileID: 21300000, guid: d5e50b48811ceb64d9806ff4fa2b93e5, type: 3}
+  - {fileID: 21300000, guid: 9cc3c9f002df2da4fb42f88bcfedb1ec, type: 3}
+  - {fileID: 21300000, guid: 2e1e1f1ce3de1694f88ad7238eea1b06, type: 3}
+  - {fileID: 21300000, guid: 9378652e3c8a6e444a7ffa9831b85ac4, type: 3}
+  - {fileID: 21300000, guid: ba2d78ac732363647ae0d3b9b07baf8f, type: 3}
+  - {fileID: 21300000, guid: 9bcc7ec5d20c44a4cacf08da1f3539a1, type: 3}
+  - {fileID: 21300000, guid: 1fe9e215c65c404489ca83d90e027aa3, type: 3}
+  - {fileID: 21300000, guid: 94bfa8f5fafff7d42a5b56ae377feea5, type: 3}
+  - {fileID: 21300000, guid: 0b602278fd1fe614aa6e1d89e050f0a5, type: 3}
+  - {fileID: 21300000, guid: 2415d98c5244aef4ba52e885ddd1cc8c, type: 3}
+  - {fileID: 21300000, guid: 4adb3c2451ba6d94aaf67d95e89c2eaa, type: 3}
+  bobber: {fileID: 21300000, guid: cdc9ae8496b404448a910b754dca27db, type: 3}
+  bobberGlow: {fileID: 21300000, guid: 74158540220a96a4da8ba2efb34498bd, type: 3}
+  bubbleDots:
+  - {fileID: 21300000, guid: b6ebc5ff47adbb14494d531b09056033, type: 3}
+  - {fileID: 21300000, guid: 492f94324feda574fb6ea2884d0227ee, type: 3}
+  - {fileID: 21300000, guid: 8163b0ff05b050b44a641d15dc8794b2, type: 3}
+  alert: {fileID: 21300000, guid: e996e1577156ffd4bb213e04fd6b9112, type: 3}
+  alertFlash: {fileID: 21300000, guid: 62bb0a6b981006c45af9bfd8b5133b4e, type: 3}
+  rodBadge: {fileID: 21300000, guid: 0ac0a19211ffc754ba8e1cbf9159ea49, type: 3}
+  rodBadgeGlow: {fileID: 21300000, guid: 4b90d06d5d2f3cd4199200e2788513e8, type: 3}
+  sparkle:
+  - {fileID: 21300000, guid: 6e593ad3d538b944aabc030b286fbec6, type: 3}
+  - {fileID: 21300000, guid: 93ef27ad75b4711479dcf487aae612e8, type: 3}
+  - {fileID: 21300000, guid: 0e0b08d874f7ac54b82b19bd8bada5e8, type: 3}
+  moodAngry:
+  - {fileID: 21300000, guid: bbde773229f859a4a9d4b8a5cee2a40f, type: 3}
+  - {fileID: 21300000, guid: cfc1502bbb5685043b9a65156f54fe83, type: 3}
+  moodSleep:
+  - {fileID: 21300000, guid: 1fc89bbcb327e58428efbf1a6e203c38, type: 3}
+  - {fileID: 21300000, guid: 89ea0e52d91f00346b9c50adf3012895, type: 3}
+  - {fileID: 21300000, guid: 439c342f6887f3f4c8c7420930d72f18, type: 3}
+  tapRipple:
+  - {fileID: 21300000, guid: 0124097f020753d40a24d95cf5060774, type: 3}
+  - {fileID: 21300000, guid: 3496a57b8b884e84587b78e9b82f5308, type: 3}
+  - {fileID: 21300000, guid: 081bce44ce28dfc40a7b9a8b96854b52, type: 3}
+  bobberLightCookie: {fileID: 21300000, guid: 47b7cf7da93dcef4286b026b802aecf0, type: 3}
+  showLightCookie: {fileID: 21300000, guid: 216f3ac82c956514f8481ec213f9b4e8, type: 3}

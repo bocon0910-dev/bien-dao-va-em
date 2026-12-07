@@ -1,0 +1,150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Wonders
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 4
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: c8a40fe4f09ffca42a044d0fa6fcac7a, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 20a2f50028ff38445a6e29c5a53295e3: 21300000
+    - 419c587013d355b4e81d1ff4bae933a8: 21300000
+    - f29084c0e0338cf47a15f471212d4a5e: 21300000
+    - 974ee301299e3d84fa8bf8ccb9fb912c: 21300000
+    - 6b33a3b18c6d721428164c5d806eaa30: 21300000
+    - f7c582824847b004da2178194abe8774: 21300000
+    - 24800b1313c3e5141a2ad8ef3e2cd8cd: 21300000
+    - 9d04607310735d94a9a103621bae525f: 21300000
+    - b8a4f5c338d9f414187dd6b2692641ca: 21300000
+    - 730418c39fb118e4f91f6001971666b1: 21300000
+    - 18a3ba4448046be48a32d6710e0b1329: 21300000
+    - d7651f44c0758b74aa17565d6fb19611: 21300000
+    - 9fb04e0525efd404ca969dd38d3d7045: 21300000
+    - dc98daf565e63954393ddd27f789d4bf: 21300000
+    - ea7a4b46ebef3b148aa20701dafd5578: 21300000
+    - c3833a57e9702054d8b013011527b54c: 21300000
+    - d85302671b93085419797b7a8844bfd5: 21300000
+    - 7abd68878272a3b41b4dbfed6df42e42: 21300000
+    - 00165ba776417244bb11bf7f7a2f06ba: 21300000
+    - ad5a81d7cdab4534b9332fdafe3ba76e: 21300000
+    - b4b8d2689cccd4f4b998cf421ad27601: 21300000
+    - 77de92a8539bfca4a8bee8ee2d34d13d: 21300000
+    - 6e4c7cf85765ca34b9ae6f2deb37c209: 21300000
+    - c67cb83ac62e8fd49803be9f0d03faaa: 21300000
+    - e3e9e8ba122f2164e9e269b903aaa097: 21300000
+    - dc18c6cc735d4954796e51a3162daa23: 21300000
+    - eef8053d6bd784c489128f0b231f67f1: 21300000
+    - 32a85dddd7d7fae45a4d8dc0f57c8aed: 21300000
+    - b5c1db8f147a38746b77054562e9bb2f: 21300000
+    - 6211afcf91ccaa74ea57be2e6ba722fe: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 20a2f50028ff38445a6e29c5a53295e3, type: 3}
+  - {fileID: 21300000, guid: 419c587013d355b4e81d1ff4bae933a8, type: 3}
+  - {fileID: 21300000, guid: f29084c0e0338cf47a15f471212d4a5e, type: 3}
+  - {fileID: 21300000, guid: 974ee301299e3d84fa8bf8ccb9fb912c, type: 3}
+  - {fileID: 21300000, guid: 6b33a3b18c6d721428164c5d806eaa30, type: 3}
+  - {fileID: 21300000, guid: f7c582824847b004da2178194abe8774, type: 3}
+  - {fileID: 21300000, guid: 24800b1313c3e5141a2ad8ef3e2cd8cd, type: 3}
+  - {fileID: 21300000, guid: 9d04607310735d94a9a103621bae525f, type: 3}
+  - {fileID: 21300000, guid: b8a4f5c338d9f414187dd6b2692641ca, type: 3}
+  - {fileID: 21300000, guid: 730418c39fb118e4f91f6001971666b1, type: 3}
+  - {fileID: 21300000, guid: 18a3ba4448046be48a32d6710e0b1329, type: 3}
+  - {fileID: 21300000, guid: d7651f44c0758b74aa17565d6fb19611, type: 3}
+  - {fileID: 21300000, guid: 9fb04e0525efd404ca969dd38d3d7045, type: 3}
+  - {fileID: 21300000, guid: dc98daf565e63954393ddd27f789d4bf, type: 3}
+  - {fileID: 21300000, guid: ea7a4b46ebef3b148aa20701dafd5578, type: 3}
+  - {fileID: 21300000, guid: c3833a57e9702054d8b013011527b54c, type: 3}
+  - {fileID: 21300000, guid: d85302671b93085419797b7a8844bfd5, type: 3}
+  - {fileID: 21300000, guid: 7abd68878272a3b41b4dbfed6df42e42, type: 3}
+  - {fileID: 21300000, guid: 00165ba776417244bb11bf7f7a2f06ba, type: 3}
+  - {fileID: 21300000, guid: ad5a81d7cdab4534b9332fdafe3ba76e, type: 3}
+  - {fileID: 21300000, guid: b4b8d2689cccd4f4b998cf421ad27601, type: 3}
+  - {fileID: 21300000, guid: 77de92a8539bfca4a8bee8ee2d34d13d, type: 3}
+  - {fileID: 21300000, guid: 6e4c7cf85765ca34b9ae6f2deb37c209, type: 3}
+  - {fileID: 21300000, guid: c67cb83ac62e8fd49803be9f0d03faaa, type: 3}
+  - {fileID: 21300000, guid: e3e9e8ba122f2164e9e269b903aaa097, type: 3}
+  - {fileID: 21300000, guid: dc18c6cc735d4954796e51a3162daa23, type: 3}
+  - {fileID: 21300000, guid: eef8053d6bd784c489128f0b231f67f1, type: 3}
+  - {fileID: 21300000, guid: 32a85dddd7d7fae45a4d8dc0f57c8aed, type: 3}
+  - {fileID: 21300000, guid: b5c1db8f147a38746b77054562e9bb2f, type: 3}
+  - {fileID: 21300000, guid: 6211afcf91ccaa74ea57be2e6ba722fe, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - WreckChest_Open
+  - WhirlWarn_4
+  - TreasureRing_5
+  - WhirlWarn_5
+  - TreasureRing_6
+  - WhirlWarn_1
+  - TreasureRing_7
+  - TreasureRing_4
+  - ChestIcon_0
+  - ChestIcon_2
+  - TreasureRing_0
+  - ChestIcon_1
+  - Wreck
+  - WhirlWarn_3
+  - Whirlpool_5
+  - TreasureRing_2
+  - Whirlpool_6
+  - Whirlpool_0
+  - TreasureRing_3
+  - TreasureRing_1
+  - WhirlWarn_0
+  - WreckChest_ClosedA
+  - WhirlWarn_2
+  - Whirlpool_2
+  - Whirlpool_7
+  - Whirlpool_4
+  - WreckChest_ClosedB
+  - Whirlpool_1
+  - Whirlpool_3
+  - ChestIcon_3
+  m_RenderDataMap: {}
+  m_Tag: Wonders
+  m_IsVariant: 0
+  m_Guid: b0e10b22850f5bd4eba3a95e2d55f327

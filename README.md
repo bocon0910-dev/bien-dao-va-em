@@ -78,6 +78,8 @@ Mọi menu dựng scene đều **chỉ thêm thứ còn thiếu**, không đè l
 - **Cân bằng game** (độ khó kéo, cần câu, tốc độ thuyền): **BienDao → Dữ liệu**.
 - **Cá**: mỗi loài một file trong `Assets/Data/Fish` (số liệu + ô **Hình** kéo PNG vào). Thêm loài: Ctrl+D một file → đổi Mã, số liệu, hình → kéo vào `Systems/Fishing → Fish Database → Species`. Bỏ loài: xoá khỏi danh sách (file lưu ghi theo Mã nên không lệch). Cá thưởng đầu game: `Systems/Fishing → Starter …`; loài của thú săn bằng lao: `Systems/Sharks → Hunted Species`.
 - **Thanh kéo cá**: shader `Assets/Art/FightArc/FightArc.shader`. Mọi màu, bán kính, độ dày chỉnh trên `FightArc.mat` (chỉnh lúc Play thấy ngay); 2 con cá nhỏ ở hai đầu = `FightArcFrame.png`. Xem thử không cần Play: object "Xem thử thanh kéo (chỉ Editor)".
+- **Nhiệm vụ**: mỗi nhiệm vụ một file trong `Assets/Data/Quests` (Mã, Kiểu, tên, biểu tượng, số lần, thưởng). Chuỗi nhiệm vụ = danh sách trong `Assets/Data/QuestDatabase.asset` (ô `Systems/Quests → Quest Database`), làm từ trên xuống. Thêm: Ctrl+D một file → đổi Mã + nội dung → kéo vào danh sách. File lưu ghi theo Mã nên đổi chỗ / thêm / bỏ không lệch tiến độ.
+- **Hội thoại**: mỗi đoạn một file trong `Assets/Data/Dialogues` (người nói, mã chân dung, các câu). Lời chào / lời kết thuyền trưởng gắn trong Quest Database; lời Lão Khải ở `Systems/Lighthouse → Khai Dialogue`.
 - **Vùng biển lái thuyền**: chọn `World/Sea/SeaArea`, kéo tay cầm trong Scene view (tâm/đáy, bề ngang, độ xiên, mốc bến, mép từng vùng). Tên + mét từng vùng: **BienDao → Dữ liệu → Mở vùng biển …**. Mỗi đảo một SeaArea riêng.
 - **Thêm vật mới cho hệ thống**: đặt object vào `World` (hoặc tạo prefab), thêm ô `[SerializeField]` kèm `[Tooltip]` vào hệ thống trong `Systems`, rồi kéo object vào ô.
 

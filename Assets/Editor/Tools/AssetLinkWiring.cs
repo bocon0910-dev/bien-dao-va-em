@@ -56,6 +56,8 @@ static class AssetLinkWiring
             c |= FillArray<Boat>(root, "Systems/Boat", "shipArt", 4, i => i == 0 ? null : R + "Boats/Ship" + i + ".asset", filled, empty);
             c |= FillArray<Sharks>(root, "Systems/Sharks", "predatorArt", 8, i => i <= 5 ? R + "Predators/Kind" + i + ".asset" : null, filled, empty);
             c |= Fill<Sharks>(root, "Systems/Sharks", filled, empty, ("predatorCommon", R + "Predators/Common.asset"));
+            c |= Fill<QuestUI>(root, "Systems/Quests", filled, empty, ("questDatabase", "Assets/Data/QuestDatabase.asset"));
+            c |= Fill<Lighthouse>(root, "Systems/Lighthouse", filled, empty, ("khaiDialogue", "Assets/Data/Dialogues/LaoKhai.asset"));
             c |= Fill<SeaWonders>(root, "Systems/SeaWonders", filled, empty, ("wondersArt", R + "Offshore/Wonders.asset"));
             c |= Fill<Lighthouse>(root, "Systems/Lighthouse", filled, empty, ("isleArt", R + "Offshore/Lighthouse.asset"));
             c |= Fill<AquariumSite>(root, "Systems/AquariumSite", filled, empty, ("aquariumArt", R + "Aquarium/AquariumArt.asset"));

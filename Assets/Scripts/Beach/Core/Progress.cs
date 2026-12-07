@@ -252,7 +252,7 @@ namespace Beach
         // ---------------- đảo băng ----------------
         public const int IceSpeciesNeeded = 30, IceUnlockPrice = 48800;     // ≈ 20 con Vực thẳm (Cần vàng + Tàu cá lớn) + album 30 loài
         /// THỬ NGHIỆM (chỉ trong Editor): true = tuyến Đảo Băng luôn mở sẵn. Đổi về false khi muốn chơi đúng luật.
-        public const bool DevIceOpen = false;
+        public static readonly bool DevIceOpen = false;      // readonly (không phải const) để trình biên dịch khỏi cảnh báo "code không chạy tới"
         /// Bản build thử nghiệm (define BIENDAO_TEST): số xu tối thiểu có sẵn khi mở game.
         public const int TestMoney = 100000;
         public static IslandId CurrentIsland { get; private set; }

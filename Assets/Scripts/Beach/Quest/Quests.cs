@@ -6,47 +6,26 @@ namespace Beach
 {
     public enum QuestKind { Welcome, Catch, Sell, RodUpgrade, CatchOnBoat, OwnBoat, Harpoon, Hunt, UnlockIce }
 
-    public class QuestDef
-    {
-        public QuestKind Kind;
-        public string Title;
-        public QuestIcon Icon;
-        public int Need = 1;        // số lần cần (câu 5 con, nâng 5 lần…)
-        public int Arg;             // OwnBoat: loại thuyền
-        public int Reward;          // xu thưởng khi xong
-    }
-
     /// <summary>
-    /// Chuỗi nhiệm vụ (kiêm hướng dẫn chơi), làm lần lượt từng cái:
-    ///  chào mừng (thuyền trưởng) → câu 5 cá → bán cá → nâng cần 5 lần → câu 5 cá trên thuyền → mua thuyền máy
-    ///  → mua lao móc → săn 3 cá mập → mua tàu cá lớn → mở Đảo Băng.
+    /// Chuỗi nhiệm vụ (kiêm hướng dẫn chơi), làm lần lượt từng cái. DANH SÁCH nằm ở file Quest Database
+    /// (Systems/Quests → Quest Database), mỗi nhiệm vụ một file trong Assets/Data/Quests. Ở đây chỉ là LUẬT: mỗi kiểu nhiệm vụ đếm gì.
     /// Nhiệm vụ kiểu "có thứ gì" (thuyền, lao, đảo, cấp cần) tự xong nếu đã có sẵn (bản lưu cũ);
     /// nhiệm vụ đếm (câu, bán, săn) đếm từ lúc nhận. Xong là tự nhận thưởng, nhiệm vụ mới hiện ngay.
-    /// Lưu riêng (PlayerPrefs "BienDao.Quest.v1"); F9 xoá cả file lưu game lẫn nhiệm vụ.
+    /// Lưu riêng (PlayerPrefs "BienDao.Quest.v1", ghi Mã nhiệm vụ đang làm); F9 xoá cả file lưu game lẫn nhiệm vụ.
     /// </summary>
     public static class Quests
     {
-        /// THỨ TỰ quan trọng: file lưu dùng chỉ số → chỉ thêm nhiệm vụ mới vào CUỐI.
-        public static readonly QuestDef[] All =
-        {
-            new QuestDef { Kind = QuestKind.Welcome,     Title = "Gặp thuyền trưởng",  Icon = QuestIcon.Check },
-            new QuestDef { Kind = QuestKind.Catch,       Title = "Câu 5 con cá",       Icon = QuestIcon.Fish,      Need = 5,  Reward = 50 },
-            new QuestDef { Kind = QuestKind.Sell,        Title = "Bán cá",             Icon = QuestIcon.Coin,      Reward = 50 },
-            new QuestDef { Kind = QuestKind.RodUpgrade,  Title = "Mua cần thường",     Icon = QuestIcon.Rod,       Need = 1,  Reward = 600 },
-            new QuestDef { Kind = QuestKind.CatchOnBoat, Title = "Câu 5 con cá",       Icon = QuestIcon.Boat,      Need = 5,  Reward = 300 },
-            new QuestDef { Kind = QuestKind.OwnBoat,     Title = "Mua thuyền máy",     Icon = QuestIcon.Motorboat, Arg = 1,   Reward = 1000 },
-            new QuestDef { Kind = QuestKind.Harpoon,     Title = "Mua lao móc",        Icon = QuestIcon.Harpoon,   Reward = 500 },
-            new QuestDef { Kind = QuestKind.Hunt,        Title = "Săn cá mập",         Icon = QuestIcon.Shark,     Need = 3,  Reward = 2000 },
-            new QuestDef { Kind = QuestKind.OwnBoat,     Title = "Mua tàu cá lớn",     Icon = QuestIcon.Trawler,   Arg = 2,   Reward = 5000 },
-            new QuestDef { Kind = QuestKind.UnlockIce,   Title = "Mở Đảo Băng",        Icon = QuestIcon.Island,    Reward = 10000 },
-        };
+        /// Chuỗi nhiệm vụ đang dùng = danh sách trong Quest Database (Systems/Quests). Đọc lại mỗi lần Load().
+        public static QuestDef[] All { get; private set; } = new QuestDef[0];
+        /// Ô Quest Database trống → không lưu đè tiến độ của người chơi.
+        static bool ready;
 
         /// Nhiệm vụ đang làm (All.Length = đã xong hết).
         public static int Index { get; private set; }
         /// Đếm của nhiệm vụ đang làm (câu / bán / săn được bao nhiêu kể từ lúc nhận).
         public static int Count { get; private set; }
         public static QuestDef Current => Index < All.Length ? All[Index] : null;
-        public static bool AllDone => Index >= All.Length;
+        public static bool AllDone => ready && Index >= All.Length;
         /// Tăng mỗi khi có gì đổi → thẻ nhiệm vụ vẽ lại.
         public static int Version { get; private set; }
         /// Đã nói lời kết (xong hết nhiệm vụ).
@@ -161,11 +140,14 @@ namespace Beach
         // ---------------- lưu / tải ----------------
         const string Key = "BienDao.Quest.v1";
 
-        [Serializable] class SaveData { public int index, count; public bool farewell; }
+        /// key = Mã nhiệm vụ đang làm · done = đã xong hết · index = số thứ tự (bản cũ chỉ có ô này).
+        [Serializable] class SaveData { public int index, count; public bool farewell; public string key; public bool done; }
 
         public static void Save()
         {
-            var d = new SaveData { index = Index, count = Count, farewell = FarewellSaid };
+            if (!ready) return;
+            var q = Current;
+            var d = new SaveData { index = Index, count = Count, farewell = FarewellSaid, key = q != null ? q.key : "", done = q == null };
             SaveStore.SetString(Key, JsonUtility.ToJson(d));
             SaveStore.Flush();
         }
@@ -173,13 +155,16 @@ namespace Beach
         public static void Load()
         {
             Index = 0; Count = 0; FarewellSaid = false;
+            var db = QuestDatabase.Load();
+            ready = db != null;
+            All = db != null ? db.chain.FindAll(q => q != null).ToArray() : new QuestDef[0];
             try
             {
                 string json = SaveStore.GetString(Key, "");
                 if (!string.IsNullOrEmpty(json))
                 {
                     var d = JsonUtility.FromJson<SaveData>(json);
-                    Index = Mathf.Clamp(d.index, 0, All.Length);
+                    Index = FindIndex(db, d);
                     Count = Mathf.Max(0, d.count);
                     FarewellSaid = d.farewell;
                 }
@@ -189,6 +174,24 @@ namespace Beach
                 Debug.LogWarning("[Beach] Không đọc được nhiệm vụ, làm lại từ đầu: " + e.Message);
             }
             Version++;
+        }
+
+        /// Nhiệm vụ đang làm trong file lưu → vị trí trong chuỗi hiện tại.
+        static int FindIndex(QuestDatabase db, SaveData d)
+        {
+            if (d.done) return All.Length;
+            if (!string.IsNullOrEmpty(d.key))
+            {
+                for (int i = 0; i < All.Length; i++) if (All[i].key == d.key) return i;
+                Debug.LogWarning("[Beach] Nhiệm vụ \"" + d.key + "\" trong file lưu không còn trong Quest Database – tiếp tục theo số thứ tự.");
+                return Mathf.Clamp(d.index, 0, All.Length);
+            }
+            // bản lưu cũ: số thứ tự theo danh sách cũ → nhiệm vụ → vị trí trong chuỗi mới
+            var legacy = db != null ? db.legacyOrder : null;
+            if (legacy == null || legacy.Count == 0) return Mathf.Clamp(d.index, 0, All.Length);
+            if (d.index >= legacy.Count) return All.Length;
+            int at = Array.IndexOf(All, legacy[Mathf.Max(0, d.index)]);
+            return at >= 0 ? at : Mathf.Clamp(d.index, 0, All.Length);
         }
 
         public static void ResetAll()

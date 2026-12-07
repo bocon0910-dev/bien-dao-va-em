@@ -170,7 +170,6 @@ static class UiInventoryAlbumBuilder
     static InventoryView BuildInventory()
     {
         const int PW = InventoryArt.PanelW, PH = InventoryArt.PanelH, IW = InventoryArt.InfoW;
-        string fishDir = InvDir + "/Fish";
 
         // ---- hình ----
         var bagIcons = new Sprite[4];
@@ -360,7 +359,6 @@ static class UiInventoryAlbumBuilder
     static AlbumView BuildAlbum(RectTransform albumBtn)
     {
         const int W = AlbumUI.W, H = AlbumUI.H;
-        string fishDir = AlbDir + "/Fish";
         Color32 clearC = new Color32(0, 0, 0, 0);
 
         // ---- hình ----

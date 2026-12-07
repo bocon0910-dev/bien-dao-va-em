@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8886431da41444cba415a92e7d5f0c9e, type: 3}
+  m_Name: ThuyenTruong_LoiKet
+  m_EditorClassIdentifier: 
+  speaker: "Thuy\u1ec1n tr\u01b0\u1edfng"
+  portraitId: captain
+  lines:
+  - "Gi\u1ecfi l\u1eafm! Tuy\u1ebfn \u0110\u1ea3o B\u0103ng \u0111\u00e3 m\u1edf r\u1ed3i \u0111\u1ea5y."
+  - "G\u1eb7p ta \u1edf \u0111\u1ea7u b\u1ebfn \u0111\u1ec3 l\u00ean t\u00e0u ra \u0111\u1ea3o nh\u00e9!"

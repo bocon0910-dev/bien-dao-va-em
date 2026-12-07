@@ -14423,6 +14423,7 @@ Transform:
   - {fileID: 184612635}
   - {fileID: 983068478}
   - {fileID: 976645704}
+  - {fileID: 1870747555}
   m_Father: {fileID: 908281876}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &576284370 stripped
@@ -32245,7 +32246,7 @@ MonoBehaviour:
   water: {fileID: 1948737387}
   fireLight: {fileID: 1540653870}
   bergs: {fileID: 184612636}
-  sea: {fileID: 0}
+  sea: {fileID: 1870747556}
   editorPreviews:
   - {fileID: 1917050427}
 --- !u!4 &908281876
@@ -54239,6 +54240,59 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1870747554
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1870747555}
+  - component: {fileID: 1870747556}
+  m_Layer: 0
+  m_Name: SeaArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1870747555
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870747554}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 575467999}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1870747556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870747554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18b0b8dec67d91648bc77f3d7b00e410, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BienDao::Beach.SeaArea
+  centerX: 128
+  bottomY: 200
+  halfBottom: 450
+  slope: 0.51
+  portY: 102
+  zones: {fileID: 11400000, guid: fcd119990ae2745448197d7c1ac46ba0, type: 2}
+  alwaysShow: 1
+  edgeColor: {r: 0.2, g: 0.9, b: 1, a: 0.9}
+  zoneColor: {r: 1, g: 0.85, b: 0.2, a: 0.9}
 --- !u!212 &1871325454 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 2658964309802102745, guid: dd87f6b3d8d60944fb8fe3cc8656e993, type: 3}

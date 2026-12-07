@@ -138,6 +138,7 @@ namespace Beach.UI
                 int fw = Mathf.RoundToInt((bw - 2) * Mathf.Clamp01(d.frac));
                 Color fc = d.money ? rowGoldColor : rowMintColor;
                 r.fill.gameObject.SetActive(fw > 0);
+                r.shine.gameObject.SetActive(fw > 0);      // vạch sáng là con của nền thanh (không theo fill) → phải tắt riêng, không thì 0/5 vẫn còn vạch cũ
                 if (fw > 0)
                 {
                     var fr = r.fill.rectTransform;

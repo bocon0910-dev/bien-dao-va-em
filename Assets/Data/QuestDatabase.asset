@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9345406be9a446bd977e591d70dbc2de, type: 3}
+  m_Name: QuestDatabase
+  m_EditorClassIdentifier: 
+  chain:
+  - {fileID: 11400000, guid: 42d000e1083541e4917bc2120a405d01, type: 2}
+  - {fileID: 11400000, guid: 32a5d6a8d5c64c2a9b2fd9a137f6bacd, type: 2}
+  - {fileID: 11400000, guid: e38e8cabeab24705a1523f321f865b6c, type: 2}
+  - {fileID: 11400000, guid: 985a1bad1ddc4960b94a46c0aa3ef8af, type: 2}
+  - {fileID: 11400000, guid: 00d0b3a9b8614d3492c4bfe96e6898b9, type: 2}
+  - {fileID: 11400000, guid: 668bb8d708f04d11ab6515984f4e1d90, type: 2}
+  - {fileID: 11400000, guid: 8f84d374ef9e414094f36afb6e7e84af, type: 2}
+  - {fileID: 11400000, guid: 86bc1f5cd0dd42778b81035cea8a86a4, type: 2}
+  - {fileID: 11400000, guid: 432357378b0e4fdcab374f871eea7f0c, type: 2}
+  - {fileID: 11400000, guid: fe05c7fd125e47a8a456e587ca3f0c1d, type: 2}
+  welcome: {fileID: 11400000, guid: cb7d9f5019154869981bcb6a4f078ac7, type: 2}
+  farewell: {fileID: 11400000, guid: fae5b394917f4ad988f4f4cf0fe8bc36, type: 2}
+  legacyOrder:
+  - {fileID: 11400000, guid: 42d000e1083541e4917bc2120a405d01, type: 2}
+  - {fileID: 11400000, guid: 32a5d6a8d5c64c2a9b2fd9a137f6bacd, type: 2}
+  - {fileID: 11400000, guid: e38e8cabeab24705a1523f321f865b6c, type: 2}
+  - {fileID: 11400000, guid: 985a1bad1ddc4960b94a46c0aa3ef8af, type: 2}
+  - {fileID: 11400000, guid: 00d0b3a9b8614d3492c4bfe96e6898b9, type: 2}
+  - {fileID: 11400000, guid: 668bb8d708f04d11ab6515984f4e1d90, type: 2}
+  - {fileID: 11400000, guid: 8f84d374ef9e414094f36afb6e7e84af, type: 2}
+  - {fileID: 11400000, guid: 86bc1f5cd0dd42778b81035cea8a86a4, type: 2}
+  - {fileID: 11400000, guid: 432357378b0e4fdcab374f871eea7f0c, type: 2}
+  - {fileID: 11400000, guid: fe05c7fd125e47a8a456e587ca3f0c1d, type: 2}

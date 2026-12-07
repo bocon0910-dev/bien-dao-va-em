@@ -21,6 +21,11 @@ namespace Beach.UI
     [DefaultExecutionOrder(-90)]
     public class QuestUI : MonoBehaviour
     {
+        [Header("File dữ liệu (bấm vào ô để tới file)")]
+        [Tooltip("Chuỗi nhiệm vụ + lời chào / lời kết của thuyền trưởng (Assets/Data/QuestDatabase.asset). Mỗi nhiệm vụ một file trong Assets/Data/Quests.")]
+        [SerializeField] QuestDatabase questDatabase;
+        public QuestDatabase QuestDb => questDatabase;
+
         public const int CardW = 100, CardMaxH = 50, RowH = 11;
         public const int DlgW = 172, DlgH = 56, DlgTextX = 40, DlgTextW = DlgW - DlgTextX - 6;
         const int OrderCard = 3149, OrderArrow = 3153, OrderHand = 3430, OrderTip = 3431, OrderDim = 3436, OrderDialog = 3440;
@@ -30,16 +35,6 @@ namespace Beach.UI
         static readonly Color32 Mint = C(120, 236, 150), MintDark = C(46, 150, 92), PlaceCol = C(140, 206, 236);
         static readonly Color32 TipCol = C(255, 238, 150);
 
-        public static readonly string[] WelcomeText =
-        {
-            "Chào mừng tới Đảo Dừa! Ta là thuyền trưởng ở bến này.",
-            "Biển quanh đây nhiều cá lắm. Thử câu 5 con cá xem nào!",
-        };
-        public static readonly string[] FarewellText =
-        {
-            "Giỏi lắm! Tuyến Đảo Băng đã mở rồi đấy.",
-            "Gặp ta ở đầu bến để lên tàu ra đảo nhé!",
-        };
 
         PlayerController player;
         Camera cam;
@@ -89,6 +84,13 @@ namespace Beach.UI
             q.OpenDialog(text, false);
             q.speaker = who; q.talkA = portraitIdle; q.talkB = portraitTalk; q.talkId = null; q.npcTalk = true;
             TalkingWith = who;
+        }
+
+        /// Mở hộp thoại theo file hội thoại (người nói + chân dung + các câu nằm trong file).
+        public static void Talk(DialogueAsset d)
+        {
+            if (d == null) { Debug.LogError("[BienDao] Ô hội thoại đang trống (kéo file trong Assets/Data/Dialogues vào)."); return; }
+            Talk(d.speaker, d.lines, d.portraitId);
         }
 
         /// Mở hộp thoại với NPC có chân dung trong PortraitAsset (Assets/Resources/UI/Portraits.asset), vd. "khai", "captain".
@@ -182,8 +184,8 @@ namespace Beach.UI
             if (!dialogOpen)
             {
                 bool calm = !Islands.Travelling && !FishingController.Busy && !PanelsOpen;
-                if (calm && Quests.Is(QuestKind.Welcome) && startT > 0.8f) OpenDialog(WelcomeText, false);
-                else if (calm && Quests.AllDone && !Quests.FarewellSaid && showingDone == null && doneQueue.Count == 0) OpenDialog(FarewellText, true);
+                if (calm && Quests.Is(QuestKind.Welcome) && startT > 0.8f) OpenCaptain(questDatabase != null ? questDatabase.welcome : null, false);
+                else if (calm && Quests.AllDone && !Quests.FarewellSaid && showingDone == null && doneQueue.Count == 0) OpenCaptain(questDatabase != null ? questDatabase.farewell : null, true);
                 if (!dialogOpen)
                 {
                     if (dlgView != null) { if (dlgView.panel.Shown) dlgView.Hide(); }
@@ -246,7 +248,7 @@ namespace Beach.UI
             dim.color = new Color(1, 1, 1, 0.35f * k);
         }
 
-        string FaceId => npcTalk && talkId != null ? talkId : "captain";
+        string FaceId => talkId ?? "captain";
 
         /// Chân dung PNG (PortraitAsset); thiếu asset thì tạm dựng từ hình vẽ code cũ.
         Sprite FaceSprite(bool talking)
@@ -274,6 +276,19 @@ namespace Beach.UI
                 faceCanvas[key] = c;
             }
             return c;
+        }
+
+        /// Lời chào / lời kết của thuyền trưởng (file trong Quest Database). Ô trống → báo đỏ và bỏ qua đoạn thoại để chuỗi nhiệm vụ không kẹt.
+        void OpenCaptain(DialogueAsset d, bool isFarewell)
+        {
+            if (d == null)
+            {
+                Debug.LogError("[BienDao] Quest Database → " + (isFarewell ? "Farewell" : "Welcome") + " đang trống: bỏ qua đoạn thoại của thuyền trưởng.", questDatabase);
+                if (isFarewell) Quests.SayFarewell(); else Quests.WelcomeDone();
+                return;
+            }
+            OpenDialog(d.lines, isFarewell);
+            speaker = d.speaker; talkId = d.portraitId;
         }
 
         void OpenDialog(string[] text, bool isFarewell)

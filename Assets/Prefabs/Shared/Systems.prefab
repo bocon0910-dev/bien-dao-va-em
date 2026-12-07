@@ -425,6 +425,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 847150bf61fd1f04cb73881ff723b4fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Beach.UI.QuestUI
+  questDatabase: {fileID: 11400000, guid: cbe1447ecdb04340937cce9ddd05337e, type: 2}
 --- !u!1 &2917989800915624542
 GameObject:
   m_ObjectHideFlags: 0
@@ -998,6 +999,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Beach.Lighthouse
   isleArt: {fileID: 11400000, guid: d1441a4fe2385a246aebada1831ec28a, type: 2}
+  khaiDialogue: {fileID: 11400000, guid: 56abfdb1ff90474fa2df973c7a970fda, type: 2}
   groundSr: {fileID: 0}
   towerSr: {fileID: 0}
   khaiSr: {fileID: 0}

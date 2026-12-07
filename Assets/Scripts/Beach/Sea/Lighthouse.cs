@@ -83,15 +83,6 @@ namespace Beach
         // đá ven đảo (khớp BeachArt.IsleGround): x, y, bán kính va chạm
         static readonly Vector3[] Boulders = { };      // đã bỏ đá ven đảo cho thuyền dễ cập
 
-        static readonly string[] KhaiText =
-        {
-            "Ồ… có người tới được tận đây cơ à? Hiếm lắm đấy.",
-            "Tôi là Khải. Ba mươi năm nay tôi lần theo một truyền thuyết của dân chài vùng này.",
-            "Họ gọi nó là Long Ngư Vực Thẳm – loài thằn lằn biển lẽ ra đã tuyệt chủng từ thời khủng long.",
-            "Cậu thấy bộ xương khổng lồ ngoài khơi rồi chứ? Đó chỉ là một con đã chết. Tôi tin vẫn còn một con sống dưới Vực thẳm.",
-            "Ngày xưa, mỗi lần ngọn hải đăng này sáng đèn, nó lại trồi lên. Nhưng đèn tắt đã lâu, cửa tháp cũng bị khoá chặt…",
-            "Nếu cậu tìm được cách thắp lại ngọn đèn, hãy quay lại tìm tôi.",
-        };
 
         // ---- vật thấy được: đặt sẵn trong scene bằng menu BienDao/Dựng lại (đã chạy)/Đảo hải đăng vào scene (con của object Lighthouse) ----
         // LƯU Ý: Center / TowerFoot / KhaiFoot / FirePos / TalkZone / bến / Walkable vẫn nằm trong code (gameplay) –
@@ -99,6 +90,8 @@ namespace Beach
         [Header("File dữ liệu + hình (mọi hệ thống khác đọc qua các ô này – bấm vào ô để tới file)")]
         [Tooltip("Hình đảo hải đăng: nền đảo, tháp, Lão Khải, lửa trại…")]
         [SerializeField] OffshoreArtAsset isleArt;
+        [Tooltip("Lời Lão Khải khi người chơi tới nói chuyện (Assets/Data/Dialogues/LaoKhai.asset).")]
+        [SerializeField] DialogueAsset khaiDialogue;
         public OffshoreArtAsset IsleArt => isleArt;
 
         [Header("Vật trong scene (để trống = code tự dựng tạm)")]
@@ -275,7 +268,7 @@ namespace Beach
                 if (action || hit)
                 {
                     UiKit.Consume();
-                    player.Facing = BeachArt.Facing.Left; QuestUI.Talk("Lão Khải", KhaiText, "khai");
+                    player.Facing = BeachArt.Facing.Left; QuestUI.Talk(khaiDialogue);
                 }
             }
             UpdateFarIcon(boat);

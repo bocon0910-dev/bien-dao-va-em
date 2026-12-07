@@ -7,7 +7,7 @@ namespace Beach.UI
     /// Thẻ cá hiện sau khi kéo cá lên (trượt từ trên xuống giữa-trên màn hình) + dòng nhắc "Chạm hoặc giữ để kéo!" + chữ nổi
     /// (vd. "Loài mới! Đã ghi vào album") trên Canvas. FishingController (logic) gọi ShowCard / PlaceCard / HideCard, hint, float.
     /// Khung thẻ là 5 hình PNG theo độ hiếm (đã vẽ sẵn ô cá + sao); tên, độ hiếm, cm, kg là chữ TextMeshPro; hình cá là sprite
-    /// từ FishSpriteAsset. Chỉnh tay mọi thứ trong scene.
+    /// của loài (1 PNG/loài, kéo vào file loài). Chỉnh tay mọi thứ trong scene.
     [ExecuteAlways]
     public class CatchCardView : MonoBehaviour
     {
@@ -96,8 +96,8 @@ namespace Beach.UI
             if (bigText.under != null) bigText.under.gameObject.SetActive(big);
             if (big) bigText.Set("Cỡ bự!");
 
-            // hình cá: sprite từ FishSpriteAsset (cỡ vừa ô); chưa xuất thì vẽ như cũ
-            Sprite s = SpriteFor(k.Species, fishMax.x, fishMax.y, out int w, out int h);
+            // hình cá: 1 PNG/loài (species.Sprite), thu nhỏ nếu lớn hơn ô; chưa gán thì ẩn
+            Sprite s = SpriteFor(k.Species, fishMax.x, fishMax.y, out float w, out float h);
             if (fishImage != null)
             {
                 fishImage.sprite = s;
@@ -106,7 +106,7 @@ namespace Beach.UI
                 rt.anchorMin = rt.anchorMax = new Vector2(0, 1);
                 rt.pivot = new Vector2(0, 1);
                 rt.sizeDelta = new Vector2(w, h);
-                rt.anchoredPosition = new Vector2(fishCenter.x - w / 2, -(fishCenter.y - h / 2));
+                rt.anchoredPosition = new Vector2(fishCenter.x - w / 2f, -(fishCenter.y - h / 2f));
             }
         }
 
@@ -121,21 +121,16 @@ namespace Beach.UI
             }
         }
 
-        /// Hình cá nhỏ vừa ô maxW × maxH: cỡ trong FishSpriteAsset (không có thì vẽ như cũ).
-        public static Sprite SpriteFor(FishSpecies sp, int maxW, int maxH, out int w, out int h)
+        /// Hình cá của loài, cỡ gốc của PNG; chỉ thu nhỏ (giữ tỉ lệ) khi lớn hơn ô maxW × maxH. Chưa gán Sprite thì trả null.
+        public static Sprite SpriteFor(FishSpecies sp, int maxW, int maxH, out float w, out float h)
         {
-            int L = FishData.DisplayLength((sp.MinCm + sp.MaxCm) * 0.5f);
-            Sprite last = null; w = h = 0;
-            for (; L >= 8; L--)
-            {
-                if (!FishSpriteAsset.TryGet(sp.Id, L, out var fs)) break;
-                last = fs.Sprite; w = fs.W; h = fs.H;
-                if (fs.W <= maxW && fs.H <= maxH) return last;
-            }
-            if (last != null) return last;
-            var c = FishData.Icon(sp, maxW, maxH);       // dự phòng khi chưa xuất hình cá
-            w = c.W; h = c.H;
-            return c.ToSprite(c.W / 2f, c.H / 2f);
+            var spr = sp != null ? sp.Sprite : null;
+            w = h = 0;
+            if (spr == null) return null;
+            w = spr.rect.width; h = spr.rect.height;
+            float k = Mathf.Min(1f, Mathf.Min(maxW / w, maxH / h));
+            w *= k; h *= k;
+            return spr;
         }
 
         // ---------------- nhắc + chữ nổi ----------------

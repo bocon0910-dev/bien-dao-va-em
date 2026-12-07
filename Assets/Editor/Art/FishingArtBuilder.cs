@@ -74,11 +74,11 @@ static class FishingArtBuilder
     static void PlacePreview()
     {
         if (Object.FindAnyObjectByType<FightArcPreview>(FindObjectsInactive.Include) != null) return;
-        var unlit = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Materials/SpriteUnlit.mat");
         var go = new GameObject("Xem thử thanh kéo (chỉ Editor)") { tag = "EditorOnly" };
         Undo.RegisterCreatedObjectUndo(go, "Xem thử thanh kéo");
         var sr = go.AddComponent<SpriteRenderer>();
-        sr.sharedMaterial = unlit;
+        sr.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/FightArc/FightArc.mat");          // shader thanh kéo (màu chỉnh trên Material)
+        sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/FightArc/FightArcFrame.png");               // khung: lưới pixel + 2 con cá
         sr.sortingOrder = 3000;
         var pv = go.AddComponent<FightArcPreview>();
         pv.tuning = AssetDatabase.LoadAssetAtPath<FightTuning>("Assets/Resources/Data/FightTuning.asset");

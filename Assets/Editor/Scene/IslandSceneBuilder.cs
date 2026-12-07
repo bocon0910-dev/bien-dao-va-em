@@ -90,7 +90,7 @@ static class IslandSceneBuilder
             EditorUtility.DisplayProgressBar(label, "Bến + nhà bè…", 0.3f);
             mb.Dock();
             EditorUtility.DisplayProgressBar(label, "Trại…", 0.45f);
-            map.campfire = mb.Camp(new Color(1f, 0.56f, 0.26f), 1.35f, out map.fireLight);
+            mb.Camp(new Color(1f, 0.56f, 0.26f), 1.35f, out map.fireLight);   // ngọn lửa: menu Đưa vào scene/Lửa trại
             var game = Object.FindAnyObjectByType<BeachGame>();
             if (game != null) { map.fireLight.color = game.fireColor; map.fireLight.intensity = game.fireIntensity; }
             EditorUtility.DisplayProgressBar(label, "Cây cối, đá, trang trí…", 0.6f);

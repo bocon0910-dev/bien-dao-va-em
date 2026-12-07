@@ -9,18 +9,19 @@ namespace Beach.Fishing
     ///  - Cần mạnh hơn cần đúng vùng → húc nhẹ đi (thấp nhất minRodScale); cần yếu hơn → húc mạnh lên (tối đa maxRodScale, trần maxJerkDeg).
     public static class FightStyle
     {
-        static FightTuning tuning;
+        static readonly AssetLink.Slot<FishingController, FightTuning> slot = new AssetLink.Slot<FishingController, FightTuning>(
+            o => o.Tuning, "Systems/Fishing → Fight Tuning", AssetLink.EditorFile<FightTuning>("Assets/Resources/Data/FightTuning.asset"));
+        static FightTuning empty;
 
-        /// File thông số đang dùng. FishingController gán từ Inspector; chưa gán thì tự tải từ Resources/Data/FightTuning.
+        /// File thông số đang gán ở Systems/Fishing → Fight Tuning. Ô trống → lỗi đỏ + số mặc định tạm.
         public static FightTuning T
         {
             get
             {
-                if (tuning == null) tuning = Resources.Load<FightTuning>("Data/FightTuning");
-                if (tuning == null) tuning = ScriptableObject.CreateInstance<FightTuning>();   // chưa có file: dùng số mặc định
-                return tuning;
+                var t = slot.Value;
+                if (t != null) return t;
+                return empty != null ? empty : empty = ScriptableObject.CreateInstance<FightTuning>();
             }
-            set { if (value != null) tuning = value; }
         }
 
         public static RarityFight R(Rarity r) => T.For(r);

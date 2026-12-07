@@ -28,7 +28,7 @@ static class PredatorArtBuilder
             Folder(KindDir); Folder(PartDir); Folder(LightDir); Folder(DataDir);
             for (int k = 0; k < Sharks.Kinds; k++)
             {
-                EditorUtility.DisplayProgressBar("Xuất hình thú dữ", Sharks.KindNames[k], k / 7f);
+                EditorUtility.DisplayProgressBar("Xuất hình thú dữ", "loài " + k, k / 7f);
                 SaveKind(k);
             }
             EditorUtility.DisplayProgressBar("Xuất hình thú dữ", "Hình dùng chung", 0.9f);

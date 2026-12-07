@@ -4,120 +4,52 @@ using static Beach.Pixel.Pal;
 
 namespace Beach.Fishing
 {
-    /// Thanh vòng cung khi kéo cá: hai đầu đỏ, giữa xanh, vạch trắng, vòng tiến độ bên trong.
+    /// Thanh vòng cung khi kéo cá: vẽ bằng shader Assets/Art/FightArc/FightArc.shader (màu + kích thước trên FightArc.mat).
+    /// Ở đây chỉ gửi TRẠNG THÁI từng khung cho shader. Hình 2 con cá nhỏ ở hai đầu = FightArcFrame.png.
     public static partial class FishArt
     {
+        /// Cỡ khung (px) = cỡ FightArcFrame.png. Dùng để đặt thanh trên đầu nhân vật.
         public const int ArcW = 116, ArcH = 48;
-        const float ArcCx = 58f, ArcTop = 12f, ArcR = 70f, ArcHalf = 42f * Mathf.Deg2Rad;
-        const float BarHalf = 5.6f, MarkerHalf = 8.6f, MeterR = 10f;       // thanh dày hơn (vòm cao hơn) cho chỗ "cục phình"
-        const float ArcLenPx = 2f * 42f * Mathf.Deg2Rad * 70f;             // chiều dài thanh theo px (đổi u → px)
 
+        static readonly int pMarker = Shader.PropertyToID("_Marker"), pGreen = Shader.PropertyToID("_GreenWidth"),
+                            pGreenC = Shader.PropertyToID("_GreenCenter"), pProgress = Shader.PropertyToID("_Progress"),
+                            pInGreen = Shader.PropertyToID("_InGreen"), pDanger = Shader.PropertyToID("_Danger"),
+                            pBlink = Shader.PropertyToID("_Blink"), pStreak = Shader.PropertyToID("_Streak"),
+                            pHit = Shader.PropertyToID("_HitGlow"), pCalm = Shader.PropertyToID("_Calm"),
+                            pGuide = Shader.PropertyToID("_Guide"), pBulgeN = Shader.PropertyToID("_BulgeCount"),
+                            pBulges = Shader.PropertyToID("_Bulges");
+
+        /// Gửi trạng thái thanh kéo cho shader của renderer (qua MaterialPropertyBlock: Material dùng chung không bị sửa).
         /// <param name="marker">vị trí vạch trắng 0..1 (trái → phải)</param>
-        /// <param name="green">bề rộng vùng xanh (tỉ lệ thanh), nằm giữa</param>
-        /// <param name="progress">thanh thời gian 0..1 (vòng trong)</param>
-        /// <param name="inGreen">vạch đang nằm trong vùng xanh</param>
-        /// <param name="danger">-1: sắp sổng (thanh thời gian gần hết)</param>
-        /// <param name="blink">pha nhấp nháy</param>
-        /// <param name="streak">đang giữ liền trong vùng xanh đủ lâu (chuỗi)</param>
-        /// <param name="bulges">cá giằng: vị trí (0..1) các "cục phình đỏ" đang chạy dọc thanh tới húc vạch trắng – mỗi cục = một cú giật</param>
+        /// <param name="green">bề rộng vùng xanh (tỉ lệ thanh)</param>
+        /// <param name="progress">thanh thời gian 0..1 (vòng trong): đầy = được cá, hết = sổng</param>
+        /// <param name="danger">-1: sắp sổng</param>
+        /// <param name="bulges">vị trí (0..1) các "cục phình" (mỗi cục = một cú giật), tối đa 4</param>
         /// <param name="hitGlow">0..1: vừa bị húc – viền thanh tỏa đỏ</param>
-        /// Vòng trong = thanh thời gian: bắt đầu ở giữa, màu theo vị trí (trái đỏ → giữa vàng → phải xanh);
-        /// đầy sang phải = được cá, lùi hết về trái = cá sổng. Vạch mờ ở giữa đánh dấu điểm xuất phát.
-        public static void DrawFightArc(PixelCanvas c, float marker, float green, float progress, bool inGreen, int danger, bool blink,
-                                        bool streak = false, float[] bulges = null, int bulgeCount = 0, float hitGlow = 0f,
-                                        float calm = 0f, int guide = -1, float greenCenter = 0.5f)
+        /// <param name="calm">0..1: cá mệt – viền dịu xanh</param>
+        /// <param name="guide">-1 tắt · 0..3 mũi tên "chạm" · 4..7 mũi tên "thả"</param>
+        public static void SetFightArc(SpriteRenderer sr, MaterialPropertyBlock mpb, float marker, float green, float progress, bool inGreen,
+                                       int danger, bool blink, bool streak = false, float[] bulges = null, int bulgeCount = 0,
+                                       float hitGlow = 0f, float calm = 0f, int guide = -1, float greenCenter = 0.5f)
         {
-            c.Clear();
-            Color32 ink = C(16, 12, 26), track = C(30, 36, 60, 235);
-            Color32 gr = C(92, 226, 84), yel = C(250, 214, 70), org = C(244, 140, 50), red = C(232, 70, 60), hot = C(255, 168, 150);
-            Color32 bulgeC = C(176, 18, 52), bulgeHi = C(255, 96, 120), bulgeInk = C(56, 0, 18);   // đỏ thẫm sẫm, khác hẳn đầu thanh đỏ cam
-            Color32 rim = Lerp(ink, C(255, 60, 46), Mathf.Clamp01(hitGlow));
-            if (calm > 0f) rim = Lerp(rim, C(110, 176, 236), Mathf.Clamp01(calm) * 0.85f);    // cá mệt: viền dịu xanh
-            float g0 = greenCenter - green / 2f, g1 = greenCenter + green / 2f;
-            float am = (marker * 2f - 1f) * ArcHalf;
-            float cyc = ArcTop + ArcR;
-
-            for (int y = 0; y < ArcH; y++)
-                for (int x = 0; x < ArcW; x++)
-                {
-                    float dx = x + 0.5f - ArcCx, dy = y + 0.5f - cyc;
-                    float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    float a = Mathf.Atan2(dx, -dy);
-                    float dr = r - ArcR;
-                    float over = (Mathf.Abs(a) - ArcHalf) * ArcR;       // px vượt quá đầu thanh
-                    if (over > 1.2f) continue;
-                    float u = (a / ArcHalf + 1f) * 0.5f;
-
-                    // cục phình: thanh nở dày ra (trong + ngoài) quanh vị trí mỗi cục, đầu cục tròn
-                    float swell = 0f;
-                    for (int i = 0; i < bulgeCount; i++)
-                    {
-                        float dpx = Mathf.Abs(u - bulges[i]) * ArcLenPx;
-                        float k = 1f - (dpx / 5.5f) * (dpx / 5.5f);
-                        if (k > swell) swell = k;
-                    }
-                    float half = BarHalf + 3f * swell;
-
-                    // vạch trắng
-                    float mdist = Mathf.Abs(a - am) * ArcR;
-                    if (mdist <= 2.4f && Mathf.Abs(dr) <= MarkerHalf)
-                    {
-                        c.Set(x, y, mdist <= 1.3f && Mathf.Abs(dr) <= MarkerHalf - 1.1f ? C(255, 255, 255) : ink);
-                        continue;
-                    }
-
-                    // thanh chính (+ cục phình)
-                    if (Mathf.Abs(dr) <= half)
-                    {
-                        if (Mathf.Abs(dr) > half - 1.1f || over > 0f) { c.Set(x, y, swell > 0.05f ? bulgeInk : rim); continue; }
-                        float b = (Noise.Bayer(x, y) - 0.5f) * 0.03f;
-                        float d = u < g0 ? g0 - u : u > g1 ? u - g1 : 0f;     // khoảng cách tới vùng xanh
-                        Color32 col = d <= 0f ? gr : d + b < 0.035f ? yel : d + b < 0.085f ? org : red;
-                        if (d > 0f && danger < 0 && blink && u < 0.5f) col = hot;
-                        if (d <= 0f && inGreen && blink) col = C(150, 250, 130);
-                        if (swell > 0.05f)
-                        {
-                            col = Lerp(col, bulgeC, Mathf.Clamp01(swell * 2.2f));
-                            if (dr > half - 2.8f && swell > 0.3f) col = bulgeHi;          // ánh sáng mép trên cục
-                            if (swell > 0.85f && dr > 0.5f && dr < 2.5f) col = C(255, 220, 228);   // đốm bóng: cục căng phồng
-                            c.Set(x, y, col);
-                            continue;
-                        }
-                        if (dr > 1.5f) col = Lerp(col, C(255, 255, 255), 0.25f);
-                        else if (dr < -1.5f) col = Mul(col, 0.74f);
-                        c.Set(x, y, col);
-                        continue;
-                    }
-
-                    // vừa bị húc: quầng đỏ tỏa ra ngoài viền thanh
-                    if (hitGlow > 0f && over <= 0f && Mathf.Abs(dr) <= half + 2.2f)
-                    {
-                        float k = hitGlow * (1f - (Mathf.Abs(dr) - half) / 2.2f);
-                        if (k * 0.9f > Noise.Bayer(x, y)) c.Set(x, y, C(255, 70, 50, (byte)Mathf.RoundToInt(80 + 140 * k)));
-                        if (dr > 0f) continue;
-                    }
-
-                    // vòng trong: thanh thời gian (đỏ → vàng → xanh theo vị trí)
-                    float pd = dr + MeterR;
-                    if (Mathf.Abs(pd) <= 2.6f)
-                    {
-                        if (Mathf.Abs(pd) > 1.6f || over > 0f) { c.Set(x, y, ink); continue; }
-                        Color32 fillC = u < 0.5f ? Lerp(C(232, 60, 52), C(250, 214, 70), u / 0.5f) : Lerp(C(250, 214, 70), C(92, 226, 84), (u - 0.5f) / 0.5f);
-                        if (pd < -0.6f) fillC = Mul(fillC, 0.78f);                                         // nửa dưới tối hơn: có khối
-                        if (inGreen && blink) fillC = Lerp(fillC, C(255, 255, 255), 0.25f);
-                        if (u <= progress && u > progress - 0.025f) fillC = streak && blink ? C(255, 255, 255) : Lerp(fillC, C(255, 255, 255), 0.6f);  // đầu thanh
-                        if (u <= progress && progress < 0.2f && blink) fillC = Lerp(fillC, C(255, 200, 190), 0.5f);    // sắp sổng: nháy
-                        Color32 tr = Mathf.Abs(u - 0.5f) < 0.008f ? C(110, 116, 150, 235) : track;           // vạch xuất phát ở giữa
-                        c.Set(x, y, u <= progress ? fillC : tr);
-                    }
-                }
-
-            // hướng dẫn (con cá đầu): ba mũi tên "›››" chạy từ vạch trắng sang phải – chạm là vạch đi về phía này
-            if (guide >= 0) GuideArrows(c, marker, guide % 4, cyc, guide >= 4);
-
-            // hai con cá nhỏ ở hai đầu thanh
-            TinyFish(c, 6, ArcH - 7, false);
-            TinyFish(c, ArcW - 7, ArcH - 7, true);
+            sr.GetPropertyBlock(mpb);
+            mpb.SetFloat(pMarker, marker);
+            mpb.SetFloat(pGreen, green);
+            mpb.SetFloat(pGreenC, greenCenter);
+            mpb.SetFloat(pProgress, progress);
+            mpb.SetFloat(pInGreen, inGreen ? 1f : 0f);
+            mpb.SetFloat(pDanger, danger);
+            mpb.SetFloat(pBlink, blink ? 1f : 0f);
+            mpb.SetFloat(pStreak, streak ? 1f : 0f);
+            mpb.SetFloat(pHit, hitGlow);
+            mpb.SetFloat(pCalm, calm);
+            mpb.SetFloat(pGuide, guide);
+            int n = bulges == null ? 0 : Mathf.Min(4, Mathf.Min(bulgeCount, bulges.Length));
+            var b = Vector4.zero;
+            for (int i = 0; i < n; i++) b[i] = bulges[i];
+            mpb.SetFloat(pBulgeN, n);
+            mpb.SetVector(pBulges, b);
+            sr.SetPropertyBlock(mpb);
         }
 
         /// Vòng sáng nở ra ở chỗ ngón tay chạm (3 khung, unlit).
@@ -140,21 +72,6 @@ namespace Beach.Fishing
                 frames[f] = c.ToSprite(10.5f, 10.5f);
             }
             return frames;
-        }
-
-        static void TinyFish(PixelCanvas c, int cx, int cy, bool flip)
-        {
-            Color32 w = C(240, 246, 255), ink = C(16, 12, 26);
-            int s = flip ? -1 : 1;
-            for (int dy = -2; dy <= 2; dy++)
-                for (int dx = -2; dx <= 3; dx++)
-                    if (dx * dx / 9f + dy * dy / 4f <= 1f) c.Set(cx + dx * s, cy + dy, w);
-            c.Set(cx - 3 * s, cy, w); c.Set(cx - 4 * s, cy - 1, w); c.Set(cx - 4 * s, cy + 1, w);
-            c.Set(cx - 5 * s, cy - 2, w); c.Set(cx - 5 * s, cy + 2, w);
-            c.Set(cx + 2 * s, cy - 1, ink);
-            // bọt nước
-            c.Set(cx + 1 * s, cy - 4, C(200, 230, 255, 200)); c.Set(cx - 2 * s, cy - 5, C(200, 230, 255, 160));
-            c.Set(cx + 4 * s, cy - 5, C(200, 230, 255, 160));
         }
 
         /// Mặt tròn 15×15 tô khối: thân + bóng dưới phải + đốm sáng trên trái, viền tối.
@@ -254,29 +171,6 @@ namespace Beach.Fishing
                 fr[f] = c;
             }
             return fr;
-        }
-
-        /// Ba mũi tên "›" nằm trên thanh, ngay bên phải vạch trắng; mũi tên sáng chạy lần lượt sang phải (phase 0..3).
-        /// left = true: mũi tên "‹‹‹" bên TRÁI vạch (thả tay → vạch trôi về trái).
-        static void GuideArrows(PixelCanvas c, float marker, int phase, float cyc, bool left = false)
-        {
-            string[] g = left ? new[] { "..#", ".##", "##.", ".##", "..#" } : new[] { "#..", "##.", ".##", "##.", "#.." };
-            for (int k = 0; k < 3; k++)
-            {
-                float u = left ? marker - 0.075f - 0.06f * k : marker + 0.075f + 0.06f * k;
-                if (u > 0.97f || u < 0.03f) break;
-                float a = (u * 2f - 1f) * ArcHalf;
-                int x0 = Mathf.RoundToInt(ArcCx + Mathf.Sin(a) * ArcR) - 1, y0 = Mathf.RoundToInt(cyc - Mathf.Cos(a) * ArcR) - 2;
-                bool hot = phase == k;
-                Color32 col = hot ? C(255, 255, 255) : C(255, 255, 255, 150), ink = C(16, 12, 26, hot ? (byte)255 : (byte)170);
-                for (int y = 0; y < g.Length; y++)
-                    for (int x = 0; x < 3; x++)
-                        if (g[y][x] == '#')
-                        {
-                            c.Set(x0 + x + 1, y0 + y, ink);          // bóng tối lệch phải: nổi trên mọi màu thanh
-                            c.Set(x0 + x, y0 + y, col);
-                        }
-            }
         }
     }
 }

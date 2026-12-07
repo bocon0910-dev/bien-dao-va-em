@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Map_Dau_Bua
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_map_dau_bua
+  displayName: "C\xE1 M\u1EADp \u0110\u1EA7u B\xFAa"
+  sprite: {fileID: 21300000, guid: 5ab3220cb725ecf4592acb6b589975c8, type: 3}
+  glow: {fileID: 0}
+  rarity: 3
+  zone: 2
+  weight: 0
+  minCm: 250
+  maxCm: 420
+  kgAtMax: 380
+  biteWindow: 1
+  minPrice: 0
+  pricePerKg: 0
+  strength: 0
+  giant: 1
+  huntPrice: 1500
+  info: "\u0110\xF4i m\u1EAFt \u1EDF hai \u0111\u1EA7u c\xE1i b\xFAa nh\xECn th\u1EA5y
+    m\u1ECDi ph\xEDa. Ch\u1EC9 s\u0103n \u0111\u01B0\u1EE3c b\u1EB1ng lao."

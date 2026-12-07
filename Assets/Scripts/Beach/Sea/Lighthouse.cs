@@ -33,7 +33,8 @@ namespace Beach
         }
 
         /// Tâm đảo trên bản đồ (≈ 9.520 px ra khơi từ bến – trong tầm Vực thẳm 9.750 px).
-        public static readonly Vector2 Center = new Vector2(BeachLayout.SeaCX, BeachLayout.PortY - 9520);
+        /// Số cố định theo chỗ đặt đảo hải đăng trong scene (Offshore/LighthouseIsle) – không đi theo SeaArea.
+        public static readonly Vector2 Center = new Vector2(128, 102 - 9520);
         static Vector2 Img(float x, float y) => new Vector2(Center.x - BeachArt.IsleCX + x, Center.y - BeachArt.IsleCY + y);
 
         public static Vector2 TowerFoot => Center + new Vector2(30, -22);
@@ -95,6 +96,11 @@ namespace Beach
         // ---- vật thấy được: đặt sẵn trong scene bằng menu BienDao/Dựng lại (đã chạy)/Đảo hải đăng vào scene (con của object Lighthouse) ----
         // LƯU Ý: Center / TowerFoot / KhaiFoot / FirePos / TalkZone / bến / Walkable vẫn nằm trong code (gameplay) –
         // kéo object trong scene chỉ dời HÌNH, không dời chỗ va chạm / vùng nói chuyện.
+        [Header("File dữ liệu + hình (mọi hệ thống khác đọc qua các ô này – bấm vào ô để tới file)")]
+        [Tooltip("Hình đảo hải đăng: nền đảo, tháp, Lão Khải, lửa trại…")]
+        [SerializeField] OffshoreArtAsset isleArt;
+        public OffshoreArtAsset IsleArt => isleArt;
+
         [Header("Vật trong scene (để trống = code tự dựng tạm)")]
         [Tooltip("Nền đảo + bến.")] [SerializeField] SpriteRenderer groundSr;
         [Tooltip("Tháp hải đăng.")] [SerializeField] SpriteRenderer towerSr;

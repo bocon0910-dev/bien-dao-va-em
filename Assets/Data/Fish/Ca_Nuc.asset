@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Nuc
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_nuc
+  displayName: "C\xE1 N\u1EE5c"
+  sprite: {fileID: 21300000, guid: c0f34073f43d9ec45b4e022c64db7b72, type: 3}
+  glow: {fileID: 0}
+  rarity: 0
+  zone: 0
+  weight: 40
+  minCm: 14
+  maxCm: 24
+  kgAtMax: 0.25
+  biteWindow: 1.3
+  minPrice: 8
+  pricePerKg: 40
+  strength: 20
+  giant: 0
+  huntPrice: 0
+  info: "\u0110\xE0n c\xE1 nh\u1ECF \xE1nh b\u1EA1c, quanh b\u1EBFn l\xFAc n\xE0o
+    c\u0169ng c\xF3."

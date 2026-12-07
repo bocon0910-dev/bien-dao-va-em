@@ -1,11 +1,11 @@
 using UnityEngine;
-using Beach.Pixel;
 
 namespace Beach.Fishing
 {
     /// "Xem thử" thanh kéo cá ngay trong Scene view, không cần Play: kéo các thanh trượt trong Inspector để thấy
     /// thanh hiện ra thế nào (vạch trắng, vùng xanh, cục phình đỏ, cá mệt…). Vùng xanh lấy theo FightTuning + độ hiếm
-    /// → chỉnh FightTuning là thấy ngay. Chỉ để xem: tự tắt khi Play (game vẽ thanh thật trên đầu nhân vật).
+    /// → chỉnh FightTuning là thấy ngay. Màu / kích thước: chỉnh trên Material của SpriteRenderer (FightArc.mat) – dùng chung với game.
+    /// SpriteRenderer cần: Sprite = FightArcFrame.png, Material = FightArc.mat. Chỉ để xem: tự tắt khi Play.
     [ExecuteAlways]
     [RequireComponent(typeof(SpriteRenderer))]
     public class FightArcPreview : MonoBehaviour
@@ -22,7 +22,7 @@ namespace Beach.Fishing
         [Range(0.2f, 0.8f)] public float greenCenter = 0.5f;
         [Tooltip("Thanh thời gian (vòng trong): 0 sổng · 1 được cá.")]
         [Range(0f, 1f)] public float progress = 0.5f;
-        [Tooltip("Vị trí các cục phình đỏ (0..1).")]
+        [Tooltip("Vị trí các cục phình đỏ (0..1), tối đa 4.")]
         public float[] bulges = { 0.15f };
         [Range(0f, 1f)] public float hitGlow;
         [Tooltip("Cá mệt: viền dịu xanh.")]
@@ -32,41 +32,29 @@ namespace Beach.Fishing
         [Tooltip("-1 tắt · 0..3 mũi tên \"chạm\" · 4..7 mũi tên \"thả\" (màn hướng dẫn).")]
         [Range(-1, 7)] public int guide = -1;
 
-        PixelCanvas canvas;
-        Texture2D tex;
         SpriteRenderer sr;
+        MaterialPropertyBlock mpb;
 
         void OnEnable()
         {
-            if (Application.isPlaying) { GetComponent<SpriteRenderer>().enabled = false; return; }
             sr = GetComponent<SpriteRenderer>();
-            canvas = new PixelCanvas(FishArt.ArcW, FishArt.ArcH);
-            tex = PixelCanvas.NewTexture(FishArt.ArcW, FishArt.ArcH);
-            tex.hideFlags = HideFlags.DontSave;
-            var s = PixelCanvas.MakeSprite(tex, FishArt.ArcW / 2f, FishArt.ArcH / 2f);
-            s.hideFlags = HideFlags.DontSave;
-            sr.sprite = s;
+            if (Application.isPlaying) { sr.enabled = false; return; }
+            mpb = new MaterialPropertyBlock();
+            if (sr.sprite == null || sr.sharedMaterial == null || sr.sharedMaterial.shader.name != "BienDao/FightArc")
+                Debug.LogWarning("[BienDao] Xem thử thanh kéo: SpriteRenderer cần Sprite = Assets/Art/FightArc/FightArcFrame.png và Material = FightArc.mat.", this);
             Redraw();
         }
 
-        void OnDisable()
-        {
-            if (sr != null && !Application.isPlaying) sr.sprite = null;
-            if (tex != null) DestroyImmediate(tex);
-        }
-
-        void OnValidate() { if (!Application.isPlaying && tex != null) Redraw(); }
+        void OnValidate() { if (!Application.isPlaying && mpb != null) Redraw(); }
 
         public void Redraw()
         {
-            if (canvas == null || tex == null) return;
+            if (sr == null || mpb == null) return;
             float g = useTuningGreen && tuning != null ? tuning.For(rarity).greenWidth : green;
             if (useTuningGreen && tuning != null) green = g;
             bool inGreen = Mathf.Abs(marker - greenCenter) <= g / 2f;
             var b = bulges ?? new float[0];
-            FishArt.DrawFightArc(canvas, marker, g, progress, inGreen, progress < 0.2f ? -1 : 0, blink, streak, b, b.Length, hitGlow, calm, guide, greenCenter);
-            tex.SetPixels32(canvas.Px);
-            tex.Apply(false);
+            FishArt.SetFightArc(sr, mpb, marker, g, progress, inGreen, progress < 0.2f ? -1 : 0, blink, streak, b, b.Length, hitGlow, calm, guide, greenCenter);
         }
     }
 }

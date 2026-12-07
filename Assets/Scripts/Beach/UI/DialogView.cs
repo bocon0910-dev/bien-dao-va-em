@@ -10,6 +10,11 @@ namespace Beach.UI
     {
         public static DialogView Instance { get; private set; }
 
+        [Header("File dữ liệu + hình (mọi hệ thống khác đọc qua các ô này – bấm vào ô để tới file)")]
+        [Tooltip("Chân dung NPC (thường / đang nói) cho hộp thoại.")]
+        [SerializeField] PortraitAsset portraits;
+        public PortraitAsset Portraits => portraits;
+
         public UiPanel panel;
         public Image portrait;
         public PixelText nameText;

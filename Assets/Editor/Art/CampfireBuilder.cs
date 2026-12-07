@@ -5,145 +5,102 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using Beach;
-using Beach.Pixel;
-using Beach.EditorTools;
 
-/// Menu BienDao/Dựng lại (đã chạy)/Lửa trại → sprite sheet + hạt (cách làm chuyên nghiệp):
-///  - Ngọn lửa: 8 khung × 10 khung/giây, chụp từ mô phỏng cũ làm điểm khởi đầu → 1 tấm PNG
-///    (Assets/Art/CoconutIsland/Campfire/CampfireFlame.png, 8 khung xếp ngang – mở bằng Aseprite / Photoshop sửa tay,
-///    lưu đè là game đổi theo) + Animation Clip "Campfire_Flame" + Animator.
-///  - Tàn lửa: Particle System (đốm 1 px, đổi màu theo tuổi).
-///  - Khói: Particle System dùng 8 sprite cụm khói dither (CampfireSmoke.png) chạy theo tuổi hạt.
-///  - Ánh lửa: Light2D có sẵn + FireFlicker (chập chờn, chỉnh trong Inspector).
-/// Mọi thông số chỉnh trong Inspector; chọn vật trong Scene view là thấy hạt chạy thử (không cần Play).
+/// Menu BienDao/Đưa vào scene/Lửa trại (PNG + Animator + hạt) – dùng cho MỌI đảo (chạy trong scene đang mở):
+///  - Ngọn lửa: tấm PNG 8 khung Assets/Art/CoconutIsland/Campfire/CampfireFlame.png (sửa tay bằng Aseprite / Photoshop,
+///    lưu đè là game đổi theo) + Animation Clip "Campfire_Flame" + Animator "Campfire.controller".
+///  - Tàn lửa: Particle System (đốm 1 px, đổi màu theo tuổi). Khói: Particle System chạy 8 khung CampfireSmoke.png.
+///  - Ánh lửa: Light2D của bản đồ (IslandMap → Fire Light) + FireFlicker.
+/// Không vẽ gì bằng code: chỉ đặt object dùng các file có sẵn. Mọi thông số chỉnh trong Inspector.
+/// Lửa trại kiểu cũ (component CampfireFx – mô phỏng bằng code) được chuyển sang kiểu này.
 static class CampfireBuilder
 {
     const string Dir = "Assets/Art/CoconutIsland/Campfire";
     const string AnimDir = "Assets/Animations/Campfire";
-    const int FlameFrames = 8;
     const float FlameFps = 10f;
-    const int SmokeFrames = 8, SmokeCell = 9;
+    const int SmokeCell = 9;
     const float PPU = 16f;
 
-    [MenuItem("BienDao/Dựng lại (đã chạy)/Lửa trại → sprite sheet + hạt")]
+    [MenuItem("BienDao/Đưa vào scene/Lửa trại (PNG + Animator + hạt)")]
     static void Build()
     {
         if (EditorApplication.isPlaying) { EditorUtility.DisplayDialog("Đang Play", "Hãy tắt Play trước.", "OK"); return; }
         var map = Object.FindAnyObjectByType<IslandMap>();
-        if (map == null) { EditorUtility.DisplayDialog("Chưa có bản đồ", "Hãy chạy BienDao/Dựng lại (đã chạy)/Dựng bản đồ Đảo Dừa vào scene trước.", "OK"); return; }
-        GameObject fire = map.campfire != null ? map.campfire.gameObject : Object.FindAnyObjectByType<Campfire>()?.gameObject;
-        if (fire == null) { EditorUtility.DisplayDialog("Không thấy lửa trại", "Bản đồ chưa có lửa trại (CampfireFx / Campfire).", "OK"); return; }
-        if (fire.GetComponent<Campfire>() != null &&
-            !EditorUtility.DisplayDialog("Dựng lại lửa trại?", "Lửa trại đã là sprite sheet + hạt. Dựng lại sẽ GHI ĐÈ CampfireFlame.png (mất chỉnh tay) và đặt lại hạt. Tiếp tục?", "Dựng lại", "Huỷ"))
-            return;
-
-        PixelCanvas.Filter = null;
-        ArtBaker.BeginBatch();
-        try
+        if (map == null) { EditorUtility.DisplayDialog("Chưa có bản đồ", "Scene đang mở chưa có World (IslandMap).", "OK"); return; }
+        GameObject fire = null;
+        var old = Object.FindAnyObjectByType<CampfireFx>(FindObjectsInactive.Include);
+        if (old != null) fire = old.gameObject;
+        else { var c = Object.FindAnyObjectByType<Campfire>(FindObjectsInactive.Include); if (c != null) fire = c.gameObject; }
+        if (fire == null) { EditorUtility.DisplayDialog("Không thấy lửa trại", "Bản đồ chưa có object lửa trại (component Campfire / CampfireFx).", "OK"); return; }
+        if (old == null && fire.transform.Find("Flames") != null)
         {
-            Folder(Dir); Folder(AnimDir);
-
-            // ---- 1. ngọn lửa: sprite sheet 8 khung ----
-            var cap = CampfireFx.CaptureFlames(FlameFrames, FlameFps);
-            int W = CampfireFx.FlameW, H = CampfireFx.FlameH;
-            var sheet = new Texture2D(W * FlameFrames, H, TextureFormat.RGBA32, false);
-            sheet.SetPixels32(new Color32[sheet.width * sheet.height]);
-            var rects = new Rect[FlameFrames];
-            var pivots = new Vector2[FlameFrames];
-            for (int i = 0; i < FlameFrames; i++)
-            {
-                sheet.SetPixels32(i * W, 0, W, H, cap[i]);
-                rects[i] = new Rect(i * W, 0, W, H);
-                pivots[i] = new Vector2(CampfireFx.FlameBaseX / (float)W, (H - CampfireFx.FlameBaseY) / (float)H);
-            }
-            sheet.Apply();
-            var flames = ArtBaker.BakeSheet(sheet, rects, pivots, Dir + "/CampfireFlame.png", "Flame");
-            Object.DestroyImmediate(sheet);
-
-            // ---- 2. khói: 8 cụm dither từ nhỏ dày → to thưa (như khói cũ) ----
-            var smokeSheet = new Texture2D(SmokeCell * SmokeFrames, SmokeCell, TextureFormat.RGBA32, false);
-            smokeSheet.SetPixels32(new Color32[smokeSheet.width * smokeSheet.height]);
-            var srects = new Rect[SmokeFrames];
-            var spiv = new Vector2[SmokeFrames];
-            Color32 smokeCol = new Color32(132, 134, 152, 120);
-            for (int i = 0; i < SmokeFrames; i++)
-            {
-                float k = (i + 0.5f) / SmokeFrames;
-                float density = Mathf.Max(0.35f, Mathf.Clamp01(k * 6f)) * (1f - k * 0.85f);
-                int r = 1 + Mathf.RoundToInt(k * 3f);
-                int c = SmokeCell / 2;
-                for (int dy = -r; dy <= r; dy++)
-                    for (int dx = -r; dx <= r; dx++)
-                    {
-                        if (dx * dx + dy * dy > r * r) continue;
-                        int x = c + dx, y = c + dy;
-                        if (density * 0.85f < Noise.Bayer(x + i * 3, y)) continue;
-                        smokeSheet.SetPixel(i * SmokeCell + x, y, smokeCol);
-                    }
-                srects[i] = new Rect(i * SmokeCell, 0, SmokeCell, SmokeCell);
-                spiv[i] = new Vector2(0.5f, 0.5f);
-            }
-            smokeSheet.Apply();
-            var smoke = ArtBaker.BakeSheet(smokeSheet, srects, spiv, Dir + "/CampfireSmoke.png", "Smoke");
-            Object.DestroyImmediate(smokeSheet);
-
-            // ---- 3. dựng trong scene ----
-            Undo.RegisterFullObjectHierarchyUndo(fire, "Lửa trại");
-            foreach (var n in new[] { "Flames", "Smoke", "Embers" })
-            {
-                var t = fire.transform.Find(n);
-                if (t != null) Undo.DestroyObjectImmediate(t.gameObject);
-            }
-            var oldFx = fire.GetComponent<CampfireFx>();
-            if (oldFx != null) Undo.DestroyObjectImmediate(oldFx);
-            if (fire.GetComponent<Campfire>() == null) Undo.AddComponent<Campfire>(fire);
-
-            // ngọn lửa (phát sáng, vẽ trên củi)
-            var fl = Child(fire, "Flames");
-            var fsr = fl.AddComponent<SpriteRenderer>();
-            fsr.sprite = flames[0]; fsr.sharedMaterial = map.unlit;
-            var ys = fl.AddComponent<YSort>(); ys.sortOffset = 6; ys.orderAdd = 1; ys.Apply();
-
-            // tàn lửa: đốm 1 px bay lên, vàng → cam → đỏ thẫm rồi tắt
-            var em = Child(fire, "Embers");
-            em.transform.localPosition = new Vector3(0, 6f / PPU, 0);
-            var eps = em.AddComponent<ParticleSystem>();
-            SetupEmbers(eps, map.unlit, BeachLayout.Order(BeachLayout.ToMap(fire.transform.position).y + 6) + 2);
-
-            // khói: bốc lên từ trên ngọn lửa, trôi sang phải
-            var sm = Child(fire, "Smoke");
-            sm.transform.localPosition = new Vector3(0, 20f / PPU, 0);
-            var sps = sm.AddComponent<ParticleSystem>();
-            SetupSmoke(sps, map.lit, smoke);
-
-            // hoạt ảnh ngọn lửa
-            var clip = FlameClip(flames);
-            var anim = fire.GetComponent<Animator>();
-            if (anim == null) anim = Undo.AddComponent<Animator>(fire);
-            anim.runtimeAnimatorController = FlameController(clip);
-            anim.cullingMode = AnimatorCullingMode.CullCompletely;
-
-            // ánh lửa chập chờn
-            if (map.fireLight != null)
-            {
-                var ff = map.fireLight.GetComponent<FireFlicker>();
-                if (ff == null) ff = Undo.AddComponent<FireFlicker>(map.fireLight.gameObject);
-                ff.baseIntensity = map.fireLight.intensity;
-            }
-
-            Undo.RecordObject(map, "Lửa trại");
-            map.campfire = null;           // không còn mô phỏng bằng code
-            EditorUtility.SetDirty(map);
-            ArtBaker.EnsureAtlas("Assets/Art/CoconutIsland/CoconutIsland.spriteatlas", "Assets/Art/CoconutIsland");
-            EditorSceneManager.MarkSceneDirty(fire.scene);
-            EditorSceneManager.SaveScene(fire.scene);
+            EditorUtility.DisplayDialog("Đã có", "Lửa trại trong scene này đã là PNG + Animator + hạt.", "OK");
             Selection.activeGameObject = fire;
-            Debug.Log("[BienDao] Lửa trại: CampfireFlame.png (8 khung) + Animator, tàn lửa + khói = Particle System, ánh lửa = FireFlicker.");
+            return;
         }
-        finally
+
+        var flames = Frames(Dir + "/CampfireFlame.png");
+        var smoke = Frames(Dir + "/CampfireSmoke.png");
+        if (flames.Length == 0 || smoke.Length == 0)
         {
-            ArtBaker.EndBatch();
+            EditorUtility.DisplayDialog("Thiếu hình", "Không thấy " + Dir + "/CampfireFlame.png hoặc CampfireSmoke.png (cắt nhiều khung).", "OK");
+            return;
         }
+
+        Undo.RegisterFullObjectHierarchyUndo(fire, "Lửa trại");
+        foreach (var n in new[] { "Flames", "Smoke", "Embers" })
+        {
+            var t = fire.transform.Find(n);
+            if (t != null) Undo.DestroyObjectImmediate(t.gameObject);
+        }
+        if (old != null) Undo.DestroyObjectImmediate(old);
+        if (fire.GetComponent<Campfire>() == null) Undo.AddComponent<Campfire>(fire);
+
+        // ngọn lửa (phát sáng, vẽ trên củi)
+        var fl = Child(fire, "Flames");
+        var fsr = fl.AddComponent<SpriteRenderer>();
+        fsr.sprite = flames[0]; fsr.sharedMaterial = map.unlit;
+        var ys = fl.AddComponent<YSort>(); ys.sortOffset = 6; ys.orderAdd = 1; ys.Apply();
+
+        // tàn lửa: đốm 1 px bay lên, vàng → cam → đỏ thẫm rồi tắt
+        var em = Child(fire, "Embers");
+        em.transform.localPosition = new Vector3(0, 6f / PPU, 0);
+        SetupEmbers(em.AddComponent<ParticleSystem>(), map.unlit, BeachLayout.Order(BeachLayout.ToMap(fire.transform.position).y + 6) + 2);
+
+        // khói: bốc lên từ trên ngọn lửa, trôi sang phải
+        var sm = Child(fire, "Smoke");
+        sm.transform.localPosition = new Vector3(0, 20f / PPU, 0);
+        SetupSmoke(sm.AddComponent<ParticleSystem>(), map.lit, smoke);
+
+        // hoạt ảnh ngọn lửa (clip + controller có sẵn thì dùng lại, giữ chỉnh tay)
+        var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimDir + "/Campfire_Flame.anim");
+        if (clip == null) { Folder(AnimDir); clip = FlameClip(flames); }
+        var anim = fire.GetComponent<Animator>();
+        if (anim == null) anim = Undo.AddComponent<Animator>(fire);
+        anim.runtimeAnimatorController = FlameController(clip);
+        anim.cullingMode = AnimatorCullingMode.CullCompletely;
+
+        // ánh lửa chập chờn
+        if (map.fireLight != null)
+        {
+            var ff = map.fireLight.GetComponent<FireFlicker>();
+            if (ff == null) { ff = Undo.AddComponent<FireFlicker>(map.fireLight.gameObject); ff.baseIntensity = map.fireLight.intensity; }
+        }
+        else Debug.LogWarning("[BienDao] IslandMap → Fire Light đang trống – ánh lửa sẽ không chập chờn.", map);
+
+        EditorSceneManager.MarkSceneDirty(fire.scene);
+        EditorSceneManager.SaveScene(fire.scene);
+        Selection.activeGameObject = fire;
+        Debug.Log("[BienDao] Lửa trại (" + fire.scene.name + "): CampfireFlame.png + Animator, tàn lửa + khói = Particle System, ánh lửa = FireFlicker.", fire);
+    }
+
+    /// Các khung đã cắt trong một tấm PNG, theo thứ tự tên (Flame_0, Flame_1…).
+    static Sprite[] Frames(string path)
+    {
+        var list = new List<Sprite>();
+        foreach (var o in AssetDatabase.LoadAllAssetRepresentationsAtPath(path)) if (o is Sprite s) list.Add(s);
+        list.Sort((a, b) => EditorUtility.NaturalCompare(a.name, b.name));
+        return list.ToArray();
     }
 
     static GameObject Child(GameObject parent, string n)

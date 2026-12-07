@@ -2,21 +2,11 @@ using UnityEditor;
 using UnityEngine;
 using Beach.Data;
 
-/// Tự tạo 3 file dữ liệu (Assets/Resources/Data/FishDatabase, RodDatabase, BoatDatabase .asset) với số mặc định nếu chưa có,
-/// và thêm menu BienDao/Dữ liệu/... để chọn nhanh trong Inspector.
-[InitializeOnLoad]
+/// Menu BienDao/Dữ liệu/... để chọn nhanh file dữ liệu trong Inspector (chưa có thì tạo với số mặc định – chỉ khi bấm menu).
+/// Game đọc các file này qua ô trên Systems/Fishing, Systems/Boat (xem BienDao/Công cụ/Nối file dữ liệu + hình vào hệ thống).
 static class DataSetup
 {
     const string Dir = "Assets/Resources/Data";
-
-    static DataSetup() => EditorApplication.delayCall += () => EnsureAll();
-
-    static void EnsureAll()
-    {
-        Ensure<FishDatabase>("FishDatabase");
-        Ensure<RodDatabase>("RodDatabase");
-        Ensure<BoatDatabase>("BoatDatabase");
-    }
 
     static T Ensure<T>(string file) where T : ScriptableObject
     {

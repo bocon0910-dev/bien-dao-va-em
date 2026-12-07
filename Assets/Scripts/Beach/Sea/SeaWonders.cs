@@ -20,6 +20,11 @@ namespace Beach
     {
         public static SeaWonders Instance { get; private set; }
 
+        [Header("File dữ liệu + hình (mọi hệ thống khác đọc qua các ô này – bấm vào ô để tới file)")]
+        [Tooltip("Hình kỳ quan biển: xác tàu, xoáy nước, rương, bộ xương…")]
+        [SerializeField] OffshoreArtAsset wondersArt;
+        public OffshoreArtAsset WondersArt => wondersArt;
+
         [Header("Prefab (Assets/Prefabs/Sea) – tạo bằng menu BienDao/Dựng lại (đã chạy)/Prefab vật ngoài biển")]
         [Tooltip("Một mảnh bộ xương Mosasaurus (1 SpriteRenderer, vật liệu Lit). Dựng 1 lần cho mỗi mảnh.")]
         [SerializeField] SpriteRenderer bonePrefab;

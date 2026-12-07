@@ -47,7 +47,7 @@ namespace Beach.UI
         /// Hiện màn loading, chọn ngẫu nhiên một con cá lớn. Trả về false nếu chưa có hình (khi đó dùng cách vẽ cũ).
         public bool Begin()
         {
-            if (art == null) art = LoadingArtAsset.Load();
+            if (art == null) { AssetLink.Missing("LoadingCanvas → Art"); return false; }
             if (art == null || art.idle == null || art.idle.Length == 0 || art.fish == null || art.fish.Length == 0) return false;
             gameObject.SetActive(true);
             if (group != null) group.alpha = 1f;
@@ -119,7 +119,7 @@ namespace Beach.UI
         void PreviewLoading()
         {
             if (Application.isPlaying) return;
-            if (art == null) art = LoadingArtAsset.Load();
+            if (art == null) { Debug.LogWarning("[BienDao] LoadingCanvas → ô Art đang trống – kéo file LoadingArt vào."); return; }
             previewInEditor = true;
             fishIndex = 0;
             if (art != null && art.idle != null && art.idle.Length > 0) SetFrame(Kind.Idle, 0);
@@ -132,7 +132,7 @@ namespace Beach.UI
         void PreviewLift()
         {
             if (Application.isPlaying) return;
-            if (art == null) art = LoadingArtAsset.Load();
+            if (art == null) { Debug.LogWarning("[BienDao] LoadingCanvas → ô Art đang trống – kéo file LoadingArt vào."); return; }
             previewInEditor = true;
             fishIndex = 0;
             if (art != null && art.fish != null && art.fish.Length > 0)

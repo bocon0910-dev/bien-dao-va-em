@@ -36,12 +36,23 @@ namespace Beach
             return set;
         }
 
-        /// Hình tàu loại `type`: lấy từ file đã xuất (Resources/Boats/ShipN); chưa xuất thì tạm vẽ bằng code.
+        static readonly AssetLink.Slot<Boat, ShipArtAsset[]> slot = new AssetLink.Slot<Boat, ShipArtAsset[]>(
+            o => o.ShipArt, "Systems/Boat → Ship Art", EditorShips);
+
+        static ShipArtAsset[] EditorShips()
+        {
+            var r = new ShipArtAsset[4];
+            for (int t = 1; t < r.Length; t++) { var f = AssetLink.EditorFile<ShipArtAsset>("Assets/Resources/Boats/Ship" + t + ".asset"); r[t] = f != null ? f() : null; }
+            return r;
+        }
+
+        /// Hình tàu loại `type`: file gán ở ô Systems/Boat → Ship Art [type]; ô trống thì tạm vẽ bằng code.
         public static BeachArt.ShipSet Load(int type, int onlyDir = -1)
         {
-            var a = Resources.Load<ShipArtAsset>("Boats/Ship" + type);
+            var arr = slot.Value;
+            var a = arr != null && type >= 0 && type < arr.Length ? arr[type] : null;
             if (a != null) return a.ToSet();
-            Debug.LogWarning("[BienDao] Chưa xuất hình tàu " + type + " – bấm BienDao/Dựng lại (đã chạy)/Xuất hình thuyền. Tạm vẽ bằng code.");
+            Debug.LogWarning("[BienDao] Ô Systems/Boat → Ship Art [" + type + "] trống – kéo file Ship" + type + " vào (hoặc BienDao/Công cụ/Nối file dữ liệu + hình vào hệ thống). Tạm vẽ bằng code.");
             return BeachArt.MotorBoatSet(type, onlyDir);
         }
     }

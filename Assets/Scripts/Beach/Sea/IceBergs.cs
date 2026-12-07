@@ -19,6 +19,8 @@ namespace Beach
         [Header("Prefab (Assets/Prefabs/Sea/IceChunk.prefab)")]
         [Tooltip("Mảnh băng vụn văng ra khi tảng băng vỡ (1 SpriteRenderer, vật liệu Lit). Dùng pool vì sinh/tan liên tục.")]
         [SerializeField] SpriteRenderer chunkPrefab;
+        [Tooltip("Hình mảnh băng vụn (chọn ngẫu nhiên mỗi mảnh) – Assets/Art/IceIsland/IceChunk_*.png, vẽ lại tay thoải mái.")]
+        [SerializeField] Sprite[] chunkSprites = new Sprite[4];
         [Tooltip("Tạo sẵn bấy nhiêu mảnh khi vào màn.")]
         [SerializeField, Min(0)] int prewarm = 24;
 
@@ -49,8 +51,9 @@ namespace Beach
             for (int i = 0; i < n; i++) { goneT[i] = -1f; BeachLayout.RockGone[i] = false; }
             if (placed != null) for (int i = 0; i < Mathf.Min(n, placed.Length); i++) srs[i] = placed[i];
             BeachLayout.RockVersion++;
-            chunks = new Sprite[4];
-            for (int k = 0; k < chunks.Length; k++) chunks[k] = ChunkCanvas(k).ToSprite(4f, 3f);
+            chunks = chunkSprites;
+            if (chunks == null || chunks.Length == 0 || chunks[0] == null)
+                AssetLink.Missing("World/Sea/IceBergs → Chunk Sprites (menu BienDao/Đưa vào scene/Đảo Băng: tuyết + mảnh băng vỡ)");
         }
 
         void OnDestroy()
@@ -105,6 +108,7 @@ namespace Beach
 
         void Spawn(Vector2 p, Vector2 v, int k)
         {
+            if (chunks == null || chunks.Length == 0) return;
             var sr = pool.Get();
             sr.enabled = true;
             sr.sprite = chunks[(k + Random.Range(0, chunks.Length)) % chunks.Length];
@@ -115,6 +119,7 @@ namespace Beach
 
         void Update()
         {
+            if (goneT == null) return;           // chưa Build (đặt sẵn trong scene, BeachGame chưa dựng xong / đang chuyển scene)
             float dt = Time.deltaTime;
             var boat = Boat.Instance;
             Vector2 bp = boat != null ? boat.Pos : new Vector2(9999f, 9999f);
@@ -167,32 +172,6 @@ namespace Beach
                 float left = d.life - d.age;
                 d.sr.color = new Color(1, 1, 1, left < 1f ? Mathf.Ceil(left * 4f) / 4f : 1f);
             }
-        }
-
-        /// Mảnh băng vụn nổi: 4 kiểu, ~5–8 px, mặt trên sáng, mép dưới chìm xanh.
-        static PixelCanvas ChunkCanvas(int k)
-        {
-            var c = new PixelCanvas(8, 6);
-            Color32 hi = new Color32(240, 250, 255, 255), mid = new Color32(196, 226, 244, 255), sh = new Color32(130, 182, 214, 255),
-                    wet = new Color32(78, 136, 178, 220), ol = new Color32(46, 92, 132, 255);
-            int w = 4 + (k % 3), h = 2 + (k % 2);
-            int x0 = (8 - w) / 2, y0 = 1;
-            for (int y = 0; y < h + 2; y++)
-                for (int x = 0; x < w + 2; x++)
-                {
-                    int px = x0 - 1 + x, py = y0 - 1 + y;
-                    bool corner = (x == 0 || x == w + 1) && (y == 0 || y == h + 1);
-                    bool inside = x > 0 && x <= w && y > 0 && y <= h;
-                    if (corner) continue;
-                    if (!inside) { c.Set(px, py, ol); continue; }
-                    int ix = x - 1, iy = y - 1;
-                    Color32 col = iy == 0 ? (ix < w - 1 - (k & 1) ? hi : mid) : iy == h - 1 ? sh : mid;
-                    if (k == 3 && ix == w - 1 && iy == 0) col = sh;        // mảnh vỡ góc
-                    c.Set(px, py, col);
-                }
-            // viền nước dưới chân
-            for (int x = x0; x < x0 + w; x++) c.Set(x, y0 + h + 1, wet);
-            return c;
         }
     }
 }

@@ -281,7 +281,7 @@ namespace Beach
             blobShadow.enabled = !InBoat;
 
             // bóng dài hắt ra từ lửa trại
-            Vector2 away = pos - CampfireFx.MapPos;
+            Vector2 away = pos - Campfire.MapPos;
             float dist = away.magnitude;
             const float reach = 92f;
             if (dist < reach && dist > 2f && !InBoat)

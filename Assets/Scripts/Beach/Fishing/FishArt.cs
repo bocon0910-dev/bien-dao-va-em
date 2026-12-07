@@ -9,6 +9,17 @@ namespace Beach.Fishing
     /// </summary>
     public static partial class FishArt
     {
+        /// Dán hình src lên dst (bỏ điểm trong suốt).
+        public static void Blit(PixelCanvas dst, PixelCanvas src, int dx, int dy)
+        {
+            for (int y = 0; y < src.H; y++)
+                for (int x = 0; x < src.W; x++)
+                {
+                    var p = src.Get(x, y);
+                    if (p.a > 0) dst.Set(dx + x, dy + y, p);
+                }
+        }
+
         static readonly Color32 FishInk = C(20, 18, 32);
 
         // =====================================================================

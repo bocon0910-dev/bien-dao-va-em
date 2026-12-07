@@ -83,13 +83,13 @@ namespace Beach
         int questFrame = -99;
 
         // =====================================================================
-        /// Tạo bộ âm thanh một lần cho cả phiên chơi (từ prefab; chưa có prefab thì tạo object trống + thư viện trong Resources).
+        /// Tạo bộ âm thanh một lần cho cả phiên chơi từ prefab GameAudio (ô Audio Prefab trên BeachGame). Sống xuyên các lần chuyển đảo.
         public static GameAudio Ensure(GameAudio prefab = null)
         {
             if (inst != null) return inst;
             GameAudio a;
-            if (prefab != null) { a = Instantiate(prefab); a.name = prefab.name; }
-            else a = new GameObject("GameAudio").AddComponent<GameAudio>();
+            if (prefab == null) { AssetLink.Missing("BeachGame → Audio Prefab (Assets/Prefabs/Audio/GameAudio) – không có tiếng"); return null; }
+            a = Instantiate(prefab); a.name = prefab.name;
             DontDestroyOnLoad(a.gameObject);
             inst = a;
             a.Init();
@@ -103,10 +103,10 @@ namespace Beach
             Track = SaveStore.GetInt(KeyTrack, 0);
             Paused = SaveStore.GetInt(KeyPaused, 0) == 1;
 
-            lib = library != null ? library : AudioLibrary.Load();
+            lib = library;
             if (lib == null)
             {
-                Debug.LogWarning("[BienDao] Chưa có thư viện âm thanh – chạy menu BienDao/Đưa vào scene/Âm thanh (thư viện + prefab). Tạm thời không có tiếng.");
+                AssetLink.Missing("GameAudio (prefab Assets/Prefabs/Audio/GameAudio) → Library – tạm thời không có tiếng");
                 lib = ScriptableObject.CreateInstance<AudioLibrary>();
             }
             pool = new AudioSource[Mathf.Max(1, lib.voices)];

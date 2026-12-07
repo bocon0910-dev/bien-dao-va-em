@@ -22,6 +22,23 @@ namespace Beach
     public class Boat : MonoBehaviour
     {
         public static Boat Instance { get; private set; }
+
+        [Header("File dữ liệu + hình (mọi hệ thống khác đọc qua các ô này – bấm vào ô để tới file)")]
+        [Tooltip("Dữ liệu các loại thuyền: giá, tốc độ, máu, đi xa tới vùng nào.")]
+        [SerializeField] Beach.Data.BoatDatabase boatDatabase;
+        [Tooltip("Hình thuyền chèo.")]
+        [SerializeField] BoatArtAsset boatArt;
+        [Tooltip("Hình tàu máy theo loại: ô 1, 2, 3 = loại tàu 1, 2, 3 (ô 0 để trống – thuyền chèo dùng Boat Art).")]
+        [SerializeField] ShipArtAsset[] shipArt = new ShipArtAsset[4];
+        [Tooltip("Vùng biển Đảo Dừa (tên + mép xa từng vùng). Chỉnh trong World/Sea/SeaArea của Beach.unity.")]
+        [SerializeField] Beach.Data.SeaZoneSet zonesBeach;
+        [Tooltip("Vùng biển Đảo Băng. Chỉnh trong World/Sea/SeaArea của Ice.unity.")]
+        [SerializeField] Beach.Data.SeaZoneSet zonesIce;
+        public Beach.Data.BoatDatabase BoatDb => boatDatabase;
+        public BoatArtAsset BoatArt => boatArt;
+        public ShipArtAsset[] ShipArt => shipArt;
+        public Beach.Data.SeaZoneSet ZonesBeach => zonesBeach;
+        public Beach.Data.SeaZoneSet ZonesIce => zonesIce;
         /// Người chơi đang đứng cạnh thuyền neo (icon trên đầu đang hiện) – các hệ thống khác nhường.
         public static bool NearBoarding { get; private set; }
 
@@ -45,7 +62,7 @@ namespace Beach
         PlayerController player;
         Camera cam;
         Sprite[,] rowBoats;
-        // tạo trong Build (KHÔNG khởi tạo ở đây: BoatTypes.All đọc file dữ liệu bằng Resources.Load – Unity cấm gọi lúc
+        // tạo trong Build (KHÔNG khởi tạo ở đây: BoatTypes.All đọc file dữ liệu qua ô Boat Database (tìm hệ thống trong scene) – Unity cấm gọi lúc
         // dựng component đặt sẵn trong scene, làm hỏng mọi trường phía sau)
         BeachArt.ShipSet[] shipSets;
 
@@ -56,6 +73,8 @@ namespace Beach
         [Tooltip("Độ sáng đèn cột khi neo.")] [SerializeField] float MooredLightPower = 0.4f;
         [Tooltip("Tốc độ (px/giây) bắt đầu có bọt ôm mũi.")] [SerializeField] float WaveSpeed = 10f;
         [Tooltip("Tốc độ chuyển sang bọt lớn.")] [SerializeField] float WaveFastSpeed = 38f;
+        [Tooltip("Người đứng trên boong tàu máy luôn vẽ đè lên mạn tàu và đồ thấp (thùng, cuộn dây) nằm giữa chân và mép boong phía người xem, cộng thêm chừng này px. Ca-bin phía trước vẫn che người. Còn mất chân thì tăng; người đè lên ca-bin thì giảm.")]
+        [SerializeField] float DeckFeetMargin = 4f;
         [Header("Prefab thuyền")]
         [Tooltip("Prefab BoatRig (các lớp hình + 3 đèn). Để trống = dựng bằng code tạm. Tạo bằng menu BienDao/Dựng lại (đã chạy)/Prefab vật ngoài biển.")]
         [SerializeField] BoatRig rigPrefab;
@@ -92,7 +111,7 @@ namespace Beach
             ResetAuto();
             player.SetPosition(Seat);
             player.ClearPath();
-            var cf = Camera.main != null ? Camera.main.GetComponent<CameraFollow>() : null;
+            var cf = cam != null ? cam.GetComponent<CameraFollow>() : null;
             if (cf != null) cf.Teleport();
             return true;
         }
@@ -1054,7 +1073,7 @@ namespace Beach
                 Vector3 w = BeachLayout.ToWorld(new Vector2(Mathf.Round(drawPos.x), Mathf.Round(drawPos.y) + sl.y[i]));
                 w.z -= 0.00003f;                                          // ngay trước lát thân cùng chỗ, sau mọi thứ ở gần hơn
                 g.transform.position = w;
-                g.sortingOrder = BeachLayout.Order(pos.y + sl.y[i]);
+                g.sortingOrder = sliceOrder[i];                            // cùng lớp với lát thân (z đặt ngay trước)
                 g.color = new Color(1f, 1f, 1f, alpha);
             }
 
@@ -1108,6 +1127,60 @@ namespace Beach
             }
         }
 
+        // ---------- xếp lớp thân tàu máy ----------
+        // Ngoài khơi (y âm) BeachLayout.Order bị nén để mọi vật ngoài biển luôn nằm trên mặt nước → xa bờ, các lát thân tàu và người
+        // đứng trên boong ra CÙNG một số sortingOrder; Unity vẽ các hình bằng lớp theo thứ tự tuỳ ý mỗi khung → chân nhấp nháy.
+        // Cách sửa: giữ đúng thứ tự cũ (theo độ sâu), chỉ ép các lát cách nhau ≥ 2 bậc (từ đuôi tới mũi) và cho người số LẺ nằm giữa
+        // lát ngay sau và ngay trước chỗ đứng → không bao giờ trùng. Dây câu / phao / lao vẫn xếp theo BodyOrder, FrontOrder như cũ.
+        const int SliceGap = 2;
+        readonly int[] sliceOrder = new int[BeachArt.MaxSlices];
+        readonly int[] sliceRank = new int[BeachArt.MaxSlices];      // chỉ số lát theo thứ tự đuôi → mũi (y tăng dần)
+
+        void SpreadSliceOrders(BeachArt.ShipSlices sl)
+        {
+            int n = sl.n;
+            for (int i = 0; i < n; i++) sliceRank[i] = i;
+            for (int i = 1; i < n; i++)                               // sắp xếp chèn theo y (n nhỏ, không cấp phát)
+            {
+                int k = sliceRank[i], j = i - 1;
+                while (j >= 0 && sl.y[sliceRank[j]] > sl.y[k]) { sliceRank[j + 1] = sliceRank[j]; j--; }
+                sliceRank[j + 1] = k;
+            }
+            int prev = int.MinValue / 2;
+            for (int r = 0; r < n; r++)
+            {
+                int i = sliceRank[r];
+                int o = Mathf.Max(BeachLayout.Order(pos.y + sl.y[i]), prev + SliceGap);
+                sliceOrder[i] = o;
+                prev = o;
+            }
+        }
+
+        /// Mép boong phía người xem (độ lệch y so với gốc tàu) ngay trước chỗ đứng: mạn tàu, thùng hàng giữa chân và mép này
+        /// thấp hơn người nên KHÔNG được che chân (hình chiếu nghiêng làm chúng xếp sau chân về độ sâu nhưng vẽ trùng lên ống chân).
+        float DeckFrontY(Vector2 off)
+        {
+            Vector2 f = SpriteForward, r = SpriteRight;
+            Vector2 flat = off - new Vector2(0f, 3f * BeachArt.ShipScale(type) - 1f);     // bỏ độ nâng boong (xem Seat)
+            float along = Vector2.Dot(flat, f), lat = Vector2.Dot(flat, r);
+            float half = BeachArt.HullHalfAt(type, along);
+            float side = r.y >= 0f ? 1f : -1f;                                         // mạn nào quay xuống dưới màn hình
+            float toEdge = half > 0f ? Mathf.Max(0f, half - lat * side) * Mathf.Abs(r.y) : 0f;
+            return off.y + toEdge + DeckFeetMargin;
+        }
+
+        /// Lớp của người đứng trên boong (độ lệch y so với gốc tàu): ngay trên lát cuối cùng nằm sau chân, dưới lát kế tiếp.
+        int DeckOrder(BeachArt.ShipSlices sl, float offY)
+        {
+            int below = int.MinValue;
+            for (int r = 0; r < sl.n; r++)
+            {
+                int i = sliceRank[r];
+                if (sl.y[i] <= offY) below = sliceOrder[i]; else break;
+            }
+            return below == int.MinValue ? sliceOrder[sliceRank[0]] - 1 : below + 1;
+        }
+
         void UpdateVisuals(float dt)
         {
             float time = Time.time;
@@ -1157,6 +1230,7 @@ namespace Beach
             var sl = type > 0 ? shipSets[type].slices[dir] : null;
             int hf = Mathf.FloorToInt(time * 4f) % BeachArt.ShipFrames;
             int front = boatSr.sortingOrder;
+            if (sl != null) SpreadSliceOrders(sl);
             for (int i = 0; i < hullSl.Length; i++)
             {
                 var sr = hullSl[i];
@@ -1165,7 +1239,7 @@ namespace Beach
                 if (!on) continue;
                 sr.sprite = sl.hull[hf, i];
                 sr.transform.position = BeachLayout.ToWorld(new Vector2(Mathf.Round(drawPos.x), Mathf.Round(drawPos.y) + sl.y[i]));
-                sr.sortingOrder = BeachLayout.Order(pos.y + sl.y[i]);
+                sr.sortingOrder = sliceOrder[i];
                 if (sr.sortingOrder > front) front = sr.sortingOrder;
                 sr.color = tint;
             }
@@ -1197,8 +1271,11 @@ namespace Beach
             // thuyền chèo: người ngồi lọt thỏm trong lòng thuyền → vẽ trên thân. Thuyền máy: người tự xếp lớp theo chỗ đứng
             // giữa các lát (ca-bin phía trước che người, boong phía sau nằm dưới chân). Đi trên cầu ván: trên ván.
             bool onPlank = type > 0 && (state == State.Boarding || state == State.Leaving) && plankK > 0.001f;
+            bool glued2 = state == State.Sailing || state == State.Docking || state == State.Sinking;
             player.OrderOverride = onPlank ? plankOrder + 1
-                                 : type == 0 && (state == State.Sailing || state == State.Docking || state == State.Sinking) ? boatSr.sortingOrder + 2 : (int?)null;
+                                 : type == 0 && glued2 ? boatSr.sortingOrder + 2
+                                 : type > 0 && glued2 && sl != null ? DeckOrder(sl, DeckFrontY(player.MapPos - pos))
+                                 : (int?)null;
 
             // bóng thuyền trên mặt nước: tâm ở mặt nước dưới thân, cỡ theo thuyền
             float shadowY = type > 0 ? BeachArt.ShipDraft(type) - 3f : 0f;

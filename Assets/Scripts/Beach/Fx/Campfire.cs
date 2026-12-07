@@ -7,6 +7,15 @@ namespace Beach
     [DisallowMultipleComponent]
     public class Campfire : MonoBehaviour
     {
-        void OnEnable() => CampfireFx.MapPos = BeachLayout.ToMap(transform.position);
+        /// Vị trí lửa trại đang cháy (px bản đồ) – bóng người chơi đổ ra xa lửa.
+        /// Chưa có lửa nào bật thì dùng vị trí mặc định. KHÔNG gán sẵn bằng BeachLayout ở dòng khai báo: Unity dựng component
+        /// trước Awake, lúc đó BeachLayout khởi tạo sẽ gọi Application.isPlaying (bị cấm) → hỏng BeachLayout cả phiên.
+        public static Vector2 MapPos => pos ?? BeachLayout.FirePos;
+        static Vector2? pos;
+
+        void OnEnable() => pos = BeachLayout.ToMap(transform.position);
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetPos() => pos = null;
     }
 }

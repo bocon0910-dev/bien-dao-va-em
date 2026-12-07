@@ -52,7 +52,7 @@ namespace Beach
             int cm = Mathf.RoundToInt(Mathf.Lerp(sp.MinCm, sp.MaxCm, 0.8f));
             int L = Mathf.Min(FishData.DisplayLength(cm), 64);
             label = sp.Name + " · " + FishData.LengthText(cm);
-            return sp.Shape(L, out _);
+            return new PixelCanvas(Mathf.Max(1, L), 1);   // cá giờ là PNG trong file loài – không vẽ bằng code nữa (ảnh giơ cá đã nằm sẵn trong LoadingArt.asset)
         }
 
         /// Chuẩn bị art dùng chung (tư thế, phao, lấp lánh) – gọi trước Idle/Bite/Pull/Lift.

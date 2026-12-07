@@ -49,7 +49,6 @@ namespace Beach.UI
         public System.Action OnEdit, OnClose;
         public System.Action<int> OnTank, OnBag, OnPage;
 
-        readonly Dictionary<long, Sprite> oldIcons = new Dictionary<long, Sprite>();
 
         void OnEnable()
         {
@@ -156,11 +155,12 @@ namespace Beach.UI
             var sp = f.Value.Species;
             var rt = (RectTransform)((s.bg != null ? s.bg : s.edge).transform.parent);
             int maxW = Mathf.RoundToInt(rt.rect.width) - 4, maxH = Mathf.RoundToInt(rt.rect.height) - 4;
-            var spr = IconFor(sp, maxW, maxH);
+            var spr = sp.Sprite;
             s.icon.enabled = spr != null;
             if (spr == null) return;
             s.icon.sprite = spr;
-            int w = Mathf.RoundToInt(spr.rect.width), h = Mathf.RoundToInt(spr.rect.height);
+            float k0 = Mathf.Min(1f, Mathf.Min(maxW / spr.rect.width, maxH / spr.rect.height));   // chỉ thu nhỏ khi lớn hơn ô
+            float w = spr.rect.width * k0, h = spr.rect.height * k0;
             var r = s.icon.rectTransform;
             r.anchorMin = r.anchorMax = new Vector2(0, 1);
             r.pivot = new Vector2(0, 1);
@@ -168,29 +168,6 @@ namespace Beach.UI
             r.anchoredPosition = new Vector2(Mathf.Floor((rt.rect.width - w) / 2f), -Mathf.Floor((rt.rect.height - h) / 2f));
             float hs = sp.Hunted ? huntedShade : 1f;
             s.icon.color = new Color(hs, hs, hs, 1f);
-        }
-
-        /// Hình cá nhỏ trong ô: cỡ PNG đã xuất lớn nhất còn vừa ô; không có PNG thì vẽ bằng code cũ (FishData.Icon).
-        Sprite IconFor(FishSpecies sp, int maxW, int maxH)
-        {
-            var a = FishSpriteAsset.Instance;
-            if (a != null && sp.Id >= 0 && sp.Id < a.species.Length && a.species[sp.Id] != null && a.species[sp.Id].body != null)
-            {
-                Sprite best = null; float bestArea = 0;
-                foreach (var b in a.species[sp.Id].body)
-                {
-                    if (b == null || b.rect.width > maxW || b.rect.height > maxH) continue;
-                    float area = b.rect.width * b.rect.height;
-                    if (area > bestArea) { bestArea = area; best = b; }
-                }
-                if (best != null) return best;
-            }
-            long key = sp.Id * 1000000L + maxW * 1000L + maxH;
-            if (oldIcons.TryGetValue(key, out var cached) && cached != null) return cached;
-            var c = FishData.Icon(sp, maxW, maxH);
-            var s = c.ToSpriteOwn(c.W / 2f, c.H / 2f);
-            oldIcons[key] = s;
-            return s;
         }
 
         // =====================================================================

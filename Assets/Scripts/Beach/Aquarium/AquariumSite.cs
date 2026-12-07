@@ -31,6 +31,11 @@ namespace Beach
         public static bool Built => Progress.AquariumBuilt(Progress.CurrentIsland);
 
         PlayerController player;
+        [Header("File dữ liệu + hình (mọi hệ thống khác đọc qua các ô này – bấm vào ô để tới file)")]
+        [Tooltip("Hình thủy cung: phòng, bể, nền đất xây, các cấp nâng cấp.")]
+        [SerializeField] AquariumArtAsset aquariumArt;
+        public AquariumArtAsset ArtAsset => aquariumArt;
+
         [Header("Hình trong scene (BienDao/Dựng lại (đã chạy)/Giao diện/10. Thủy cung đặt sẵn; thiếu thì tự tạo)")]
         public SpriteRenderer plotSr;
         public SpriteRenderer buildSr, glowSr;

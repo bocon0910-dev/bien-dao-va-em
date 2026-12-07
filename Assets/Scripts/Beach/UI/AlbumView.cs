@@ -48,10 +48,10 @@ namespace Beach.UI
         public TMP_Text[] lockedLines;
         public CardUi[] cards;
         public Sprite cardKnown, cardUnknown;
-        [Tooltip("Hình cá thu nhỏ (chỉ số = Id loài).")]
-        public Sprite[] fishIcons;
-        [Tooltip("Bóng đen của cá chưa bắt được (chỉ số = Id loài).")]
-        public Sprite[] silhouettes;
+        [Tooltip("Hình cá = PNG trong file loài. Cá chưa bắt: cùng hình đó tô màu này (bóng đen).")]
+        public Color silhouetteColor = new Color32(20, 14, 10, 255);
+        [Tooltip("Lề (px) giữa hình cá và mép thẻ; hình lớn hơn thẻ thì thu nhỏ cho vừa.")]
+        public Vector2 iconPadding = new Vector2(6, 8);
         public Color completeColor = new Color32(176, 120, 20, 255);
         public Color huntColor = new Color32(170, 70, 40, 255);
         public Color pagerOn = new Color32(58, 38, 26, 255), pagerOff = new Color32(176, 148, 108, 255);
@@ -199,15 +199,16 @@ namespace Beach.UI
                 var sp = p.fish[i];
                 bool kn = Progress.Discovered(sp.Id);
                 u.bg.sprite = kn ? cardKnown : cardUnknown;
-                var set = kn ? fishIcons : silhouettes;
-                if (set != null && sp.Id >= 0 && sp.Id < set.Length && set[sp.Id] != null)
+                if (sp.Sprite != null)
                 {
-                    var s = set[sp.Id];
+                    var s = sp.Sprite;
                     float w = s.rect.width, h = s.rect.height;
+                    float k = Mathf.Min(1f, Mathf.Min((AlbumUI.SlotW - iconPadding.x) / w, (AlbumUI.SlotH - iconPadding.y) / h));
+                    w *= k; h *= k;
                     var rt = u.icon.rectTransform;
                     rt.sizeDelta = new Vector2(w, h);
-                    rt.anchoredPosition = new Vector2(AlbumUI.SlotW / 2 - (int)w / 2, -((AlbumUI.SlotH - 3) / 2 - (int)h / 2));
-                    u.icon.sprite = s; u.icon.enabled = true;
+                    rt.anchoredPosition = new Vector2(Mathf.Round(AlbumUI.SlotW / 2f - w / 2f), -Mathf.Round((AlbumUI.SlotH - 3) / 2f - h / 2f));
+                    u.icon.sprite = s; u.icon.color = kn ? Color.white : silhouetteColor; u.icon.enabled = true;
                 }
                 else u.icon.enabled = false;
                 u.line.enabled = kn;

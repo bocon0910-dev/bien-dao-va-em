@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Chuon
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_chuon
+  displayName: "C\xE1 Chu\u1ED3n"
+  sprite: {fileID: 21300000, guid: 3ba14c41bc11ecb4ca1eeced1970e3b2, type: 3}
+  glow: {fileID: 0}
+  rarity: 0
+  zone: 1
+  weight: 30
+  minCm: 20
+  maxCm: 40
+  kgAtMax: 0.6
+  biteWindow: 1.1
+  minPrice: 35
+  pricePerKg: 70
+  strength: 36
+  giant: 0
+  huntPrice: 0
+  info: "X\xF2e v\xE2y nh\u01B0 c\xE1nh, l\u01B0\u1EDBt bay tr\xEAn m\u1EB7t s\xF3ng
+    c\u1EA3 ch\u1EE5c m\xE9t."

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Ngu_Vay_Vang
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_ngu_vay_vang
+  displayName: "C\xE1 Ng\u1EEB V\xE2y V\xE0ng"
+  sprite: {fileID: 21300000, guid: 9821376254eb46947b6f45f7479841c7, type: 3}
+  glow: {fileID: 0}
+  rarity: 3
+  zone: 0
+  weight: 7
+  minCm: 60
+  maxCm: 140
+  kgAtMax: 45
+  biteWindow: 1
+  minPrice: 150
+  pricePerKg: 12
+  strength: 65
+  giant: 0
+  huntPrice: 0
+  info: "V\xE2y v\xE0ng \xF3ng, b\u01A1i nhanh nh\u01B0 t\xEAn b\u1EAFn."

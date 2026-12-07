@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Den_Long
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_den_long
+  displayName: "C\xE1 \u0110\xE8n L\u1ED3ng"
+  sprite: {fileID: 21300000, guid: 5bd03ca753c6c294799b803ba5202249, type: 3}
+  glow: {fileID: 21300000, guid: 6214bad3b49ef3640b148db5417db5c4, type: 3}
+  rarity: 4
+  zone: 0
+  weight: 2
+  minCm: 20
+  maxCm: 45
+  kgAtMax: 2.2
+  biteWindow: 0.9
+  minPrice: 500
+  pricePerKg: 200
+  strength: 85
+  giant: 0
+  huntPrice: 0
+  info: "Ng\u1ECDn \u0111\xE8n tr\xEAn \u0111\u1EA7u d\u1EE5 m\u1ED3i trong \u0111\xEAm
+    t\u1ED1i."

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Ro_Do_Na_Uy
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_ro_do_na_uy
+  displayName: "C\xE1 R\xF4 \u0110\u1ECF Na Uy"
+  sprite: {fileID: 21300000, guid: e375a28ab4c77784bad1ca4ed38e8784, type: 3}
+  glow: {fileID: 0}
+  rarity: 1
+  zone: 5
+  weight: 20
+  minCm: 25
+  maxCm: 60
+  kgAtMax: 3
+  biteWindow: 1
+  minPrice: 140
+  pricePerKg: 40
+  strength: 860
+  giant: 0
+  huntPrice: 0
+  info: "\u0110\u1ECF nh\u01B0 san h\xF4, s\u1ED1ng h\u01A1n 70 n\u0103m. C\xF3 t\xEAn
+    trong S\xE1ch \u0110\u1ECF."

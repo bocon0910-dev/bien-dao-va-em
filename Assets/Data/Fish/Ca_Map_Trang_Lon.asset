@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Map_Trang_Lon
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_map_trang_lon
+  displayName: "C\xE1 M\u1EADp Tr\u1EAFng L\u1EDBn"
+  sprite: {fileID: 21300000, guid: dfb4f5b8ab181be4b8bfab95d9dc7aa5, type: 3}
+  glow: {fileID: 0}
+  rarity: 4
+  zone: 3
+  weight: 0
+  minCm: 400
+  maxCm: 600
+  kgAtMax: 1500
+  biteWindow: 1
+  minPrice: 0
+  pricePerKg: 0
+  strength: 0
+  giant: 1
+  huntPrice: 4000
+  info: "Ch\xFAa t\u1EC3 \u0111\u1EA1i d\u01B0\u01A1ng, h\xE0m r\u0103ng c\u01B0a
+    \u0111\xE1ng s\u1EE3. Ch\u1EC9 s\u0103n \u0111\u01B0\u1EE3c b\u1EB1ng lao."

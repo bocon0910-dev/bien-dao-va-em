@@ -16,21 +16,10 @@ namespace Beach.UI
 
         public Entry[] entries = new Entry[0];
 
-        static PortraitAsset inst;
-        static bool tried;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() { inst = null; tried = false; }
-
-        /// Nạp lười (không gọi từ field initializer).
-        public static PortraitAsset Instance
-        {
-            get
-            {
-                if (inst == null && !tried) { tried = true; inst = Resources.Load<PortraitAsset>("UI/Portraits"); }
-                return inst;
-            }
-        }
+        static readonly AssetLink.Slot<DialogView, PortraitAsset> slot = new AssetLink.Slot<DialogView, PortraitAsset>(
+            o => o.Portraits, "UI/…/DialogView → Portraits", AssetLink.EditorFile<PortraitAsset>("Assets/Resources/UI/Portraits.asset"));
+        /// File đang gán ở DialogView → Portraits (null = ô trống, đã báo lỗi). Không gọi từ field initializer.
+        public static PortraitAsset Instance => slot.Value;
 
         public Entry Find(string id)
         {

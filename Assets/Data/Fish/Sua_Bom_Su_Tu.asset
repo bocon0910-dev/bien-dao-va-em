@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Sua_Bom_Su_Tu
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: sua_bom_su_tu
+  displayName: "S\u1EE9a B\u1EDDm S\u01B0 T\u1EED"
+  sprite: {fileID: 21300000, guid: 4a99e773e31f1264d9d062b233be1c1a, type: 3}
+  glow: {fileID: 0}
+  rarity: 0
+  zone: 7
+  weight: 36
+  minCm: 30
+  maxCm: 120
+  kgAtMax: 3
+  biteWindow: 1
+  minPrice: 200
+  pricePerKg: 120
+  strength: 2400
+  giant: 0
+  huntPrice: 0
+  info: "S\u1EE9a b\u1EDDm s\u01B0 t\u1EED, lo\xE0i s\u1EE9a l\u1EDBn nh\u1EA5t th\u1EBF
+    gi\u1EDBi. X\xFAc tu d\xE0i h\u01A1n c\xE1 voi xanh."

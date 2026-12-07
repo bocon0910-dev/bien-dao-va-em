@@ -49,13 +49,26 @@ namespace Beach
     /// Các vùng biển, tính theo khoảng cách tới đất liền (MÉT hiển thị; 1 m = BeachLayout.PxPerMeter px trên bản đồ).
     public static class SeaZones
     {
+        // Tên + mép xa từng vùng: file dữ liệu Resources/Data/SeaZones_Beach / SeaZones_Ice (chỉnh trong Inspector hoặc kéo
+        // vạch vùng trong Scene view khi chọn World/Sea/SeaArea). Album cần cả hai đảo cùng lúc nên dữ liệu nằm ở file, không ở scene.
+        static readonly AssetLink.Slot<Boat, Beach.Data.SeaZoneSet> beachSlot = new AssetLink.Slot<Boat, Beach.Data.SeaZoneSet>(
+            o => o.ZonesBeach, "Systems/Boat → Zones Beach", AssetLink.EditorFile<Beach.Data.SeaZoneSet>(Beach.Data.SeaZoneSet.BeachFile));
+        static readonly AssetLink.Slot<Boat, Beach.Data.SeaZoneSet> iceSlot = new AssetLink.Slot<Boat, Beach.Data.SeaZoneSet>(
+            o => o.ZonesIce, "Systems/Boat → Zones Ice", AssetLink.EditorFile<Beach.Data.SeaZoneSet>(Beach.Data.SeaZoneSet.IceFile));
+        static Beach.Data.SeaZoneSet placeholder;
+        static Beach.Data.SeaZoneSet Or(Beach.Data.SeaZoneSet s) => s != null ? s : placeholder != null ? placeholder : placeholder = Beach.Data.SeaZoneSet.Placeholder();
+        /// File vùng biển gán ở Systems/Boat (Zones Beach / Zones Ice).
+        public static Beach.Data.SeaZoneSet BeachSet => Or(beachSlot.Value);
+        public static Beach.Data.SeaZoneSet IceSet => Or(iceSlot.Value);
+        public static int LastLimit(Beach.Data.SeaZoneSet s) { var l = s.Limits; return l.Length > 0 ? l[l.Length - 1] : 0; }
+
         /// Tên vùng biển Đảo Dừa (album dùng cố định).
-        public static readonly string[] BeachNames = { "Nước nông", "Biển khơi", "Biển sâu", "Vực thẳm" };
-        public static readonly int[] BeachLimits = { 750, 2400, 4500, 7500 };
-        /// Biển băng: 3 vùng, số mét tính tiếp từ mốc xa nhất của biển cũ (7.500 m).
-        public static readonly string[] IceNames = { "Vịnh Băng", "Biển Tuyết", "Vực Giá" };
-        public static readonly int[] IceLimits = { 750, 2500, 5500 };
-        public const int IceOffset = 7500;
+        public static string[] BeachNames => BeachSet.Names;
+        public static int[] BeachLimits => BeachSet.Limits;
+        /// Biển băng: số mét tính tiếp từ mốc xa nhất của biển cũ.
+        public static string[] IceNames => IceSet.Names;
+        public static int[] IceLimits => IceSet.Limits;
+        public static int IceOffset => IceSet.meterOffset;
 
         /// Tên vùng của đảo đang ở.
         public static string[] Names => Islands.IsIce ? IceNames : BeachNames;

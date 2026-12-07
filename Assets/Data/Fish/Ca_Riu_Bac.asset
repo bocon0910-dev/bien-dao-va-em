@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Riu_Bac
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_riu_bac
+  displayName: "C\xE1 R\xECu B\u1EA1c"
+  sprite: {fileID: 21300000, guid: 54dc5717ecd740c43bc59163ffe971fb, type: 3}
+  glow: {fileID: 21300000, guid: 5c5ab5556c36b2443bae50e0f0e2ccba, type: 3}
+  rarity: 0
+  zone: 2
+  weight: 38
+  minCm: 5
+  maxCm: 12
+  kgAtMax: 0.05
+  biteWindow: 1.05
+  minPrice: 70
+  pricePerKg: 300
+  strength: 72
+  giant: 0
+  huntPrice: 0
+  info: "Nh\u1ECF x\xEDu, m\u1ECFng nh\u01B0 l\u01B0\u1EE1i r\xECu, b\u1EE5ng ph\xE1t
+    s\xE1ng xanh."

@@ -84,7 +84,27 @@ namespace Beach
         /// Số phát lao (chưa nâng cấp, 12 sát thương) để hạ từng loài.
         static readonly int[] HitsToKill = { 8, 11, 14, 8, 14, 20 };
         const float BaseHarpoon = 12f, RestDamageMul = 2f;
-        public static readonly string[] KindNames = { "Cá Mập Thường", "Cá Mập Đầu Búa", "Cá Mập Trắng Lớn", "Hải Cẩu Báo", "Cá Mập Greenland", "Cá Voi Sát Thủ" };
+
+        [Header("File dữ liệu + hình (mọi hệ thống khác đọc qua các ô này – bấm vào ô để tới file)")]
+        [Tooltip("Hình từng loài thú săn: ô 0 Cá Mập Thường, 1 Đầu Búa, 2 Trắng Lớn, 3 Hải Cẩu Báo, 4 Greenland, 5 Cá Voi Sát Thủ.")]
+        [SerializeField] PredatorArtAsset[] predatorArt = new PredatorArtAsset[8];
+        [Tooltip("Hình dùng chung: lao bay / găm, thanh máu, mũi tên chỉ hướng, phao kéo xác.")]
+        [SerializeField] PredatorArtAsset predatorCommon;
+        public PredatorArtAsset[] PredatorArt => predatorArt;
+        public PredatorArtAsset PredatorCommon => predatorCommon;
+
+        [Tooltip("Loài ghi vào album / balo khi hạ từng thú (kéo file loài cá trong Assets/Data/Fish): cùng thứ tự với Predator Art – 0 Cá Mập Thường, 1 Đầu Búa, 2 Trắng Lớn, 3 Hải Cẩu Báo, 4 Greenland, 5 Cá Voi Sát Thủ.")]
+        [SerializeField] Beach.Data.FishSpeciesAsset[] huntedSpecies = new Beach.Data.FishSpeciesAsset[6];
+        public Beach.Data.FishSpeciesAsset[] HuntedSpecies => huntedSpecies;
+
+        /// Loài của thú săn kind (ô Hunted Species). Ô trống / loài chưa có trong Fish Database → lỗi đỏ, null.
+        public static Beach.Fishing.FishSpecies HuntedOf(int kind)
+        {
+            var a = instance != null && kind >= 0 && kind < instance.huntedSpecies.Length ? instance.huntedSpecies[kind] : null;
+            var s = Beach.Fishing.FishData.Of(a);
+            if (s == null) AssetLink.Missing("Systems/Sharks → Hunted Species [" + kind + "]" + (a != null ? " (loài " + a.name + " chưa có trong Fish Database)" : ""));
+            return s;
+        }
 
         [Header("Prefab (Assets/Prefabs/Sea) – sửa prefab là mọi con thú săn đổi theo")]
         [Tooltip("Một con thú săn: bóng, vây, đầu cắn, thanh máu, lao găm. Tạo bằng menu BienDao/Dựng lại (đã chạy)/Prefab vật ngoài biển.")]

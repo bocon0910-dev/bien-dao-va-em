@@ -8,8 +8,102 @@ namespace Beach
     /// Điểm vào của màn bãi biển: dựng camera pixel-perfect, ánh sáng đêm, map và nhân vật.
     /// Gắn script này vào một GameObject rỗng trong scene rồi bấm Play.
     /// </summary>
+    [DefaultExecutionOrder(-1000)]
     public class BeachGame : MonoBehaviour
     {
+        // ======== NỐI TRỰC TIẾP (kéo object trong Hierarchy vào). Không ô nào được tự tìm / tự tạo bằng code. ========
+        [Header("Cảnh của đảo này")]
+        [Tooltip("World (component IslandMap) – bản đồ của đảo trong scene này.")]
+        [SerializeField] IslandMap map;
+        [Tooltip("Nhân vật (prefab Player đặt trong scene). Chỗ đặt = chỗ đứng khi mở game.")]
+        [SerializeField] PlayerController player;
+        [Tooltip("Main Camera (có Pixel Perfect Camera + CameraFollow + Vignette con).")]
+        [SerializeField] Camera mainCamera;
+        [Tooltip("Global Light 2D – ánh sáng đêm chung (màu chỉnh ở mục Ánh sáng đêm bên dưới).")]
+        [SerializeField] Light2D globalLight2D;
+        [Tooltip("Tuyết rơi (chỉ Đảo Băng). Đảo Dừa để trống.")]
+        [SerializeField] SnowFx snow;
+
+        [Header("Hệ thống (các object con của Systems)")]
+        [SerializeField] Beach.Fishing.FishingController fishing;
+        [SerializeField] Beach.UI.ShopUI shop;
+        [SerializeField] Beach.UI.UpgradeUI upgrade;
+        [SerializeField] Boat boat;
+        [SerializeField] Beach.UI.BoatShopUI boatShop;
+        [SerializeField] Beach.UI.FerryUI ferry;
+        [SerializeField] Sharks sharks;
+        [SerializeField] Tow tow;
+        [SerializeField] Harpoon harpoon;
+        [SerializeField] SeaHud seaHud;
+        [SerializeField] Beach.UI.ConfirmDialog confirmDialog;
+        [SerializeField] SeaLife seaLife;
+        [Tooltip("Chỉ Đảo Dừa (bộ xương Mosasaurus, xác tàu, xoáy nước).")]
+        [SerializeField] SeaWonders seaWonders;
+        [Tooltip("Chỉ Đảo Dừa (đảo hải đăng + Lão Khải).")]
+        [SerializeField] Lighthouse lighthouse;
+        [SerializeField] Beach.UI.InventoryUI inventory;
+        [SerializeField] Beach.UI.AlbumUI album;
+        [SerializeField] AquariumSite aquariumSite;
+        [SerializeField] Beach.UI.TapMove tapMove;
+        [SerializeField] Beach.UI.SettingsUI settings;
+        [SerializeField] Beach.UI.VirtualJoystick joystick;
+        [SerializeField] Beach.UI.QuestUI quests;
+        [SerializeField] Beach.UI.AchievementUI achievements;
+        [SerializeField] Beach.UI.AquariumUI aquariumUi;
+
+        [Header("Giao diện + trang web")]
+        [Tooltip("Object con tên đúng \"WebBridge\" (trang web gửi tin \"Continue\" tới object có tên này).")]
+        [SerializeField] WebBridge webBridge;
+        [Tooltip("LoadingCanvas → LoadingView (màn hình loading trong Unity / app).")]
+        [SerializeField] Beach.UI.LoadingView loadingView;
+        [Tooltip("UI/View/Dialog (DialogView) – giữ ô Portraits.")]
+        [SerializeField] Beach.UI.DialogView dialogView;
+
+        /// BeachGame của scene đang chạy (tự ghi lúc Awake – không phải tìm kiếm).
+        public static BeachGame Current { get; private set; }
+        /// Camera chính (ô Main Camera).
+        public Camera MainCamera => mainCamera;
+
+        /// Hệ thống kiểu T đang nối vào các ô trên (null = ô trống). Các file dữ liệu đọc ô của hệ thống qua đây.
+        public T SystemOf<T>() where T : Object
+        {
+            foreach (var o in Slots()) if (o is T t) return t;
+            return null;
+        }
+
+        System.Collections.Generic.IEnumerable<Object> Slots()
+        {
+            yield return map; yield return player; yield return mainCamera; yield return globalLight2D; yield return snow;
+            yield return fishing; yield return shop; yield return upgrade; yield return boat; yield return boatShop; yield return ferry;
+            yield return sharks; yield return tow; yield return harpoon; yield return seaHud; yield return confirmDialog; yield return seaLife;
+            yield return seaWonders; yield return lighthouse; yield return inventory; yield return album; yield return aquariumSite;
+            yield return tapMove; yield return settings; yield return joystick; yield return quests; yield return achievements;
+            yield return aquariumUi; yield return dialogView;
+        }
+
+        void Awake() { Current = this; }
+        void OnDestroy() { if (Current == this) Current = null; }
+
+        /// Ô bắt buộc còn trống → liệt kê hết một lần, dừng dựng cảnh.
+        bool CheckSlots()
+        {
+            var miss = new System.Collections.Generic.List<string>();
+            void Need(Object o, string n) { if (o == null) miss.Add(n); }
+            Need(map, "Map"); Need(player, "Player"); Need(mainCamera, "Main Camera"); Need(globalLight2D, "Global Light 2D");
+            // Snow không chặn: thiếu thì chỉ báo lỗi lúc dựng tuyết (đảo vẫn chơi được)
+            Need(fishing, "Fishing"); Need(shop, "Shop"); Need(upgrade, "Upgrade"); Need(boat, "Boat"); Need(boatShop, "Boat Shop");
+            Need(ferry, "Ferry"); Need(sharks, "Sharks"); Need(tow, "Tow"); Need(harpoon, "Harpoon"); Need(seaHud, "Sea Hud");
+            Need(confirmDialog, "Confirm Dialog"); Need(seaLife, "Sea Life");
+            if (!Islands.IsIce) { Need(seaWonders, "Sea Wonders"); Need(lighthouse, "Lighthouse"); }
+            Need(inventory, "Inventory"); Need(album, "Album"); Need(aquariumSite, "Aquarium Site"); Need(tapMove, "Tap Move");
+            Need(settings, "Settings"); Need(joystick, "Joystick"); Need(quests, "Quests"); Need(achievements, "Achievements");
+            Need(aquariumUi, "Aquarium Ui"); Need(dialogView, "Dialog View");
+            if (miss.Count == 0) return true;
+            Debug.LogError("[Beach] BeachGame còn " + miss.Count + " ô trống: " + string.Join(", ", miss) +
+                           ". Kéo object tương ứng trong Hierarchy vào, hoặc chạy BienDao/Công cụ/Nối file dữ liệu + hình vào hệ thống.", this);
+            return false;
+        }
+
         [Header("Ánh sáng đêm")]
         [Tooltip("Màu ánh sáng chung (Global Light 2D) ở Đảo Dừa.")]
         public Color ambientColor = new Color(0.34f, 0.40f, 0.68f);
@@ -21,12 +115,14 @@ namespace Beach
         public float fireIntensity = 1.35f;
 
         [Header("Âm thanh")]
-        [Tooltip("Prefab GameAudio (Assets/Prefabs/Audio) – thông số trong AudioLibrary. Để trống = tạo tạm bằng code.")]
+        [Tooltip("Prefab GameAudio (Assets/Prefabs/Audio) – thông số trong AudioLibrary. Bắt buộc.")]
         [SerializeField] GameAudio audioPrefab;
 
         [Header("Hiệu năng")]
         [Tooltip("Khung hình / giây. 30 giúp điện thoại mát và đỡ tốn pin hơn nhiều; pixel art gần như không thấy khác.")]
         public int targetFps = 60;
+        [Tooltip("Chỉ trong Editor: khoá FPS lúc Play (máy đỡ nóng) và ghi FPS từng phần vào Temp/beach_perf.txt. Bản build không có.")]
+        public bool editorFrameLimit = true;
         [Tooltip("Vẽ mặt biển bằng shader trên GPU (nhanh). Tắt để quay về vẽ bằng CPU.")]
         public bool gpuWater = true;
 
@@ -50,13 +146,10 @@ namespace Beach
         bool slice;
         readonly System.Collections.Generic.List<Behaviour> systems = new System.Collections.Generic.List<Behaviour>();
 
-        T Sys<T>(string name) where T : MonoBehaviour
+        /// Bật hệ thống đã nối ở ô (đặt sẵn trong scene ở trạng thái tắt để không chạy Update trước khi dựng xong).
+        T Sys<T>(T c) where T : MonoBehaviour
         {
-            // hệ thống đặt sẵn trong scene (Hierarchy → Systems, chỉnh thông số trong Inspector) thì dùng luôn,
-            // không có thì tạo mới. Bản đặt sẵn lưu ở trạng thái tắt để không chạy Update trước khi Build xong.
-            var c = FindAnyObjectByType<T>(FindObjectsInactive.Include);
-            if (c == null) c = new GameObject(name).AddComponent<T>();
-            else if (!c.gameObject.activeSelf) c.gameObject.SetActive(true);
+            if (!c.gameObject.activeSelf) c.gameObject.SetActive(true);
             c.enabled = !slice;
             systems.Add(c);
             return c;
@@ -74,7 +167,7 @@ namespace Beach
             slice = web || unityLoading;
             if (unityLoading) Continued = false;
             else if (!web) Continued = true;
-            new GameObject("WebBridge").AddComponent<WebBridge>();
+            if (webBridge == null || webBridge.name != "WebBridge") AssetLink.Missing("BeachGame → Web Bridge (object con tên đúng \"WebBridge\" – trang web gọi theo tên này)");
             QualitySettings.vSyncCount = 0;
             Application.targetFrameRate = targetFps;
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -83,7 +176,7 @@ namespace Beach
 #endif
             WaterSurface.UseGpu = gpuWater;
 #if UNITY_EDITOR
-            gameObject.AddComponent<EditorFrameLimiter>().fps = targetFps;
+            if (editorFrameLimit) gameObject.AddComponent<EditorFrameLimiter>().fps = targetFps;
 #endif
             Screen.orientation = ScreenOrientation.Portrait;
 
@@ -93,24 +186,19 @@ namespace Beach
             Time.timeScale = 1f;            // phòng hờ: luôn chạy đúng tốc độ khi vào cảnh
             Islands.Current = Progress.CurrentIsland;
 
-            // bản đồ dựng sẵn trong scene (World + IslandMap) – mỗi đảo một scene.
-            var map = FindAnyObjectByType<IslandMap>();
+            // bản đồ của đảo trong scene này (ô Map). Đang mở scene của đảo khác (vd. Play từ Beach.unity mà save ở Đảo Băng) → sang đúng scene.
             if (map != null && map.island != Islands.Current)
             {
-                // đang mở scene của đảo khác (vd. Play từ Beach.unity mà save đang ở Đảo Băng) → sang đúng scene
-                if (Islands.HasScene(Islands.Current))
-                {
-                    UnityEngine.SceneManagement.SceneManager.LoadScene(Islands.SceneOf(Islands.Current));
-                    yield break;
-                }
-                // GIÀN GIÁO TẠM: đảo chưa có scene riêng → bỏ bản đồ + NPC của đảo kia, dựng đảo bằng code
-                DestroyImmediate(map.gameObject); map = null;
-                foreach (var it in FindObjectsByType<Interactable>())
-                    if (it != null) DestroyImmediate(it.gameObject);
+                UnityEngine.SceneManagement.SceneManager.LoadScene(Islands.SceneOf(Islands.Current));
+                yield break;
             }
-            lit = map != null && map.lit != null ? map.lit : MakeMaterial("Universal Render Pipeline/2D/Sprite-Lit-Default");
-            unlit = map != null && map.unlit != null ? map.unlit : MakeMaterial("Universal Render Pipeline/2D/Sprite-Unlit-Default");
-            world = new GameObject("WorldRuntime").transform;
+            if (!CheckSlots()) yield break;
+            if (map.sea != null) map.sea.Apply();      // vùng biển của đúng đảo này (SeaArea)
+            else AssetLink.Missing("World → IslandMap → Sea (chạy BienDao/Đưa vào scene/Vùng biển)");
+            if (map.lit == null || map.unlit == null) { AssetLink.Missing("World → IslandMap → Lit / Unlit (material)"); yield break; }
+            lit = map.lit;
+            unlit = map.unlit;
+            world = new GameObject("WorldRuntime").transform;     // chỗ chứa vật sinh ra lúc chơi (cá mập, lao, xác…)
             var mb = new MapBuild { root = world, lit = lit, unlit = unlit };
 
             // gộp mọi sprite dựng trong lúc khởi tạo vào vài tấm atlas → ít draw call
@@ -122,135 +210,107 @@ namespace Beach
             int step = 0;
             if (unityLoading)
             {
-                loading = LoadingScreen.Create(cam, unlit);
+                loading = LoadingScreen.Create(cam, unlit, loadingView);
                 cam.cullingMask = 1 << LoadingScreen.Layer;               // chỉ vẽ màn hình loading
             }
             else if (slice) cam.cullingMask = 0;
             SetupGlobalLight();
             Step(loading, ++step); if (slice) yield return null;
-            if (map != null)
+            map.Init();                 // vùng chặn + mặt biển + lửa trại của bản đồ trong scene
+            if (Islands.IsIce)
             {
-                map.Init();                 // vùng chặn + mặt biển + lửa trại của bản đồ trong scene
-                if (Islands.IsIce)
+                // tảng băng nổi: đặt sẵn trong scene (World/Sea/IceBergs)
+                var bergs = map.bergs;
+                if (bergs == null) AssetLink.Missing("World → IslandMap → Bergs (World/Sea/IceBergs)");
+                else
                 {
-                    // tảng băng nổi: đặt sẵn trong scene (World/Sea/IceBergs); scene thiếu thì tạm dựng bằng code
-                    var bergs = map.bergs;
-                    bool placed = bergs != null && bergs.HasPlaced;
-                    if (bergs == null)
-                    {
-                        bergs = new GameObject("IceBergs").AddComponent<IceBergs>();
-                        bergs.transform.SetParent(world, false);
-                    }
+                    bool placed = bergs.HasPlaced;
                     bergs.Build(lit);
                     if (!placed) mb.SeaRocks(bergs);
                 }
-                else if (!map.HasSeaRocks) mb.SeaRocks(null);    // scene cũ chưa đặt đá ngầm: tạm dựng bằng code
             }
-            else
-            {
-                BeachLayout.ResetSeaRocks();
-                var water = mb.Ground();
-                water.Build(lit, unlit);
-                IceBergs bergs = null;
-                if (Islands.IsIce)
-                {
-                    bergs = new GameObject("IceBergs").AddComponent<IceBergs>();
-                    bergs.transform.SetParent(world, false);
-                    bergs.Build(lit);
-                }
-                mb.SeaRocks(bergs);
-                if (Islands.IsIce) mb.GlacierWalls();
-            }
+            else if (!map.HasSeaRocks) mb.SeaRocks(null);    // scene cũ chưa đặt đá ngầm: tạm dựng bằng code (bước 6 bỏ)
             Step(loading, ++step); if (slice) yield return null;
-            if (map == null)
-            {
-                mb.Dock();
-                var fx = mb.Camp(fireColor, fireIntensity, out var fireLight);
-                fx.Build(lit, unlit, fireLight);
-            }
             Step(loading, ++step); if (slice) yield return null;
-            if (map == null) { if (Islands.IsIce) mb.NatureIce(); else mb.NatureCoconut(); }
             Step(loading, ++step); if (slice) yield return null;
 
             // người chơi: prefab đặt sẵn trong scene (chỗ đặt = chỗ đứng khi mở game); vừa đi phà tới: đứng ở bến chỗ thuyền trưởng
-            var player = FindAnyObjectByType<PlayerController>();
-            if (player == null) { Debug.LogError("[BienDao] Scene chưa có Player – bấm BienDao/Dựng lại (đã chạy)/Tạo prefab nhân vật."); yield break; }
             if (slice) player.enabled = false;
             systems.Add(player);
             player.Init(Islands.Arriving ? BeachLayout.FerryArrival : BeachLayout.ToMap(player.transform.position));
 
-            var fishing = Sys<Beach.Fishing.FishingController>("Fishing");
+            Sys(fishing);
             fishing.Build(player, cam, lit, unlit);
             Step(loading, ++step); if (slice) yield return null;
 
-            var shop = Sys<Beach.UI.ShopUI>("Shop");
+            Sys(shop);
             shop.Build(player, cam, lit, unlit);
-            var upgrade = Sys<Beach.UI.UpgradeUI>("Upgrade");
+            Sys(upgrade);
             upgrade.Build(player, cam, lit, unlit);
             Step(loading, ++step); if (slice) yield return null;
 
             // thuyền ra khơi (neo ở đầu bến nhỏ bên trái) + cảnh vật ngoài khơi
-            var boat = Sys<Boat>("Boat");
+            Sys(boat);
             boat.Build(player, cam, lit, unlit);
             Step(loading, ++step); if (slice) yield return null;
-            var boatShop = Sys<Beach.UI.BoatShopUI>("BoatShop");
+            Sys(boatShop);
             boatShop.Build(player, cam, lit, unlit);
             Step(loading, ++step); if (slice) yield return null;
             // lão thuyền trưởng + tàu phá băng ở cuối bến chính (tuyến Đảo Băng)
-            var ferry = Sys<Beach.UI.FerryUI>("Ferry");
+            Sys(ferry);
             ferry.Build(player, cam, lit, unlit);
             Step(loading, ++step); if (slice) yield return null;
-            var sharks = Sys<Sharks>("Sharks");
+            Sys(sharks);
             sharks.Build(cam, lit, unlit);
             Step(loading, ++step); if (slice) yield return null;
             // săn cá mập: lao móc tự ném + xác kéo theo thuyền
-            var tow = Sys<Tow>("Tow");
+            Sys(tow);
             tow.Build(lit);
-            var harpoon = Sys<Harpoon>("Harpoon");
+            Sys(harpoon);
             harpoon.Build(player, lit);
-            var seaHud = Sys<SeaHud>("SeaHud");
+            Sys(seaHud);
             seaHud.Build(cam, unlit);
-            var confirm = Sys<Beach.UI.ConfirmDialog>("ConfirmDialog");
-            confirm.Build(player, cam, unlit);
-            var sea = Sys<SeaLife>("SeaLife");
-            sea.Build(cam, lit, unlit);
+            Sys(confirmDialog);
+            confirmDialog.Build(player, cam, unlit);
+            Sys(seaLife);
+            seaLife.Build(cam, lit, unlit);
             if (!Islands.IsIce)
             {
                 // kỳ quan Đảo Dừa: bộ xương Mosasaurus (dựng dần qua nhiều khung hình lúc loading) + xác tàu / xoáy nước
-                var wonders = Sys<SeaWonders>("SeaWonders");
-                wonders.Build(cam, lit, unlit);
+                Sys(seaWonders);
+                seaWonders.Build(cam, lit, unlit);
                 // đảo hải đăng cuối Vực thẳm + Lão Khải (trước TapMove để chạm NPC / thuyền đang đậu tự đi tới)
-                var lighthouse = Sys<Lighthouse>("Lighthouse");
+                Sys(lighthouse);
                 lighthouse.Build(player, cam, lit, unlit);
-                var bones = wonders.BuildSkeleton(lit);
+                var bones = seaWonders.BuildSkeleton(lit);
                 int n = 0;
                 while (bones.MoveNext()) if (slice && (++n % 4) == 0) yield return null;
             }
             Step(loading, ++step); if (slice) yield return null;
-            var inventory = Sys<Beach.UI.InventoryUI>("InventoryUI");
+            Sys(inventory);
             inventory.Build(player, cam, unlit);
-            var album = Sys<Beach.UI.AlbumUI>("AlbumUI");
+            Sys(album);
             album.Build(player, cam, unlit);
             Step(loading, ++step); if (slice) yield return null;
             // thủy cung ngoài đảo (khu đất / toà nhà) – trước TapMove để chạm vào là tự đi tới
-            var aquariumSite = Sys<AquariumSite>("AquariumSite");
+            Sys(aquariumSite);
             aquariumSite.Build(player, cam, lit, unlit);
             // điều khiển bằng chạm: chạm / giữ để đi, chạm NPC để tự đi tới mở, nút "Về bờ" khi lái thuyền
-            var tapMove = Sys<Beach.UI.TapMove>("TapMove");
+            Sys(tapMove);
             tapMove.Build(cam, player, lit, unlit);
             // cài đặt (góc trên phải, đối xứng ô tiền): chọn chạm để đi / joystick
-            var settings = Sys<Beach.UI.SettingsUI>("Settings");
+            Sys(settings);
             settings.Build(player, cam, unlit);
-            var joystick = Sys<Beach.UI.VirtualJoystick>("Joystick");
+            Sys(joystick);
             joystick.Build(cam, unlit);
             // nhiệm vụ + hướng dẫn: thẻ góc trái, mũi tên chỉ đường, bàn tay chỉ nút, hộp thoại thuyền trưởng
-            var quests = Sys<Beach.UI.QuestUI>("Quests");
+            Sys(quests);
             quests.Build(player, cam, unlit);
             // thành tựu (nút cúp trên balo) + kim cương (dưới ô xu)
-            var achievements = Sys<Beach.UI.AchievementUI>("Achievements");
+            Sys(achievements);
             achievements.Build(player, cam, unlit);
             // bên trong thủy cung (bể cá, sàn gỗ, nút chỉnh sửa ở chỗ nút "Về bờ")
-            var aquariumUi = Sys<Beach.UI.AquariumUI>("AquariumUI");
+            Sys(aquariumUi);
             aquariumUi.Build(player, cam, unlit);
             // thủy cung đã xây: dựng sẵn hình bên trong ngay lúc loading (chia nhỏ theo khung hình) – bước vào không bị khựng
             if (Progress.AquariumBuilt(Progress.CurrentIsland))
@@ -259,17 +319,15 @@ namespace Beach
                 while (art.MoveNext()) if (slice) yield return null;
             }
 
-            // CameraFollow đặt sẵn trên Main Camera (chỉnh độ mượt trong Inspector); scene cũ chưa có thì thêm
+            // CameraFollow đặt sẵn trên Main Camera (chỉnh độ mượt trong Inspector)
             var follow = cam.GetComponent<CameraFollow>();
-            if (follow == null) follow = cam.gameObject.AddComponent<CameraFollow>();
-            follow.target = player.transform;
-            follow.SnapToTarget();
+            if (follow == null) AssetLink.Missing("Main Camera → component CameraFollow");
+            else { follow.target = player.transform; follow.SnapToTarget(); }
             if (Islands.IsIce)
             {
-                // tuyết rơi: 2 lớp ảnh lặp (2 vật thể) – đặt sẵn trong scene thì dùng, chưa có thì tạo
-                var snow = FindAnyObjectByType<SnowFx>();
-                if (snow == null) snow = new GameObject("Snowfall").AddComponent<SnowFx>();
-                snow.Build(cam, unlit);
+                // tuyết rơi: object đặt sẵn trong scene (ô Snow)
+                if (snow == null) AssetLink.Missing("BeachGame → Snow (tuyết Đảo Băng)");
+                else snow.Build(cam, unlit);
             }
             Step(loading, ++step); if (slice) yield return null;
             Beach.Pixel.SpriteAtlas.End();
@@ -300,78 +358,25 @@ namespace Beach
             if (loading != null) loading.SetProgress(step / 13f);
         }
 
-        static Material MakeMaterial(string shaderName)
-        {
-            var sh = Shader.Find(shaderName);
-            if (sh == null)
-            {
-                Debug.LogWarning($"[Beach] Không tìm thấy shader {shaderName}, dùng Sprites/Default.");
-                sh = Shader.Find("Sprites/Default");
-            }
-            return new Material(sh);
-        }
-
         // ------------------------------------------------------------------
         Camera SetupCamera()
         {
-            // Camera, Pixel Perfect Camera, CameraFollow, Vignette: đặt sẵn trong scene (menu BienDao/Dựng lại (đã chạy)/Camera + ánh sáng + viền tối),
-            // chỉnh trong Inspector. Code chỉ đặt cỡ vùng nhìn (đổi theo màn hình máy) – và tự dựng khi scene cũ còn thiếu.
-            var cam = Camera.main;
-            var ppc = cam != null ? cam.GetComponent<PixelPerfectCamera>() : null;
-            if (cam == null || ppc == null)
-            {
-                // GIÀN GIÁO TẠM: scene chưa có camera chuẩn → dựng như cũ
-                if (cam == null) cam = new GameObject("Main Camera") { tag = "MainCamera" }.AddComponent<Camera>();
-                cam.orthographic = true;
-                cam.clearFlags = CameraClearFlags.SolidColor;
-                cam.backgroundColor = new Color32(6, 9, 20, 255);
-                cam.transform.position = new Vector3(0, 0, -10);
-                ppc = cam.gameObject.AddComponent<PixelPerfectCamera>();
-                ppc.assetsPPU = BeachLayout.PPU;
-                ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
-                ppc.cropFrame = PixelPerfectCamera.CropFrame.Windowbox;      // chỉ có thanh mỏng khi máy vượt giới hạn rộng / cao
-            }
+            // Camera, Pixel Perfect Camera, CameraFollow, Vignette: đặt sẵn trong scene, chỉnh trong Inspector.
+            // Code chỉ đặt cỡ vùng nhìn (đổi theo màn hình máy).
+            var cam = mainCamera;
+            var ppc = cam.GetComponent<PixelPerfectCamera>();
             BeachLayout.FitView(Screen.width, Screen.height);
-            ppc.refResolutionX = BeachLayout.RefW;
-            ppc.refResolutionY = BeachLayout.ViewH;
-
-            if (cam.GetComponentInChildren<VignetteFit>(true) == null)
-            {
-                // GIÀN GIÁO TẠM: chưa có Vignette trong scene → vẽ bằng code, bám camera
-                var v = Place("Vignette", BeachArt.Vignette(BeachLayout.RefW, 440), Vector2.zero, BeachLayout.OrderVignette, true);
-                v.transform.SetParent(cam.transform, false);
-                v.transform.localPosition = new Vector3(0, 0, 10);
-                v.AddComponent<VignetteFit>();
-            }
+            if (ppc == null) AssetLink.Missing("Main Camera → component Pixel Perfect Camera");
+            else { ppc.refResolutionX = BeachLayout.RefW; ppc.refResolutionY = BeachLayout.ViewH; }
             return cam;
         }
 
         void SetupGlobalLight()
         {
-            Light2D global = null;
-            foreach (var l in FindObjectsByType<Light2D>(FindObjectsInactive.Exclude))
-                if (l.lightType == Light2D.LightType.Global) { global = l; break; }
-            if (global == null)
-            {
-                global = new GameObject("Global Light 2D").AddComponent<Light2D>();
-                global.lightType = Light2D.LightType.Global;
-            }
-            global.color = Islands.IsIce ? iceAmbientColor : ambientColor;
-            global.intensity = Islands.IsIce ? iceAmbientIntensity : ambientIntensity;
-            globalLight = global;
+            globalLight = globalLight2D;
+            globalLight.color = Islands.IsIce ? iceAmbientColor : ambientColor;
+            globalLight.intensity = Islands.IsIce ? iceAmbientIntensity : ambientIntensity;
         }
 
-        // ------------------------------------------------------------------
-        GameObject Place(string n, Sprite s, Vector2 mapPos, int order, bool emissive = false)
-        {
-            var go = new GameObject(n);
-            go.transform.SetParent(world, false);
-            go.transform.position = BeachLayout.ToWorld(mapPos);
-            var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = s;
-            sr.sharedMaterial = emissive ? unlit : lit;
-            sr.sortingOrder = order;
-            return go;
-        }
     }
 }

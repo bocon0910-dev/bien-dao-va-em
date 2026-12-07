@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Map_Yeu_Tinh
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_map_yeu_tinh
+  displayName: "C\xE1 M\u1EADp Y\xEAu Tinh"
+  sprite: {fileID: 21300000, guid: 8ca47329c789eb24297a3ef85faea279, type: 3}
+  glow: {fileID: 0}
+  rarity: 3
+  zone: 2
+  weight: 3.5
+  minCm: 250
+  maxCm: 380
+  kgAtMax: 210
+  biteWindow: 0.9
+  minPrice: 1600
+  pricePerKg: 6
+  strength: 280
+  giant: 1
+  huntPrice: 0
+  info: "M\xF5m d\u1EB9t nh\u01B0 l\u01B0\u1EE1i dao, h\xE0m ph\xF3ng ra \u0111\u1EDBp
+    m\u1ED3i."

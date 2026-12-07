@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Trung
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_trung
+  displayName: "C\xE1 Tr\u1EE9ng"
+  sprite: {fileID: 21300000, guid: 476f7167c7757154bb9feb99d121a698, type: 3}
+  glow: {fileID: 0}
+  rarity: 0
+  zone: 5
+  weight: 34
+  minCm: 10
+  maxCm: 22
+  kgAtMax: 0.06
+  biteWindow: 1.1
+  minPrice: 55
+  pricePerKg: 300
+  strength: 490
+  giant: 0
+  huntPrice: 0
+  info: "Nh\u1ECF m\xE0 quan tr\u1ECDng: c\u1EA3 v\xF9ng B\u1EAFc C\u1EF1c s\u1ED1ng
+    nh\u1EDD \u0111\xE0n c\xE1 tr\u1EE9ng."

@@ -50,4 +50,32 @@ public static class BeachSaveTools
 
     [MenuItem("BienDao/Test/Dịch chuyển thuyền tới hải đăng", true)]
     static bool TeleportLighthouseValid() => Application.isPlaying;
+
+    /// Mở tuyến phà Đảo Băng ngay (bỏ qua điều kiện số loài cá + tiền). Lưu vào save như mở thật.
+    [MenuItem("BienDao/Test/Mở khoá Đảo Băng", priority = 23)]
+    static void UnlockIce()
+    {
+        Beach.Progress.DebugUnlockIce();
+        Debug.Log("[Beach] Đã mở khoá Đảo Băng – ra gặp thuyền trưởng để đi phà, hoặc dùng BienDao/Test/Đi ngay sang Đảo Băng.");
+    }
+
+    [MenuItem("BienDao/Test/Mở khoá Đảo Băng", true)]
+    static bool UnlockIceValid() => Application.isPlaying && !Beach.Progress.IceUnlocked;
+
+    /// Đi phà ngay sang đảo kia (màn hình tối dần → nạp scene đảo đó), không cần ra bến. Tự mở khoá nếu chưa mở.
+    [MenuItem("BienDao/Test/Đi ngay sang Đảo Băng", priority = 24)]
+    static void GoIce()
+    {
+        if (!Beach.Progress.IceUnlocked) Beach.Progress.DebugUnlockIce();
+        Beach.Islands.TravelTo(Beach.IslandId.Ice);
+    }
+
+    [MenuItem("BienDao/Test/Đi ngay sang Đảo Băng", true)]
+    static bool GoIceValid() => Application.isPlaying && !Beach.Islands.IsIce && !Beach.Islands.Travelling;
+
+    [MenuItem("BienDao/Test/Đi ngay về Đảo Dừa", priority = 25)]
+    static void GoBeach() => Beach.Islands.TravelTo(Beach.IslandId.Beach);
+
+    [MenuItem("BienDao/Test/Đi ngay về Đảo Dừa", true)]
+    static bool GoBeachValid() => Application.isPlaying && Beach.Islands.IsIce && !Beach.Islands.Travelling;
 }

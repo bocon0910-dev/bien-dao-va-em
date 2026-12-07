@@ -27,18 +27,51 @@ namespace Beach.Fishing
     /// </summary>
     public class FishingController : MonoBehaviour
     {
-        [Tooltip("File thông số trận kéo cá (Assets/Resources/Data/FightTuning.asset). Bấm vào file để chỉnh – đang Play cũng nhận ngay.")]
+        [Header("File dữ liệu + hình (mọi hệ thống khác đọc qua các ô này – bấm vào ô để tới file)")]
+        [Tooltip("Dữ liệu các loài cá: vùng sống, độ hiếm, giá, sức kéo… Album, thủy cung, cửa hàng, nhiệm vụ cũng đọc file này.")]
+        [SerializeField] Beach.Data.FishDatabase fishDatabase;
+        [Tooltip("Dữ liệu cần câu + balo (cửa hàng nâng cấp bán theo file này).")]
+        [SerializeField] Beach.Data.RodDatabase rodDatabase;
+        [Tooltip("Thông số trận kéo cá. Chỉnh lúc Play vẫn giữ lại.")]
         [SerializeField] FightTuning fightTuning;
+        [Tooltip("Hình bộ câu: tư thế người câu, phao, dây, đèn.")]
+        [SerializeField] FishingArtAsset fishingArt;
+        public Beach.Data.FishDatabase FishDb => fishDatabase;
+        public Beach.Data.RodDatabase RodDb => rodDatabase;
+        public FightTuning Tuning => fightTuning;
+        public FishingArtAsset FishingArt => fishingArt;
+
+        [System.Serializable]
+        public class LineStyle
+        {
+            [Tooltip("Màu dây câu.")] public Color32 lineColor = new Color32(228, 236, 250, 210);
+            [Tooltip("Độ võng dây (px) lúc phao đang bay.")] public float sagCasting = 2f;
+            [Tooltip("Độ võng dây (px) lúc chờ cá cắn.")] public float sagWaiting = 5f;
+            [Tooltip("Cần cong (px) lúc cá vừa cắn.")] public float bendBite = 2.5f;
+            [Tooltip("Rung thêm (px) lúc cá cắn / tần số rung.")] public float shakeBite = 1.2f, shakeBiteHz = 34f;
+            [Tooltip("Cần cong (px) lúc kéo cá + thêm theo độ khó (0..1).")] public float bendFight = 3f, bendFightHard = 4f;
+            [Tooltip("Rung thêm (px) lúc kéo / tần số rung.")] public float shakeFight = 0.6f, shakeFightHz = 40f;
+            [Tooltip("Cần cong (px) lúc nhấc cá lên.")] public float bendFlying = 4f;
+        }
+        [Header("Cần + dây câu (vẽ theo từng khung vì cong / võng theo lực cá; màu cần ở Rod Database)")]
+        [SerializeField] LineStyle lineStyle = new LineStyle();
+
+        [Header("Cá mở màn (đảm bảo tiền đầu game)")]
+        [Tooltip("Con cá thứ 5 người chơi câu được: loài này, cỡ Starter Epic Cm (kéo file loài cá trong Assets/Data/Fish).")]
+        [SerializeField] Beach.Data.FishSpeciesAsset starterEpic;
+        [SerializeField] int starterEpicCm = 110;
+        [Tooltip("Con cá thứ 6: loài này, cỡ Starter Legend Cm.")]
+        [SerializeField] Beach.Data.FishSpeciesAsset starterLegend;
+        [SerializeField] int starterLegendCm = 36;
 
         [Header("Bộ hình câu cá")]
         [Tooltip("Object World/FishingRig (menu BienDao/Đưa vào scene/Bộ câu cá). Để trống hoặc thiếu ô thì code tự dựng cả bộ như cũ.")]
         [SerializeField] FishingRig rig;
+        [Tooltip("Material thanh kéo cá (Assets/Art/FightArc/FightArc.mat): mọi màu, bán kính, độ dày nằm trên Material này – chỉnh lúc Play thấy ngay.")]
+        [SerializeField] Material fightArcMaterial;
+        [Tooltip("Khung thanh kéo (Assets/Art/FightArc/FightArcFrame.png): cỡ PNG = lưới pixel của thanh, vẽ 2 con cá nhỏ ở hai đầu.")]
+        [SerializeField] Sprite fightArcFrame;
 
-        void Awake()
-        {
-            if (fightTuning == null) fightTuning = FightStyle.T;     // chưa kéo thả: dùng file trong Resources
-            FightStyle.T = fightTuning;
-        }
 
         enum State { Idle, Windup, Casting, Waiting, Bite, Fight, FishFlying, Showing, Lost }
 
@@ -82,12 +115,8 @@ namespace Beach.Fishing
         float[] sparkleAge;
         Light2D bobberLight, showLight;
         Texture2D lineTex;
-        UiKit.Surface arc;                  // chỉ dùng ở FallbackRig
         SpriteRenderer arcSr;
-        Texture2D arcTex;                   // texture động của vòng kéo khi dùng rig
-        PixelCanvas arcCanvas;
-        float arcDrawnAt;
-        bool arcShown;
+        MaterialPropertyBlock arcProps;     // trạng thái từng khung gửi cho shader thanh kéo (Material dùng chung không bị sửa)
         readonly Dictionary<string, Sprite> textCache = new Dictionary<string, Sprite>();
 
         State state = State.Idle;
@@ -188,18 +217,31 @@ namespace Beach.Fishing
             bobberLight = rig.bobberLight;
             showLight = rig.catchSpotlight;
 
-            // dây câu + vòng kéo: hình vẽ lại mỗi khung vào texture động (đường nét phụ thuộc cần/phao/cá lúc đó) nên không thể là PNG tĩnh.
+            // dây câu: hình vẽ lại mỗi khung vào texture động (đường nét phụ thuộc cần/phao/cá lúc đó) nên không thể là PNG tĩnh.
             // Object + SpriteRenderer có sẵn trong rig; chỉ texture động được tạo lúc chạy rồi gán vào renderer đó.
+            // Vòng kéo: shader (FightArc.mat) + PNG khung – xem SetupArc.
             lineTex = PixelCanvas.NewTexture(LineTexSize, LineTexSize);
             line = Adopt(rig.rodAndLine, lit, 0);
             line.sprite = PixelCanvas.MakeSprite(lineTex, LineTexSize / 2f, LineTexSize / 2f);
 
-            arcCanvas = new PixelCanvas(FishArt.ArcW, FishArt.ArcH);
-            arcTex = PixelCanvas.NewTexture(FishArt.ArcW, FishArt.ArcH);
-            arcTex.SetPixels32(new Color32[FishArt.ArcW * FishArt.ArcH]);
-            arcTex.Apply(false);
             arcSr = Adopt(rig.fightArc, unlit, OrderUI);
-            arcSr.sprite = PixelCanvas.MakeSprite(arcTex, FishArt.ArcW / 2f, FishArt.ArcH / 2f);
+            SetupArc();
+        }
+
+        /// Thanh kéo: Material shader + PNG khung lấy từ 2 ô trên Systems/Fishing. Thiếu ô → báo đỏ (thanh không hiện).
+        void SetupArc()
+        {
+            arcProps = new MaterialPropertyBlock();
+            if (fightArcMaterial == null || fightArcFrame == null)
+            {
+                Debug.LogError("[BienDao] Systems/Fishing → Fight Arc Material / Fight Arc Frame đang trống: thanh kéo cá sẽ không hiện. "
+                               + "Kéo Assets/Art/FightArc/FightArc.mat và FightArcFrame.png vào (hoặc chạy menu BienDao/Công cụ/Nối file dữ liệu + hình vào hệ thống).", this);
+                return;
+            }
+            arcSr.sharedMaterial = fightArcMaterial;
+            arcSr.sprite = fightArcFrame;
+            if ((int)fightArcFrame.rect.width != FishArt.ArcW || (int)fightArcFrame.rect.height != FishArt.ArcH)
+                Debug.LogWarning("[BienDao] FightArcFrame.png nên có cỡ " + FishArt.ArcW + "×" + FishArt.ArcH + " px (đang " + fightArcFrame.rect.width + "×" + fightArcFrame.rect.height + ").", fightArcFrame);
         }
 
         static SpriteRenderer Adopt(SpriteRenderer sr, Material m, int order)
@@ -237,9 +279,8 @@ namespace Beach.Fishing
             line = MakeSr("RodAndLine", lit, 0);
             line.sprite = PixelCanvas.MakeSprite(lineTex, LineTexSize / 2f, LineTexSize / 2f);
 
-            arcCanvas = new PixelCanvas(FishArt.ArcW, FishArt.ArcH);
-            arc = new UiKit.Surface("FightArc", FishArt.ArcW, FishArt.ArcH, transform, unlit, OrderUI);
-            arcSr = arc.Sr;
+            arcSr = MakeSr("FightArc", unlit, OrderUI);
+            SetupArc();
             mood = MakeSr("FightMood", unlit, OrderUI);
 
             hint = MakeSr("TapHint", unlit, 3150, cam.transform);
@@ -477,8 +518,9 @@ namespace Beach.Fishing
                 int st = Progress.TakeStarterFish();
                 if (st > 0)
                 {
-                    var sp = FishData.All[st == 1 ? StarterEpicId : StarterLegendId];
-                    current = FishData.Make(sp, st == 1 ? StarterEpicCm : StarterLegendCm, place, false);
+                    var sp = FishData.Of(st == 1 ? starterEpic : starterLegend);
+                    if (sp == null) AssetLink.Missing("Systems/Fishing → " + (st == 1 ? "Starter Epic" : "Starter Legend"));
+                    else current = FishData.Make(sp, st == 1 ? starterEpicCm : starterLegendCm, place, false);
                 }
             }
             if (!Quests.FirstFishTutorial && current.Species.Rarity < Rarity.Epic) Progress.AddPity();   // trượt: tăng bảo đảm
@@ -522,9 +564,6 @@ namespace Beach.Fishing
             GameAudio.Play(Sfx.Bite);
             SetState(State.Bite);
         }
-
-        /// Cá mở màn đảm bảo (Id trong FishData): Cá Ngừ Vây Vàng 110 cm, Cá Đèn Lồng 36 cm.
-        const int StarterEpicId = 4, StarterLegendId = 5, StarterEpicCm = 110, StarterLegendCm = 36;
 
         /// Cá dễ nhất của vùng (loài thường, nhẹ nhất), cỡ nhỏ – dùng cho con cá hướng dẫn đầu tiên.
         static Catch EasyFish(string place, int zone)
@@ -1176,23 +1215,16 @@ namespace Beach.Fishing
             bool show = state == State.Bite || state == State.Fight;
             arcSr.enabled = show;
             mood.enabled = show && state == State.Fight;
-            if (!show) { arcShown = false; return; }
+            if (!show) return;
 
-            // vẽ lại texture tối đa 30 lần/giây (đủ mượt cho pixel art, đỡ một nửa lượt đẩy texture lên GPU)
-            if (time - arcDrawnAt >= 1f / 30f || !arcShown)
-            {
-                arcDrawnAt = time;
-                bool blink = Mathf.FloorToInt(time * 10f) % 2 == 0;
-                UpdateBulges();
-                FishArt.DrawFightArc(arcCanvas, marker, green, Mathf.Clamp01(progress), inGreen, progress < 0.2f ? -1 : 0, blink,
-                                     streak >= FightStyle.T.streakFull, bulgeU, bulgeN, jerkFlash / 0.18f, calmGlow,
-                                     !tutorialFight || !(state == State.Fight || state == State.Bite) ? -1
-                                     : NeedTap ? Mathf.FloorToInt(time * 7f) % 4 : NeedRelease ? 4 + Mathf.FloorToInt(time * 7f) % 4 : -1,
-                                     greenC);
-                if (arc != null) arc.Draw(arcCanvas);
-                else { arcTex.SetPixels32(arcCanvas.Px); arcTex.Apply(false); }
-            }
-            arcShown = true;
+            // shader vẽ thanh trên GPU: mỗi khung chỉ gửi trạng thái (màu / kích thước nằm trên FightArc.mat)
+            bool blink = Mathf.FloorToInt(time * 10f) % 2 == 0;
+            UpdateBulges();
+            FishArt.SetFightArc(arcSr, arcProps, marker, green, Mathf.Clamp01(progress), inGreen, progress < 0.2f ? -1 : 0, blink,
+                                streak >= FightStyle.T.streakFull, bulgeU, bulgeN, jerkFlash / 0.18f, calmGlow,
+                                !tutorialFight || !(state == State.Fight || state == State.Bite) ? -1
+                                : NeedTap ? Mathf.FloorToInt(time * 7f) % 4 : NeedRelease ? 4 + Mathf.FloorToInt(time * 7f) % 4 : -1,
+                                greenC);
 
             Vector2 camMap = BeachLayout.ToMap(cam.transform.position);
             float halfW = BeachLayout.RefW / 2f - FishArt.ArcW / 2f - 2;
@@ -1335,8 +1367,8 @@ namespace Beach.Fishing
             float sag = 0;
             switch (state)
             {
-                case State.Casting: to = bobberPos; sag = 2; break;
-                case State.Waiting: to = bobberPos + new Vector2(0, -1); sag = 5; break;
+                case State.Casting: to = bobberPos; sag = lineStyle.sagCasting; break;
+                case State.Waiting: to = bobberPos + new Vector2(0, -1); sag = lineStyle.sagWaiting; break;
                 case State.Bite:
                 case State.Fight: to = hookPos + new Vector2(0, 1); break;
                 case State.FishFlying: to = fishPos; break;
@@ -1347,9 +1379,10 @@ namespace Beach.Fishing
             if (to.HasValue && (state == State.Bite || state == State.Fight || state == State.FishFlying))
             {
                 Vector2 dir = (to.Value - tip).normalized;
-                float amt = state == State.Bite ? 2.5f + Mathf.Sin(time * 34f) * 1.2f
-                          : state == State.Fight ? 3f + 4f * difficulty + Mathf.Sin(time * 40f) * (0.6f + difficulty)
-                          : 4f;
+                var ls = lineStyle;
+                float amt = state == State.Bite ? ls.bendBite + Mathf.Sin(time * ls.shakeBiteHz) * ls.shakeBite
+                          : state == State.Fight ? ls.bendFight + ls.bendFightHard * difficulty + Mathf.Sin(time * ls.shakeFightHz) * (ls.shakeFight + difficulty)
+                          : ls.bendFlying;
                 bend = dir * amt;
             }
             Vector2 tipB = tip + bend;
@@ -1371,7 +1404,7 @@ namespace Beach.Fishing
             {
                 Vector2 mid = (tipB + to.Value) * 0.5f + new Vector2(0, sag);
                 int m = Mathf.Max(10, Mathf.CeilToInt(Vector2.Distance(tipB, to.Value) * 1.4f));
-                Color32 lc = C(228, 236, 250, 210);
+                Color32 lc = lineStyle.lineColor;
                 for (int i = 0; i <= m; i++) Plot(px, origin, Bez(tipB, mid, to.Value, i / (float)m), lc);
             }
 
@@ -1391,23 +1424,14 @@ namespace Beach.Fishing
             return Mathf.Max(order, b.FrontOrder + 1 + Mathf.Max(0, order - player.BodyOrder));
         }
 
-        /// Màu cần câu theo cần đang dùng (Progress.RodTier): cành cây → cần thường → cần chuyên nghiệp (carbon) → cần vàng
-        /// → (Đảo Băng) gỗ thông → tuyết → băng giá → truyền thuyết.
-        /// Cành cây không có máy: "reel" là màu dây gai buộc ở gốc.
+        /// Màu cần câu theo cần đang dùng (Progress.RodTier) – lấy từ Rod Database.
         public static void RodColors(int tier, out Color32 grip, out Color32 rod, out Color32 tip, out Color32 reel)
         {
-            switch (tier)
-            {
-                case 1: grip = C(40, 60, 90); rod = C(196, 214, 230); tip = C(236, 80, 70); reel = C(200, 206, 220); break;
-                case 2: grip = C(150, 30, 40); rod = C(38, 36, 44); tip = C(220, 60, 60); reel = C(150, 156, 170); break;
-                case 3: grip = C(90, 40, 120); rod = C(236, 188, 70); tip = C(255, 244, 170); reel = C(255, 226, 120); break;
-                // Đảo Băng: gỗ thông → tuyết → băng giá → truyền thuyết (rune)
-                case 4: grip = C(80, 42, 28); rod = C(156, 82, 52); tip = C(96, 170, 96); reel = C(170, 118, 70); break;
-                case 5: grip = C(62, 88, 146); rod = C(168, 194, 228); tip = C(110, 170, 236); reel = C(236, 244, 255); break;
-                case 6: grip = C(36, 86, 140); rod = C(120, 206, 246); tip = C(70, 200, 240); reel = C(100, 190, 240); break;
-                case 7: grip = C(48, 40, 76); rod = C(104, 110, 156); tip = C(120, 255, 210); reel = C(240, 200, 90); break;
-                default: grip = C(70, 48, 32); rod = C(132, 92, 58); tip = C(150, 170, 90); reel = C(214, 196, 150); break;
-            }
+            // màu từng cần nằm trong Rod Database (Systems/Fishing → Rod Database → Rods → Grip / Rod / Tip / Reel)
+            var rods = Beach.Data.RodDatabase.Load().rods;
+            var e = rods.Count > 0 ? rods[Mathf.Clamp(tier, 0, rods.Count - 1)] : null;
+            if (e == null) { grip = rod = tip = reel = new Color32(255, 0, 255, 255); return; }
+            grip = e.grip; rod = e.rod; tip = e.tip; reel = e.reel;
         }
 
         static Vector2 Bez(Vector2 a, Vector2 b, Vector2 c, float t) =>

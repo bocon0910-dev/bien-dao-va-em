@@ -9,6 +9,7 @@ Game câu cá pixel art màn hình dọc (Unity 6000.5.8f1, URP 2D, bản chơi 
 
 ## Nguyên tắc của dự án
 - **Mọi thứ thấy được là object trong Hierarchy hoặc prefab.** Muốn chỉnh gì thì kéo trong Scene view hoặc sửa ô trong Inspector, không cần sửa code.
+- **Không có gì ẩn.** Mọi file dữ liệu / bộ hình game dùng đều nằm trong một ô Inspector trên hệ thống phụ trách nó (vd. `Systems/Fishing` → Fish Database, Fish Sprites; `Systems/Boat` → Boat Database, Ship Art, Zones). Code không tự tải file theo đường dẫn, không tự chạy khi mở Unity. Ô trống thì Console báo lỗi đỏ ghi rõ ô nào. Điền ô trống: **BienDao → Công cụ → Nối file dữ liệu + hình vào hệ thống**.
 - **Mọi hình là file PNG** trong `Assets/Art`. Code chỉ vẽ hình trong các công cụ Editor (menu BienDao), để xuất ra PNG một lần. Sau đó PNG có thể vẽ lại bằng tay (Aseprite, Photoshop…). Công cụ xuất hình sẽ **không ghi đè** PNG đã sửa tay.
 - **Code lúc chạy chỉ điều khiển**: bật/tắt, di chuyển, đổi khung hình. Hệ thống nào còn tự tạo object hay vẽ hình lúc chạy sẽ hiện dòng `[Audit]` trong Console khi Play. Đích cần đạt: không còn dòng nào (xem mục Công cụ kiểm tra).
 
@@ -21,7 +22,7 @@ Game câu cá pixel art màn hình dọc (Unity 6000.5.8f1, URP 2D, bản chơi 
 | `NPCs` | Các NPC (prefab trong `Assets/Prefabs/NPC`) | Vùng chạm / chỗ đứng chỉnh ở component `Interactable` |
 | `Main Camera` | Camera (Pixel Perfect + `CameraFollow`), viền tối, phòng thủy cung, phần HUD bám màn hình | |
 | `UI` | Canvas giao diện: các màn trong `UI/View/…` | |
-| `BeachGame` | Điểm khởi động: dựng và nối các hệ thống theo thứ tự | Màu ánh sáng đêm chỉnh ở đây |
+| `BeachGame` | Điểm khởi động: **giữ ô nối trực tiếp** tới bản đồ, nhân vật, camera, ánh sáng và từng hệ thống trong `Systems`, rồi bật chúng theo thứ tự | Ô trống → Console liệt kê ô nào, game dừng. Màu ánh sáng đêm chỉnh ở đây |
 
 Quy ước này nằm trong code tại `Assets/Editor/Scene/SceneRoots.cs`. Nếu Hierarchy lộn xộn, chạy **BienDao → Công cụ → Sắp xếp Hierarchy**: menu chỉ đổi cha, giữ nguyên vị trí và tham chiếu, đồng thời gộp các nhóm bị trùng tên.
 
@@ -74,7 +75,10 @@ Mọi menu dựng scene đều **chỉ thêm thứ còn thiếu**, không đè l
 - **Đổi vị trí / hình một vật trên đảo**: chọn trong `World/…`, kéo trong Scene view hoặc thay Sprite trong Inspector.
 - **Đổi hình một con vật / vật ngoài biển**: mở prefab trong `Assets/Prefabs/Sea`, hoặc vẽ lại PNG tương ứng trong `Assets/Art`.
 - **Âm thanh**: mở `Assets/Resources/Audio/AudioLibrary.asset`. Mỗi hiệu ứng có các biến thể (file + độ to riêng), độ to chung, cao độ, độ lệch cao độ; thêm nhạc nền, chỉnh tiếng sóng / máy thuyền / hải âu ở đây. File mới bỏ vào `Assets/Resources/Audio/Sfx` hoặc `Music` (tự nén đúng chuẩn).
-- **Cân bằng game** (giá cá, độ khó kéo, tốc độ thuyền): **BienDao → Dữ liệu**.
+- **Cân bằng game** (độ khó kéo, cần câu, tốc độ thuyền): **BienDao → Dữ liệu**.
+- **Cá**: mỗi loài một file trong `Assets/Data/Fish` (số liệu + ô **Hình** kéo PNG vào). Thêm loài: Ctrl+D một file → đổi Mã, số liệu, hình → kéo vào `Systems/Fishing → Fish Database → Species`. Bỏ loài: xoá khỏi danh sách (file lưu ghi theo Mã nên không lệch). Cá thưởng đầu game: `Systems/Fishing → Starter …`; loài của thú săn bằng lao: `Systems/Sharks → Hunted Species`.
+- **Thanh kéo cá**: shader `Assets/Art/FightArc/FightArc.shader`. Mọi màu, bán kính, độ dày chỉnh trên `FightArc.mat` (chỉnh lúc Play thấy ngay); 2 con cá nhỏ ở hai đầu = `FightArcFrame.png`. Xem thử không cần Play: object "Xem thử thanh kéo (chỉ Editor)".
+- **Vùng biển lái thuyền**: chọn `World/Sea/SeaArea`, kéo tay cầm trong Scene view (tâm/đáy, bề ngang, độ xiên, mốc bến, mép từng vùng). Tên + mét từng vùng: **BienDao → Dữ liệu → Mở vùng biển …**. Mỗi đảo một SeaArea riêng.
 - **Thêm vật mới cho hệ thống**: đặt object vào `World` (hoặc tạo prefab), thêm ô `[SerializeField]` kèm `[Tooltip]` vào hệ thống trong `Systems`, rồi kéo object vào ô.
 
 ## Công cụ kiểm tra (chỉ trong Editor)

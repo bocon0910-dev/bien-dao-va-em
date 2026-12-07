@@ -17,16 +17,10 @@ namespace Beach.Fishing
         [Tooltip("Gợn tròn chỗ chạm màn hình.")] public Sprite[] tapRipple;
         [Tooltip("Khuôn đèn phao (đỏ) và đèn rọi khi khoe cá.")] public Sprite bobberLightCookie, showLightCookie;
 
-        static FishingArtAsset inst;
-        static bool looked;
-        public static FishingArtAsset Get
-        {
-            get
-            {
-                if (!looked) { inst = Resources.Load<FishingArtAsset>("Fishing/FishingArt"); looked = true; }
-                return inst;
-            }
-        }
+        static readonly AssetLink.Slot<FishingController, FishingArtAsset> slot = new AssetLink.Slot<FishingController, FishingArtAsset>(
+            o => o.FishingArt, "Systems/Fishing → Fishing Art", AssetLink.EditorFile<FishingArtAsset>("Assets/Resources/Fishing/FishingArt.asset"));
+        /// File đang gán ở Systems/Fishing → Fishing Art (null = ô trống, đã báo lỗi).
+        public static FishingArtAsset Get => slot.Value;
 
         public Sprite[,] Poses()
         {

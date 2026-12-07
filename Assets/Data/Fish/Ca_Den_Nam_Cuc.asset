@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Den_Nam_Cuc
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_den_nam_cuc
+  displayName: "C\xE1 \u0110\xE8n Nam C\u1EF1c"
+  sprite: {fileID: 21300000, guid: 01fd4f140d426ba43921db3f0202c1bd, type: 3}
+  glow: {fileID: 21300000, guid: 8086bcaf227001a419b6de2cc93ff82d, type: 3}
+  rarity: 0
+  zone: 7
+  weight: 30
+  minCm: 5
+  maxCm: 12
+  kgAtMax: 0.03
+  biteWindow: 1
+  minPrice: 220
+  pricePerKg: 1500
+  strength: 2160
+  giant: 0
+  huntPrice: 0
+  info: "C\xE1 \u0111\xE8n Nam C\u1EF1c, hai h\xE0ng \u0111\xE8n xanh l\u01A1 s\xE1ng
+    l\u1EA5p l\xE1nh trong b\xF3ng t\u1ED1i."

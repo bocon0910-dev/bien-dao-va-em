@@ -105,6 +105,5 @@ namespace Beach
             if (effects != null) foreach (var e in effects) if (e != null) e.name = e.id.ToString();
         }
 
-        public static AudioLibrary Load() => Resources.Load<AudioLibrary>(ResourcePath);
     }
 }

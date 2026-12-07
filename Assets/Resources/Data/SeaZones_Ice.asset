@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca018853dce147646a04db8c17e2cc43, type: 3}
+  m_Name: SeaZones_Ice
+  m_EditorClassIdentifier: BienDao::Beach.Data.SeaZoneSet
+  meterOffset: 7500
+  zones:
+  - name: "V\u1ECBnh B\u0103ng"
+    meters: 750
+  - name: "Bi\u1EC3n Tuy\u1EBFt"
+    meters: 2500
+  - name: "V\u1EF1c Gi\xE1"
+    meters: 5500

@@ -117,7 +117,8 @@ namespace Beach
         public static void AddCarcass(int kind, Vector2 pos, float heading, List<Vector2> harpoons)
         {
             if (instance == null) return;
-            var sp = FishData.HuntedShark(kind);
+            var sp = Sharks.HuntedOf(kind);
+            if (sp == null) return;
             int cm = Mathf.RoundToInt(Mathf.Lerp(sp.MinCm, sp.MaxCm, Mathf.Pow(Random.value, 1.3f)));
             string place = SeaZones.Names[Mathf.Clamp(SeaZones.ZoneAt(pos.y), 0, SeaZones.Names.Length - 1)];
             var c = new Carcass

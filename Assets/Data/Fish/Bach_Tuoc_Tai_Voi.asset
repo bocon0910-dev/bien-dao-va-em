@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Bach_Tuoc_Tai_Voi
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: bach_tuoc_tai_voi
+  displayName: "B\u1EA1ch Tu\u1ED9c Tai Voi"
+  sprite: {fileID: 21300000, guid: ad5c030c6cf5f554d83ee6280d901c55, type: 3}
+  glow: {fileID: 0}
+  rarity: 2
+  zone: 2
+  weight: 9
+  minCm: 20
+  maxCm: 30
+  kgAtMax: 0.8
+  biteWindow: 0.95
+  minPrice: 380
+  pricePerKg: 200
+  strength: 185
+  giant: 0
+  huntPrice: 0
+  info: "Hai c\xE1i 'tai' phe ph\u1EA9y nh\u01B0 ch\xFA voi con bi\u1EBFt b\u01A1i."

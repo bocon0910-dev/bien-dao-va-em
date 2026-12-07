@@ -144,12 +144,6 @@ static class UiInventoryAlbumBuilder
         c.Rect(0, 0, 1, h, col); c.Rect(w - 1, 0, 1, h, col);
     }
 
-    static int MaxFishId()
-    {
-        int n = 0;
-        foreach (var s in FishData.All) n = Mathf.Max(n, s.Id + 1);
-        return n;
-    }
 
     // =====================================================================
     //  NÚT ALBUM (cột phải, dưới nút balo)
@@ -254,10 +248,7 @@ static class UiInventoryAlbumBuilder
         var pagerOn = UiSceneBuilder.ButtonSprite(pOn); var pagerOff = UiSceneBuilder.ButtonSprite(pOff);
         Color32 relCol = C(52, 116, 108), relConfirm = C(196, 56, 62);
 
-        // cá: hình thu nhỏ trong ô (54 x 22, đúng như FishData.Icon cũ)
-        int n = MaxFishId();
-        var fishIcons = new Sprite[n];
-        foreach (var sp in FishData.All) fishIcons[sp.Id] = Bake(FishData.Icon(sp, 54, 22), fishDir + "/Fish_" + sp.Id + ".png");
+        // cá: hình trong ô lấy thẳng PNG của từng loài (file loài cá) – không xuất hình cá ở đây nữa
 
         // ---- cảnh ----
         var panel = UiSceneBuilder.Panel("Inventory", PW, PH, 0, InventoryArt.Frame, out var body);
@@ -296,7 +287,6 @@ static class UiInventoryAlbumBuilder
 
         // ô
         view.fishSlotByRarity = slotByRarity; view.emptySlot = emptySlot; view.lockedSlot = lockedSlot; view.itemSlot = itemSlot;
-        view.fishIcons = fishIcons;
         view.slots = new InventoryView.SlotUi[InventoryArt.PerPage];
         for (int s = 0; s < view.slots.Length; s++)
         {
@@ -432,14 +422,7 @@ static class UiInventoryAlbumBuilder
         var starByRarity = new Sprite[5];
         for (int r = 0; r < 5; r++) { var sc = new PixelCanvas(5, 5); Star(sc, 0, 0, AlbumUI.PaperRarity((Rarity)r)); starByRarity[r] = Bake(sc, AlbDir + "/Star_" + r + ".png"); }
 
-        int nId = MaxFishId();
-        var icons = new Sprite[nId]; var sils = new Sprite[nId];
-        foreach (var sp in FishData.All)
-        {
-            var art = FishData.Icon(sp, AlbumUI.SlotW - 6, AlbumUI.SlotH - 8);
-            icons[sp.Id] = Bake(art, fishDir + "/Fish_" + sp.Id + ".png");
-            sils[sp.Id] = Bake(AlbumUI.Silhouette(art, C(120, 98, 74)), fishDir + "/Silhouette_" + sp.Id + ".png");
-        }
+        // cá: hình thẻ = PNG của từng loài; cá chưa bắt = cùng hình tô màu Silhouette Color (AlbumView)
 
         // ---- cảnh ----
         var panel = UiSceneBuilder.Panel("Album", W, H, 0, InventoryArt.Frame, out var body);
@@ -490,7 +473,6 @@ static class UiInventoryAlbumBuilder
         Img("Dots2", pg, dots, 12, 182);
 
         view.cardKnown = cardKnown; view.cardUnknown = cardUnknown;
-        view.fishIcons = icons; view.silhouettes = sils;
         view.cards = new AlbumView.CardUi[AlbumUI.Cols * AlbumUI.Rows];
         for (int i = 0; i < view.cards.Length; i++)
         {

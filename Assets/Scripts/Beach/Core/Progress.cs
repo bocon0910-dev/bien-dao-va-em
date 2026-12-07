@@ -437,7 +437,8 @@ namespace Beach
         // ---------------- lưu / tải ----------------
         const string Key = "BienDao.Save.v1";
 
-        [Serializable] class FishSave { public int s; public int cm; public float kg; public string place; public bool big; }
+        // k = Mã loài (bản mới). s = số thứ tự loài (chỉ bản lưu cũ, đổi qua FishDatabase.legacyOrder); bản mới ghi s = -1.
+        [Serializable] class FishSave { public string k; public int s = -1; public int cm; public float kg; public string place; public bool big; }
         [Serializable]
         class SaveData
         {
@@ -455,7 +456,9 @@ namespace Beach
             public bool album;                                   // false = bản lưu cũ chưa có album
             public int island;
             public bool iceUnlocked;
-            public List<int> albumBest = new List<int>(), albumCount = new List<int>();
+            public List<int> albumBest = new List<int>(), albumCount = new List<int>();   // bản lưu cũ: theo số thứ tự loài
+            public List<string> albumK = new List<string>();                              // bản mới: theo Mã loài
+            public List<int> albumB = new List<int>(), albumC = new List<int>();
             // kim cương + thành tựu (bậc đã nhận của từng loại) + số thủy quái đã hạ
             public int diamonds;
             public int pity;
@@ -468,16 +471,32 @@ namespace Beach
             public List<FishSave> tankBeach = new List<FishSave>(), tankIce = new List<FishSave>();
         }
 
-        static FishSave ToSave(Catch f) => new FishSave { s = f.Species.Id, cm = f.Cm, kg = f.Kg, place = f.Place, big = f.Big };
+        static FishSave ToSave(Catch f) => new FishSave { k = f.Species.Key, s = -1, cm = f.Cm, kg = f.Kg, place = f.Place, big = f.Big };
+
+        /// Loài theo bản lưu: Mã (bản mới) hoặc số thứ tự cũ → FishDatabase.legacyOrder. null = loài đã bị bỏ khỏi game.
+        static FishSpecies SavedSpecies(string key, int legacyIndex)
+        {
+            if (!string.IsNullOrEmpty(key)) return FishData.ByKey(key);
+            var old = Beach.Data.FishDatabase.Load().legacyOrder;
+            return legacyIndex >= 0 && legacyIndex < old.Count ? FishData.Of(old[legacyIndex]) : null;
+        }
 
         static bool FromSave(FishSave f, out Catch c)
         {
-            var all = FishData.All;
             c = default;
-            if (f.s < 0 || f.s >= all.Length) return false;
-            c = FishData.Make(all[f.s], f.cm, f.place, f.big);
+            var sp = SavedSpecies(f.k, f.s);
+            if (sp == null) { Debug.LogWarning("[Beach] Bản lưu có cá loài \"" + (f.k ?? "#" + f.s) + "\" không còn trong Fish Database – bỏ qua."); return false; }
+            c = FishData.Make(sp, f.cm, f.place, f.big);
             c.Kg = f.kg;
             return true;
+        }
+
+        static void SetAlbum(FishSpecies sp, int best, int count)
+        {
+            if (sp == null) return;
+            while (albumBest.Count <= sp.Id) { albumBest.Add(0); albumCount.Add(0); }
+            albumBest[sp.Id] = Mathf.Max(albumBest[sp.Id], best);
+            albumCount[sp.Id] += count;
         }
 
         static bool loading;
@@ -485,6 +504,8 @@ namespace Beach
         public static void Save()
         {
             if (loading) return;
+            // Fish Database trống / chưa nối → KHÔNG ghi (ghi lúc này sẽ xoá sạch cá, album của người chơi)
+            if (FishData.All.Length == 0) { AssetLink.Missing("Systems/Fishing → Fish Database (danh sách loài trống – tạm không lưu game)"); return; }
             var d = new SaveData { money = Money, bag = BagTier, rodsOwned = RodsOwned, rodEquipped = EquippedRod, rods = true,
                                    boatsOwned = BoatsOwned, boatsBroken = BoatsBroken, boatEquipped = EquippedBoat,
                                    harpoon = HasHarpoon, hdmg = hstats[0], hrange = hstats[1], hspeed = hstats[2] };
@@ -493,8 +514,8 @@ namespace Beach
             d.album = true;
             d.island = (int)CurrentIsland;
             d.iceUnlocked = IceUnlocked;
-            d.albumBest.AddRange(albumBest);
-            d.albumCount.AddRange(albumCount);
+            foreach (var s in FishData.All)
+                if (AlbumCount(s.Id) > 0 || AlbumBest(s.Id) > 0) { d.albumK.Add(s.Key); d.albumB.Add(AlbumBest(s.Id)); d.albumC.Add(AlbumCount(s.Id)); }
             d.diamonds = Diamonds;
             d.pity = PityCount;
             d.starterEp = StarterEpicUsed; d.starterLg = StarterLegendUsed;
@@ -570,11 +591,16 @@ namespace Beach
                         }
                     IceUnlocked = d.iceUnlocked;
                     CurrentIsland = IceUnlocked && d.island == (int)IslandId.Ice ? IslandId.Ice : IslandId.Beach;
-                    if (d.album && d.albumCount != null)
+                    if (d.album && d.albumK != null && d.albumK.Count > 0)
                     {
-                        albumCount.AddRange(d.albumCount);
-                        if (d.albumBest != null) albumBest.AddRange(d.albumBest);
-                        while (albumBest.Count < albumCount.Count) albumBest.Add(0);
+                        for (int i = 0; i < d.albumK.Count; i++)
+                            SetAlbum(FishData.ByKey(d.albumK[i]), i < d.albumB.Count ? d.albumB[i] : 0, i < d.albumC.Count ? d.albumC[i] : 0);
+                    }
+                    else if (d.album && d.albumCount != null)
+                    {
+                        // bản lưu cũ: album theo số thứ tự loài → đổi qua FishDatabase.legacyOrder
+                        for (int i = 0; i < d.albumCount.Count; i++)
+                            SetAlbum(SavedSpecies(null, i), d.albumBest != null && i < d.albumBest.Count ? d.albumBest[i] : 0, d.albumCount[i]);
                     }
                     else
                     {

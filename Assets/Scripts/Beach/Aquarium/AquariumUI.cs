@@ -49,7 +49,6 @@ namespace Beach.UI
         const int HudLayer = 6;
         int savedMask;
         bool worldCulled;
-        LiveAtlas fishAtlas;                // cá trong bể chung 1 texture → 12 con = 1 draw call
         IEnumerator artIt;                  // đang dựng art (chia nhiều khung hình)
 
         // ---- giữ ngón tay để bám theo + dấu đích (vòng nở + chấm giữa + chấm dọc đường) – giống ngoài đảo (TapMove) ----
@@ -152,7 +151,6 @@ namespace Beach.UI
             if (worldCulled && cam != null) cam.cullingMask = savedMask | (1 << HudLayer);
             worldCulled = false;
             room.Destroy();
-            fishAtlas?.Destroy();
             if (view != null) { view.OnEdit = view.OnClose = null; view.OnTank = view.OnBag = view.OnPage = null; }
         }
 
@@ -193,15 +191,17 @@ namespace Beach.UI
             builtFor = id;
         }
 
-        /// Ở trong: camera chỉ vẽ HUD + thủy cung. Gắn lớp HudLayer cho mọi sprite thứ tự vẽ ≥ nền thủy cung (HUD, bảng, nút…)
+        /// Ở trong: camera chỉ vẽ HUD + thủy cung. Gắn lớp HudLayer cho sprite con của Main Camera / AquariumUI có thứ tự vẽ ≥ nền thủy cung
         /// – thế giới đảo luôn < 1000 nên không bị lẫn.
         void CullWorld(bool inside)
         {
             if (cam == null) return;
             if (inside)
             {
-                foreach (var sr in FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include))
-                    if (sr.sortingOrder >= OrderBackdrop && sr.gameObject.layer == 0) sr.gameObject.layer = HudLayer;
+                // chỉ hình thuộc camera (phòng thủy cung, viền tối, HUD bám màn hình) và của chính hệ thống này – không đụng object khác trong scene
+                foreach (var root in new[] { cam.transform, transform })
+                    foreach (var sr in root.GetComponentsInChildren<SpriteRenderer>(true))
+                        if (sr.sortingOrder >= OrderBackdrop && sr.gameObject.layer == 0) sr.gameObject.layer = HudLayer;
                 if (!worldCulled) savedMask = cam.cullingMask;
                 cam.cullingMask = 1 << HudLayer;
                 worldCulled = true;
@@ -528,21 +528,13 @@ namespace Beach.UI
             return c.Species.Id * 1000L + len;
         }
 
-        /// Cho hình con cá vào atlas cá (nếu chưa có). false = atlas đầy.
+        /// Ghi nhớ hình con cá (PNG của loài).
         bool CacheFish(Catch c)
         {
             long key = FishKey(c, out int L);
             if (fishSprites.ContainsKey(key)) return true;
-            // hình cá đã xuất ra PNG (cỡ gần nhất) – tâm giữa hình như hình cũ
-            if (FishSpriteAsset.TryGet(c.Species.Id, L, out var fs) && fs.Sprite != null) { fishSprites[key] = fs.Sprite; return true; }
-            if (fishAtlas == null) fishAtlas = new LiveAtlas("AquariumFish", 256);
-            var cv = c.Species.Shape(L, out _);
-            if (!fishAtlas.TryAdd(cv, cv.W / 2, cv.H / 2, out var s))
-            {
-                if (cv.W <= 256 && cv.H <= 256) return false;
-                s = cv.ToSpriteOwn(cv.W / 2, cv.H / 2);                   // (không xảy ra: cá tối đa 48 px)
-            }
-            fishSprites[key] = s;
+            // hình cá = PNG kéo vào file loài (một hình mỗi loài); thiếu hình thì không hiện con đó
+            if (c.Species.Sprite != null) fishSprites[key] = c.Species.Sprite;
             return true;
         }
 
@@ -557,16 +549,7 @@ namespace Beach.UI
         {
             var tank = Progress.Tank(Progress.CurrentIsland);
             var area = AquariumArt.TankSwim;
-            // hình cá: chung 1 atlas; đầy thì xoá làm lại cho đúng mấy con đang trong bể (hiếm – khi đổi cá nhiều lần)
-            for (int pass = 0; pass < 2; pass++)
-            {
-                bool ok = true;
-                for (int i = 0; i < tank.Count && i < fishSr.Length; i++) if (!CacheFish(tank[i])) { ok = false; break; }
-                if (ok) break;
-                if (fishAtlas != null) fishAtlas.Reset();
-                fishSprites.Clear();
-            }
-            if (fishAtlas != null) fishAtlas.ApplyIfDirty();
+            for (int i = 0; i < tank.Count && i < fishSr.Length; i++) CacheFish(tank[i]);
             if (swimsFor != Progress.Version)
             {
                 // dựng lại danh sách (giữ vị trí cũ nếu còn)

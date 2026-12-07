@@ -20,12 +20,5 @@ namespace Beach.UI
         [Tooltip("Giật cần (2 khung).")] public Sprite[] pull;
         [Tooltip("Các con cá lớn có thể được kéo lên (chọn ngẫu nhiên).")] public BigFish[] fish;
 
-        static LoadingArtAsset cache;
-
-        public static LoadingArtAsset Load()
-        {
-            if (cache == null) cache = Resources.Load<LoadingArtAsset>("UI/LoadingArt");
-            return cache;
-        }
     }
 }

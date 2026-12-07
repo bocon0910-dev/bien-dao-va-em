@@ -11,14 +11,17 @@ namespace Beach.Data
         [Tooltip("Các loại thuyền. Thứ tự = chỉ số trong file lưu → chỉ thêm vào CUỐI.")]
         public List<BoatEntry> boats = Defaults();
 
-        static BoatDatabase cached;
+        // đọc qua ô Systems/Boat → Boat Database (không tải ngầm theo đường dẫn)
+        static readonly AssetLink.Slot<Beach.Boat, BoatDatabase> slot = new AssetLink.Slot<Beach.Boat, BoatDatabase>(
+            o => o.BoatDb, "Systems/Boat → Boat Database", AssetLink.EditorFile<BoatDatabase>("Assets/Resources/Data/BoatDatabase.asset"));
+        static BoatDatabase empty;
 
+        /// File đang gán ở Systems/Boat → Boat Database. Ô trống → lỗi đỏ + bộ số mặc định tạm để game không vỡ.
         public static BoatDatabase Load()
         {
-            if (cached == null) cached = Resources.Load<BoatDatabase>("Data/BoatDatabase");
-            if (cached == null) cached = CreateInstance<BoatDatabase>();
-            if (cached.boats == null || cached.boats.Count == 0) cached.boats = Defaults();
-            return cached;
+            var d = slot.Value;
+            if (d != null) return d;
+            return empty != null ? empty : empty = CreateInstance<BoatDatabase>();
         }
 
         public static List<BoatEntry> Defaults()

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ran_Jormungandr
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ran_jormungandr
+  displayName: "R\u1EAFn J\xF6rmungandr"
+  sprite: {fileID: 21300000, guid: 175f6173157ce2440a5bda6ece49712e, type: 3}
+  glow: {fileID: 21300000, guid: e34a581f2c372954abc50dde52e747d3, type: 3}
+  rarity: 4
+  zone: 7
+  weight: 0.6
+  minCm: 1000
+  maxCm: 2000
+  kgAtMax: 2500
+  biteWindow: 0.8
+  minPrice: 15000
+  pricePerKg: 5
+  strength: 12800
+  giant: 1
+  huntPrice: 0
+  info: "J\xF6rmungandr \u2013 R\u1EAFn Th\u1EBF Gi\u1EDBi qu\u1EA5n quanh Midgard.
+    Khi n\xF3 nh\u1EA3 \u0111u\xF4i, t\u1EADn th\u1EBF b\u1EAFt \u0111\u1EA7u."

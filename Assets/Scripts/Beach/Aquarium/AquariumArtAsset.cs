@@ -52,17 +52,10 @@ namespace Beach
             return g;
         }
 
-        static AquariumArtAsset inst;
-        static bool tried;
-
-        public static AquariumArtAsset Instance
-        {
-            get
-            {
-                if (!tried) { tried = true; inst = Resources.Load<AquariumArtAsset>("Aquarium/AquariumArt"); }
-                return inst;
-            }
-        }
+        static readonly AssetLink.Slot<AquariumSite, AquariumArtAsset> slot = new AssetLink.Slot<AquariumSite, AquariumArtAsset>(
+            o => o.ArtAsset, "Systems/AquariumSite → Aquarium Art", AssetLink.EditorFile<AquariumArtAsset>("Assets/Resources/Aquarium/AquariumArt.asset"));
+        /// File đang gán ở Systems/AquariumSite → Aquarium Art (null = ô trống, đã báo lỗi).
+        public static AquariumArtAsset Instance => slot.Value;
 
         public Sprite RoomBack(bool ice) => ice && roomBackIce != null ? roomBackIce : roomBackBeach;
 

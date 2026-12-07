@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Kraken
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: kraken
+  displayName: Kraken
+  sprite: {fileID: 21300000, guid: 716eb03a5d75cf2448efc35e8bd4e2d7, type: 3}
+  glow: {fileID: 21300000, guid: 77f1bcb55aa2438469d67164b8dde6bd, type: 3}
+  rarity: 4
+  zone: 6
+  weight: 1
+  minCm: 500
+  maxCm: 1200
+  kgAtMax: 900
+  biteWindow: 0.82
+  minPrice: 9000
+  pricePerKg: 6
+  strength: 6400
+  giant: 1
+  huntPrice: 0
+  info: "Kraken \u2013 qu\xE1i v\u1EADt Na Uy k\xE9o ch\xECm c\u1EA3 chi\u1EBFn thuy\u1EC1n
+    ch\u1EC9 b\u1EB1ng m\u1ED9t x\xFAc tu."

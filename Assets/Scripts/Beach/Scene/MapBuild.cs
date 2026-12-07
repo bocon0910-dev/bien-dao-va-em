@@ -197,8 +197,8 @@ namespace Beach
         // =====================================================================
         //  TRẠI: lửa, ghế gỗ, lều / nhà gỗ, hòm đồ, quầy ông Tư
         // =====================================================================
-        /// Trả về (đèn lửa, object hiệu ứng lửa) – hiệu ứng khởi động bằng CampfireFx.Build lúc chạy.
-        public CampfireFx Camp(Color fireColor, float fireIntensity, out Light2D fireLight)
+        /// Trả về (đèn lửa, object lửa trại). Ngọn lửa / khói: menu BienDao/Đưa vào scene/Lửa trại (PNG + Animator + hạt).
+        public Campfire Camp(Color fireColor, float fireIntensity, out Light2D fireLight)
         {
             Cur = "Camp/Campfire";
             Vector2 fire = BeachLayout.FirePos;
@@ -207,7 +207,7 @@ namespace Beach
             Unfrost();
             Circle(fb, fire.x, fire.y, 13);
             fireLight = SpriteLight("FireLight", fire + new Vector2(0, -4), 96, fireColor, fireIntensity);
-            var fx = new GameObject("CampfireFx").AddComponent<CampfireFx>();
+            var fx = new GameObject("Campfire").AddComponent<Campfire>();
             fx.transform.SetParent(Group(Cur), false);
             fx.transform.position = BeachLayout.ToWorld(fire);
 

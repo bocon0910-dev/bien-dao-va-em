@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Rang_Nanh
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_rang_nanh
+  displayName: "C\xE1 R\u0103ng Nanh"
+  sprite: {fileID: 21300000, guid: 2c2a9ebb0c7cfc64bad4cfa8ea397af0, type: 3}
+  glow: {fileID: 0}
+  rarity: 0
+  zone: 2
+  weight: 32
+  minCm: 12
+  maxCm: 18
+  kgAtMax: 0.12
+  biteWindow: 1
+  minPrice: 80
+  pricePerKg: 250
+  strength: 80
+  giant: 0
+  huntPrice: 0
+  info: "R\u0103ng to nh\u1EA5t so v\u1EDBi th\xE2n trong m\u1ECDi lo\xE0i c\xE1."

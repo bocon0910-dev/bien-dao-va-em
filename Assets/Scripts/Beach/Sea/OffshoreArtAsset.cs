@@ -23,36 +23,16 @@ namespace Beach
         [Tooltip("Biểu tượng hải đăng ở mép màn hình: 4 khung.")] public Sprite[] lighthouseIcon;
         [Tooltip("Khuôn đèn lửa trại.")] public Sprite fireCookie;
 
-        static OffshoreArtAsset wonders, isle;
-        static bool lookedW, lookedI;
+        static readonly AssetLink.Slot<SeaWonders, OffshoreArtAsset> wondersSlot = new AssetLink.Slot<SeaWonders, OffshoreArtAsset>(
+            o => o.WondersArt, "Systems/SeaWonders → Wonders Art", AssetLink.EditorFile<OffshoreArtAsset>("Assets/Resources/Offshore/Wonders.asset"));
+        static readonly AssetLink.Slot<Lighthouse, OffshoreArtAsset> isleSlot = new AssetLink.Slot<Lighthouse, OffshoreArtAsset>(
+            o => o.IsleArt, "Systems/Lighthouse → Isle Art", AssetLink.EditorFile<OffshoreArtAsset>("Assets/Resources/Offshore/Lighthouse.asset"));
 
-        /// Kỳ quan; null nếu chưa xuất đủ (khi đó dùng code vẽ).
-        public static OffshoreArtAsset Wonders
-        {
-            get
-            {
-                if (!lookedW)
-                {
-                    wonders = Resources.Load<OffshoreArtAsset>("Offshore/Wonders"); lookedW = true;
-                    if (wonders != null && !wonders.WondersOk()) wonders = null;
-                }
-                return wonders;
-            }
-        }
+        /// Kỳ quan (ô Systems/SeaWonders → Wonders Art); null nếu ô trống / file thiếu hình (khi đó dùng code vẽ).
+        public static OffshoreArtAsset Wonders { get { var a = wondersSlot.Value; return a != null && a.WondersOk() ? a : null; } }
 
-        /// Đảo hải đăng; null nếu chưa xuất đủ.
-        public static OffshoreArtAsset Isle
-        {
-            get
-            {
-                if (!lookedI)
-                {
-                    isle = Resources.Load<OffshoreArtAsset>("Offshore/Lighthouse"); lookedI = true;
-                    if (isle != null && !isle.IsleOk()) isle = null;
-                }
-                return isle;
-            }
-        }
+        /// Đảo hải đăng (ô Systems/Lighthouse → Isle Art); null nếu ô trống / thiếu hình.
+        public static OffshoreArtAsset Isle { get { var a = isleSlot.Value; return a != null && a.IsleOk() ? a : null; } }
 
         static bool Full(Sprite[] a, int n)
         {

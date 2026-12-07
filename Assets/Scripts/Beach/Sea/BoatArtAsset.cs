@@ -24,17 +24,10 @@ namespace Beach
         [Tooltip("Cầu ván từng loại thuyền: các nấc từ ngắn tới dài (bắc ra / thu về).")]
         public Plank[] planks;
 
-        static BoatArtAsset inst;
-        static bool looked;
-        /// null = chưa xuất (game tạm vẽ bằng code).
-        public static BoatArtAsset Get
-        {
-            get
-            {
-                if (!looked) { inst = Resources.Load<BoatArtAsset>("Boats/BoatArt"); looked = true; }
-                return inst;
-            }
-        }
+        static readonly AssetLink.Slot<Boat, BoatArtAsset> slot = new AssetLink.Slot<Boat, BoatArtAsset>(
+            o => o.BoatArt, "Systems/Boat → Boat Art", AssetLink.EditorFile<BoatArtAsset>("Assets/Resources/Boats/BoatArt.asset"));
+        /// File đang gán ở Systems/Boat → Boat Art (null = ô trống, đã báo lỗi).
+        public static BoatArtAsset Get => slot.Value;
 
         public Sprite[,] RowBoats()
         {

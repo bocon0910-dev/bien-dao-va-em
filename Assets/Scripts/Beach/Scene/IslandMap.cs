@@ -4,7 +4,7 @@ using UnityEngine.Rendering.Universal;
 namespace Beach
 {
     /// Gốc bản đồ một đảo dựng sẵn trong scene ("World"). BeachGame gọi Init() lúc vào game:
-    /// đăng ký vùng chặn, bỏ các hình xem trước chỉ dùng trong Editor, khởi động mặt biển + lửa trại.
+    /// đăng ký vùng chặn, bỏ các hình xem trước chỉ dùng trong Editor, khởi động mặt biển.
     public class IslandMap : MonoBehaviour
     {
         [Tooltip("Bản đồ này là của đảo nào. Mở game ở đảo khác → BeachGame chuyển sang scene của đảo đó.")]
@@ -14,12 +14,14 @@ namespace Beach
         public Material lit;
         public Material unlit;
 
-        [Header("Hiệu ứng mô phỏng lúc chạy")]
+        [Header("Hiệu ứng")]
         public WaterSurface water;
-        public CampfireFx campfire;
+        [Tooltip("Ánh lửa trại (Light2D + FireFlicker). Lửa = object Campfire trong World (PNG + Animator + hạt).")]
         public Light2D fireLight;
         [Tooltip("Đảo Băng: các tảng băng nổi đặt sẵn (World/Sea/IceBergs). Đảo Dừa để trống.")]
         public IceBergs bergs;
+        [Tooltip("Vùng biển lái thuyền của đảo này (World/Sea/SeaArea) – kéo tay cầm trong Scene view để đổi.")]
+        public SeaArea sea;
 
         [Header("Chỉ để xem trong Editor (tự xoá khi Play)")]
         public GameObject[] editorPreviews;
@@ -31,7 +33,7 @@ namespace Beach
         {
             if (editorPreviews != null) foreach (var p in editorPreviews) if (p != null) Destroy(p);
             // mọi vùng chặn trong scene (bản đồ + NPC đặt ngoài World)
-            foreach (var o in FindObjectsByType<MapObstacle>(FindObjectsInactive.Exclude)) o.Register();
+            foreach (var o in MapObstacle.Active) if (o != null) o.Register();
             // đá ngầm đặt trong scene → thay bộ mặc định (trước khi mặt biển dựng danh sách đá)
             var rocks = GetComponentsInChildren<SeaRock>();
             if (rocks.Length > 0)
@@ -46,7 +48,6 @@ namespace Beach
             }
             else BeachLayout.ResetSeaRocks();
             if (water != null) water.Build(lit, unlit);
-            if (campfire != null) campfire.Build(lit, unlit, fireLight);
         }
     }
 }

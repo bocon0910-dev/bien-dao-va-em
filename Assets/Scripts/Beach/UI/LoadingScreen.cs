@@ -36,11 +36,12 @@ namespace Beach
         /// Đã bấm "Bấm để tiếp tục" (đang mờ dần hoặc đã xong) – BeachGame bật game lên từ lúc này.
         public bool Continued => phase == Phase.Fade || phase == Phase.Done;
 
-        public static LoadingScreen Create(Camera cam, Material unlit)
+        public static LoadingScreen Create(Camera cam, Material unlit, LoadingView view)
         {
             var go = new GameObject("LoadingScreen");
             go.layer = Layer;
             var ls = go.AddComponent<LoadingScreen>();
+            ls.view = view;
             ls.Build(cam, unlit);
             return ls;
         }
@@ -72,7 +73,7 @@ namespace Beach
         void Build(Camera camera, Material unlit)
         {
             cam = camera;
-            view = FindAnyObjectByType<LoadingView>(FindObjectsInactive.Include);
+            if (view == null) AssetLink.Missing("BeachGame → Loading View (LoadingCanvas trong scene)");
             if (view != null && view.Begin())
             {
                 minSeconds = view.minSeconds; fadeSeconds = view.fadeSeconds;

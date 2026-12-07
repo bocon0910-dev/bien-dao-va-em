@@ -60,7 +60,6 @@ namespace Beach.UI
         public Action<int> SlotClicked;
         public Action PrevClicked, NextClicked, AllClicked, SellClicked, CloseClicked;
 
-        static readonly Dictionary<int, Sprite> fallbackIcons = new Dictionary<int, Sprite>();
 
         void OnEnable()
         {
@@ -155,16 +154,17 @@ namespace Beach.UI
             sv.rarityLine.gameObject.SetActive(true); sv.rarityLine.color = rc;
             sv.lockIcon.gameObject.SetActive(false);
 
-            // hình cá: PNG đã xuất (cỡ lớn nhất còn vừa ô), thiếu thì vẽ như cũ
-            var sp = IconSprite(k.Species, sv.root.sizeDelta.x - 6, 17);
+            // hình cá: 1 PNG/loài (species.Sprite), thu nhỏ nếu lớn hơn ô; chưa gán thì ẩn
+            var sp = k.Species.Sprite;
             sv.fish.gameObject.SetActive(sp != null);
             if (sp != null)
             {
                 sv.fish.sprite = sp;
-                int w = Mathf.RoundToInt(sp.rect.width), h = Mathf.RoundToInt(sp.rect.height);
+                float fk = Mathf.Min(1f, Mathf.Min((sv.root.sizeDelta.x - 6) / sp.rect.width, 17f / sp.rect.height));
+                float w = sp.rect.width * fk, h = sp.rect.height * fk;
                 var r = sv.fish.rectTransform;
                 r.sizeDelta = new Vector2(w, h);
-                r.anchoredPosition = new Vector2(Mathf.Floor(sv.root.sizeDelta.x / 2f) - w / 2, -(10 - h / 2));
+                r.anchoredPosition = new Vector2(Mathf.Floor(sv.root.sizeDelta.x / 2f) - w / 2f, -(10 - h / 2f));
             }
             sv.star.gameObject.SetActive(k.Big);
 
@@ -191,29 +191,6 @@ namespace Beach.UI
                 if (g != null) g.gameObject.SetActive(false);
             sv.lockIcon.gameObject.SetActive(locked);
             sv.button.interactable = false;
-        }
-
-        Sprite IconSprite(FishSpecies sp, float maxW, float maxH)
-        {
-            var a = FishSpriteAsset.Instance;
-            if (a != null && sp.Id >= 0 && sp.Id < a.species.Length && a.species[sp.Id] != null && a.species[sp.Id].body != null)
-            {
-                Sprite best = null, smallest = null;
-                foreach (var s in a.species[sp.Id].body)
-                {
-                    if (s == null) continue;
-                    if (smallest == null || s.rect.width * s.rect.height < smallest.rect.width * smallest.rect.height) smallest = s;
-                    if (s.rect.width <= maxW && s.rect.height <= maxH && (best == null || s.rect.width > best.rect.width)) best = s;
-                }
-                if (best != null || smallest != null) return best != null ? best : smallest;
-            }
-            if (!fallbackIcons.TryGetValue(sp.Id, out var fb) || fb == null)
-            {
-                var c = FishData.Icon(sp, (int)maxW, (int)maxH);
-                fb = c.ToSprite(c.W / 2f, c.H / 2f);
-                fallbackIcons[sp.Id] = fb;
-            }
-            return fb;
         }
 
         // =====================================================================

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4469da623acd89c48859092d7a5fa90e, type: 3}
+  m_Name: Ca_Ran_Vuc
+  m_EditorClassIdentifier: BienDao::Beach.Data.FishSpeciesAsset
+  key: ca_ran_vuc
+  displayName: "C\xE1 R\u1EAFn V\u1EF1c"
+  sprite: {fileID: 21300000, guid: d0481c25a85bc454ca166617e21c0dee, type: 3}
+  glow: {fileID: 21300000, guid: 28bcbc79d548e9845bc791f98270e143, type: 3}
+  rarity: 1
+  zone: 2
+  weight: 22
+  minCm: 20
+  maxCm: 35
+  kgAtMax: 0.3
+  biteWindow: 0.95
+  minPrice: 140
+  pricePerKg: 300
+  strength: 115
+  giant: 0
+  huntPrice: 0
+  info: "Nanh d\xE0i th\xF2 ra ngo\xE0i mi\u1EC7ng, \u0111\xE8n nh\u1ECF d\u1EE5
+    m\u1ED3i tr\xEAn l\u01B0ng."

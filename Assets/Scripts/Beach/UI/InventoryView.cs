@@ -63,8 +63,8 @@ namespace Beach.UI
         [Tooltip("Nền ô cá theo độ hiếm (thường · lạ · hiếm · cực hiếm · huyền thoại).")]
         public Sprite[] fishSlotByRarity;
         public Sprite emptySlot, lockedSlot, itemSlot;
-        [Tooltip("Hình cá thu nhỏ trong ô (chỉ số = Id loài).")]
-        public Sprite[] fishIcons;
+        [Tooltip("Cỡ tối đa (px) của hình cá trong ô. Hình cá = PNG trong file loài; lớn hơn thì thu nhỏ cho vừa.")]
+        public Vector2 fishIconMax = new Vector2(56, 22);
         [Tooltip("Hình cần câu theo cấp.")]
         public Sprite[] rodIcons;
         public Vector2 fishIconCenter = new Vector2(30, 13);
@@ -169,7 +169,7 @@ namespace Beach.UI
                     {
                         var k = fish[i];
                         u.bg.sprite = fishSlotByRarity[Mathf.Clamp((int)k.Species.Rarity, 0, fishSlotByRarity.Length - 1)];
-                        SetIcon(u.icon, fishIcons, k.Species.Id, fishIconCenter);
+                        FitIcon(u.icon, k.Species.Sprite, fishIconCenter, fishIconMax);
                         u.star.enabled = k.Big;
                         u.selected.enabled = i == selected;
                         u.button.interactable = true;
@@ -256,6 +256,20 @@ namespace Beach.UI
             var t = label.GetComponent<TMPro.TMP_Text>();
             t.color = on ? pagerLabelOn : pagerLabelOff;
             if (label.under != null) label.under.color = Color32.Lerp(new Color32(0, 0, 0, 255), on ? onCol : offCol, 0.45f);
+        }
+
+        /// Hình cá (PNG của loài) đặt giữa center, thu nhỏ nếu lớn hơn max (giữ tỉ lệ).
+        static void FitIcon(Image img, Sprite sp, Vector2 center, Vector2 max)
+        {
+            if (sp == null) { img.enabled = false; return; }
+            float w = sp.rect.width, h = sp.rect.height;
+            float k = Mathf.Min(1f, Mathf.Min(max.x / w, max.y / h));
+            w *= k; h *= k;
+            var rt = img.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(0, 1); rt.pivot = new Vector2(0, 1);
+            rt.sizeDelta = new Vector2(w, h);
+            rt.anchoredPosition = new Vector2(Mathf.Round(center.x - w / 2f), -Mathf.Round(center.y - h / 2f));
+            img.sprite = sp; img.enabled = true;
         }
 
         void SetIcon(Image img, Sprite[] set, int id, Vector2 center)

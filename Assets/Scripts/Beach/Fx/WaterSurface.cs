@@ -46,7 +46,7 @@ namespace Beach
 
         public void Build(Material lit, Material unlit)
         {
-            cam = Camera.main;
+            cam = BeachGame.Current != null ? BeachGame.Current.MainCamera : null;
             ResetFishingFx();
             if (UseGpu && TryBuildGpu()) return;
 
@@ -464,8 +464,6 @@ namespace Beach
             Shader.SetGlobalVectorArray(idRocks, rockBuf);
             Shader.SetGlobalVector(idMoon, new Vector4(BeachLayout.MoonX, 0, 0, 0));
 
-            Shader.SetGlobalFloat("_BW_SeaBot", BeachLayout.SeaBotY);
-            Shader.SetGlobalFloat("_BW_Port", BeachLayout.PortY);
             Shader.SetGlobalFloat("_BW_PxPerM", BeachLayout.PxPerMeter);
             Shader.SetGlobalVector("_BW_Ice", new Vector4(Islands.IsIce ? 1f : 0f, 0f, 0f, 0f));
             Shader.SetGlobalVector("_BW_Dip", new Vector4(BeachLayout.ShoreDipL, BeachLayout.ShoreDipR, 0, 0));
@@ -514,6 +512,8 @@ namespace Beach
             Shader.SetGlobalVector(idBoat, BoatState);
             Shader.SetGlobalVector("_BW_BoatSize", new Vector4(Mathf.Max(1f, BoatSize.x), Mathf.Max(1f, BoatSize.y), 0, 0));
             // vùng biển hiện được đi (co giãn theo thuyền) – để vẽ dải sóng dữ ở mép
+            Shader.SetGlobalFloat("_BW_SeaBot", BeachLayout.SeaBotY);      // gửi mỗi khung: chỉnh SeaArea lúc Play thấy ngay
+            Shader.SetGlobalFloat("_BW_Port", BeachLayout.PortY);
             Shader.SetGlobalVector("_BW_Sea", new Vector4(BeachLayout.SeaCX, BeachLayout.SeaTopY, BeachLayout.SeaHalfAt(BeachLayout.SeaTopY), BeachLayout.SeaHalfBot));
 
             // ---- đá ngầm trong tầm nhìn (shader chỉ lặp qua vài hòn thay vì cả trăm hòn) ----

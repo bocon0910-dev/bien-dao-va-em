@@ -18,6 +18,11 @@ namespace Beach
 
         Vector2 Center => BeachLayout.ToMap(transform.position) + offset;
 
+        /// Các vùng chặn đang bật (mỗi vùng tự ghi tên khi bật / tự xoá khi tắt – không ai phải đi tìm).
+        public static readonly System.Collections.Generic.List<MapObstacle> Active = new System.Collections.Generic.List<MapObstacle>();
+        void OnEnable() { if (!Active.Contains(this)) Active.Add(this); }
+        void OnDisable() { Active.Remove(this); }
+
         /// Đăng ký vào bản đồ va chạm (IslandMap gọi lúc vào game).
         public void Register()
         {

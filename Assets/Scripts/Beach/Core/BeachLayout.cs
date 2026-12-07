@@ -64,14 +64,24 @@ namespace Beach
         public const float PxPerMeter = 1.3f;
         /// Đổi số mét (hiển thị) ra px trên bản đồ.
         public static float Px(float meters) => meters * PxPerMeter;
-        public const int SeaCX = 128;                  // trục giữa của hình thang
-        public const int SeaBotY = 200;                // đáy hình thang (sát đảo)
-        public const int PortY = 102;                  // mốc 0 m = chỗ neo thuyền ở bến nhỏ (khoảng cách tính từ đây)
-        public const int SeaHalfBot = 450;             // nửa bề ngang ở đáy (gấp 3 bản đầu: bờ biển dài ~900 m)
-        public const float SeaSlope = 0.51f;           // mỗi mét ra xa, nửa bề ngang rộng thêm bấy nhiêu
-        public const int MaxSeaDistance = 9750;        // vùng xa nhất (Vực thẳm 7.500 m × PxPerMeter) – tính bằng px
-        public const int MaxSeaTopY = PortY - MaxSeaDistance;
-        public const int MaxSeaHalfTop = SeaHalfBot + (int)(SeaSlope * (SeaBotY - MaxSeaTopY)) + 1;
+        // Hình thang CHỈNH TRONG SCENE: object World/Sea/SeaArea (kéo tay cầm trong Scene view). Số dưới đây chỉ là giá trị
+        // trước khi SeaArea nạp vào (SeaArea.Awake gọi ApplySea). Mép xa từng vùng: file Resources/Data/SeaZones_*.asset.
+        public static int SeaCX { get; private set; } = 128;          // trục giữa của hình thang
+        public static int SeaBotY { get; private set; } = 200;        // đáy hình thang (sát đảo)
+        public static int PortY { get; private set; } = 102;          // mốc 0 m = chỗ neo thuyền ở bến nhỏ (khoảng cách tính từ đây)
+        public static int SeaHalfBot { get; private set; } = 450;     // nửa bề ngang ở đáy
+        public static float SeaSlope { get; private set; } = 0.51f;   // mỗi px ra xa, nửa bề ngang rộng thêm bấy nhiêu
+
+        /// Do SeaArea gọi (lúc vào scene, hoặc khi chỉnh số trong Inspector lúc đang Play).
+        public static void ApplySea(int centerX, int bottomY, int portY, int halfBottom, float slope)
+        {
+            SeaCX = centerX; SeaBotY = bottomY; PortY = portY; SeaHalfBot = halfBottom; SeaSlope = slope;
+        }
+
+        /// Mép xa nhất của mọi vùng ở mọi đảo (px) – khung để dựng mặt nước, giới hạn camera, chỗ đặt kỳ quan.
+        public static int MaxSeaDistance => Mathf.RoundToInt(Px(Mathf.Max(SeaZones.LastLimit(SeaZones.BeachSet), SeaZones.LastLimit(SeaZones.IceSet))));
+        public static int MaxSeaTopY => PortY - MaxSeaDistance;
+        public static int MaxSeaHalfTop => SeaHalfBot + (int)(SeaSlope * (SeaBotY - MaxSeaTopY)) + 1;
 
         /// Khoảng cách xa nhất thuyền hiện tại được đi (px, đã đổi từ mét) – do Boat cập nhật theo loại thuyền.
         public static float SeaLimit = 2400f;
@@ -79,11 +89,14 @@ namespace Beach
         public static float SeaHalfAt(float y) => SeaHalfBot + SeaSlope * (SeaBotY - y);
 
         // World* = toàn bộ vùng có thể lọt vào khung hình (biển xa nhất + đảo + lề camera).
-        public const int WorldX0 = SeaCX - MaxSeaHalfTop - 120, WorldY0 = MaxSeaTopY - 240;
-        public const int WorldW = (MaxSeaHalfTop + 120) * 2, WorldH = MapH + 190 - WorldY0;
+        public static int WorldX0 => SeaCX - MaxSeaHalfTop - 120;
+        public static int WorldY0 => MaxSeaTopY - 240;
+        public static int WorldW => (MaxSeaHalfTop + 120) * 2;
+        public static int WorldH => MapH + 190 - WorldY0;
 
         // Nền cát + cỏ chỉ cần phủ quanh đảo (phần còn lại là biển)
-        public const int ShoreDipL = SeaCX - SeaHalfBot - 18, ShoreDipR = SeaCX + SeaHalfBot + 18;   // ngoài hai mốc này bờ cong xuống, biển ôm lấy đảo
+        // bờ đảo đi theo HÌNH đảo, không theo vùng lái thuyền → số cố định (= tâm 128 ± nửa đáy 450 ± 18 lúc vẽ đảo)
+        public const int ShoreDipL = -340, ShoreDipR = 596;   // ngoài hai mốc này bờ cong xuống, biển ôm lấy đảo
         public const int GroundX0 = ShoreDipL - 70, GroundY0 = 150, GroundW = ShoreDipR + 70 - GroundX0, GroundH = MapH + 190 - GroundY0;
         /// Vùng đi bộ được theo chiều ngang (bãi biển dài hơn hẳn khung MapW cũ).
         public const int LandX0 = ShoreDipL + 43, LandX1 = ShoreDipR - 43;

@@ -25,42 +25,41 @@ namespace Beach
         [Tooltip("Phao tiêu: [0 đỏ, 1 xanh].")] public Sprite[] buoyBody, buoyLamp;
         public Sprite buoyLightCookie;
 
-        static readonly PredatorArtAsset[] kinds = new PredatorArtAsset[8];
-        static readonly bool[] lookedK = new bool[8];
-        static PredatorArtAsset common;
-        static bool lookedC;
+        static readonly AssetLink.Slot<Sharks, PredatorArtAsset[]> kindSlot = new AssetLink.Slot<Sharks, PredatorArtAsset[]>(
+            o => o.PredatorArt, "Systems/Sharks → Predator Art", EditorKinds);
+        static readonly AssetLink.Slot<Sharks, PredatorArtAsset> commonSlot = new AssetLink.Slot<Sharks, PredatorArtAsset>(
+            o => o.PredatorCommon, "Systems/Sharks → Predator Common", AssetLink.EditorFile<PredatorArtAsset>("Assets/Resources/Predators/Common.asset"));
 
-        /// Hình của loài `k` (null nếu chưa xuất hoặc thiếu).
-        public static PredatorArtAsset Kind(int k)
+        static PredatorArtAsset[] EditorKinds()
         {
-            if (k < 0 || k >= kinds.Length) return null;
-            if (!lookedK[k])
-            {
-                lookedK[k] = true;
-                var a = Resources.Load<PredatorArtAsset>("Predators/Kind" + k);
-                if (a != null && a.swim != null && a.swim.Length == 3 * BeachArt.PredSwimFrames && a.surf != null && a.surf.Length == 3 * BeachArt.PredSurfaceFrames
-                    && a.bite != null && a.bite.Length == BeachArt.PredBiteFrames && a.biteLow != null && a.biteLow.Length == BeachArt.PredBiteFrames
-                    && a.carcass != null && a.carcass.Length == 3 && (k != 5 || (a.breach != null && a.breach.Length == BeachArt.PredBreachFrames)))
-                    kinds[k] = a;
-            }
-            return kinds[k];
+            var r = new PredatorArtAsset[8];
+            for (int k = 0; k < r.Length; k++) { var f = AssetLink.EditorFile<PredatorArtAsset>("Assets/Resources/Predators/Kind" + k + ".asset"); r[k] = f != null ? f() : null; }
+            return r;
         }
 
-        /// Hình dùng chung (null nếu chưa xuất hoặc thiếu).
+        /// Hình của loài `k` (ô Systems/Sharks → Predator Art; null nếu ô trống hoặc file thiếu hình).
+        public static PredatorArtAsset Kind(int k)
+        {
+            var arr = kindSlot.Value;
+            var a = arr != null && k >= 0 && k < arr.Length ? arr[k] : null;
+            if (a != null && a.swim != null && a.swim.Length == 3 * BeachArt.PredSwimFrames && a.surf != null && a.surf.Length == 3 * BeachArt.PredSurfaceFrames
+                && a.bite != null && a.bite.Length == BeachArt.PredBiteFrames && a.biteLow != null && a.biteLow.Length == BeachArt.PredBiteFrames
+                && a.carcass != null && a.carcass.Length == 3 && (k != 5 || (a.breach != null && a.breach.Length == BeachArt.PredBreachFrames)))
+                return a;
+            return null;
+        }
+
+        /// Hình dùng chung (ô Systems/Sharks → Predator Common; null nếu ô trống hoặc thiếu hình).
         public static PredatorArtAsset Common
         {
             get
             {
-                if (!lookedC)
-                {
-                    lookedC = true;
-                    var a = Resources.Load<PredatorArtAsset>("Predators/Common");
-                    if (a != null && a.harpoonFly != null && a.harpoonFly.Length == BeachArt.HarpoonDirs && a.harpoonStuck != null && a.harpoonStuck.Length == 2
-                        && a.hpBar != null && a.hpBar.Length == 11 && a.arrows != null && a.arrows.Length == 16 && a.ropeDot != null
-                        && a.buoyBody != null && a.buoyBody.Length == 2 && a.buoyLamp != null && a.buoyLamp.Length == 2 && a.buoyLightCookie != null)
-                        common = a;
-                }
-                return common;
+                var a = commonSlot.Value;
+                if (a != null && a.harpoonFly != null && a.harpoonFly.Length == BeachArt.HarpoonDirs && a.harpoonStuck != null && a.harpoonStuck.Length == 2
+                    && a.hpBar != null && a.hpBar.Length == 11 && a.arrows != null && a.arrows.Length == 16 && a.ropeDot != null
+                    && a.buoyBody != null && a.buoyBody.Length == 2 && a.buoyLamp != null && a.buoyLamp.Length == 2 && a.buoyLightCookie != null)
+                    return a;
+                return null;
             }
         }
 

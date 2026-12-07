@@ -22,7 +22,11 @@ namespace Beach.Fishing
         /// Sức kéo của loài ở cỡ trung bình (so với sức cần – xem FightStyle). Bảng StrengthTable.
         public float Strength;
         public bool Giant;
-        public FishArt.Shape Shape;
+        /// Mã cố định (file lưu ghi theo mã này) và file loài gốc.
+        public string Key;
+        public Beach.Data.FishSpeciesAsset Asset;
+        /// Hình con cá (PNG kéo vào file loài) + lớp phát sáng tuỳ chọn.
+        public Sprite Sprite, Glow;
         /// > 0: cá mập săn bằng lao (không câu được), giá bán gốc theo loài.
         public int HuntPrice;
         public bool Hunted => HuntPrice > 0;
@@ -86,46 +90,44 @@ namespace Beach.Fishing
 
         static void Build()
         {
-            // Dữ liệu loài nằm trong Assets/Resources/Data/FishDatabase.asset (Inspector). Id = vị trí trong danh sách.
-            var src = Beach.Data.FishDatabase.Load().fish;
-            all = new FishSpecies[src.Count];
-            for (int i = 0; i < all.Length; i++)
+            // Mỗi loài một file (Assets/Data/Fish), danh sách ở Systems/Fishing → Fish Database. Id = vị trí lúc chạy (KHÔNG lưu vào file lưu).
+            var src = Beach.Data.FishDatabase.Load().species;
+            var list = new List<FishSpecies>();
+            byKey.Clear();
+            foreach (var e in src)
             {
-                var e = src[i];
-                all[i] = new FishSpecies
+                if (e == null) continue;
+                if (string.IsNullOrEmpty(e.key)) { Debug.LogError("[Beach] Loài cá " + e.name + " chưa có Mã (ô Key) – bỏ qua.", e); continue; }
+                if (byKey.ContainsKey(e.key)) { Debug.LogError("[Beach] Hai loài cá trùng Mã \"" + e.key + "\" (" + e.name + ") – bỏ qua file sau.", e); continue; }
+                if (e.sprite == null) AssetLink.Missing("Loài cá " + e.name + " → Hình");
+                var s = new FishSpecies
                 {
-                    Id = i, Name = e.name, Rarity = e.rarity, Weight = e.weight, MinCm = e.minCm, MaxCm = e.maxCm, KgAtMax = e.kgAtMax,
-                    BiteWindow = e.biteWindow, MinPrice = e.minPrice, PricePerKg = e.pricePerKg, Giant = e.giant,
-                    Shape = Beach.Data.FishShapeMap.Get(e.shape), HuntPrice = e.huntPrice, Zone = e.zone, Info = e.info,
+                    Id = list.Count, Key = e.key, Asset = e, Name = e.displayName, Rarity = e.rarity, Weight = e.weight,
+                    MinCm = e.minCm, MaxCm = e.maxCm, KgAtMax = e.kgAtMax, BiteWindow = e.biteWindow, MinPrice = e.minPrice,
+                    PricePerKg = e.pricePerKg, Giant = e.giant, Sprite = e.sprite, Glow = e.glow,
+                    HuntPrice = e.huntPrice, Zone = e.zone, Info = e.info,
                     Strength = e.strength > 0f ? e.strength : DefaultStrength[(int)e.rarity]
                 };
+                byKey[e.key] = s;
+                list.Add(s);
             }
-            int nh = 0; foreach (var s in all) if (s.Hunted) nh++;
-            huntIds = new int[nh];
-            for (int i = 0, k = 0; i < all.Length; i++) if (all[i].Hunted) huntIds[k++] = i;
+            all = list.ToArray();
         }
 
-        static int[] huntIds;
+        static readonly Dictionary<string, FishSpecies> byKey = new Dictionary<string, FishSpecies>();
 
-        /// Sức kéo mặc định theo độ hiếm (khi loài để Strength = 0). Sức từng loài nằm trong FishDatabase.
+        /// Loài theo Mã (file lưu). null = loài đã bị bỏ khỏi danh sách.
+        public static FishSpecies ByKey(string key)
+        {
+            if (all == null) Build();
+            return key != null && byKey.TryGetValue(key, out var s) ? s : null;
+        }
+
+        /// Loài của một file loài cá (ô kéo-thả trên các hệ thống). null = file chưa có trong Fish Database.
+        public static FishSpecies Of(Beach.Data.FishSpeciesAsset a) => a != null ? ByKey(a.key) : null;
+
+        /// Sức kéo mặc định theo độ hiếm (khi loài để Strength = 0). Sức từng loài nằm trong file loài.
         static readonly float[] DefaultStrength = { 40f, 60f, 90f, 140f, 200f };
-
-        /// Loài cá mập săn bằng lao: 0 thường, 1 đầu búa, 2 trắng lớn.
-        public static FishSpecies HuntedShark(int kind) { if (all == null) Build(); return all[huntIds[Mathf.Clamp(kind, 0, huntIds.Length - 1)]]; }
-
-        static FishSpecies Hunt(string name, Rarity r, float min, float max, float kgAtMax, int price, FishArt.Shape shape)
-        {
-            var s = Make(name, r, 0f, min, max, kgAtMax, 1f, 0, 0f, shape, true);
-            s.HuntPrice = price;
-            return s;
-        }
-
-        static FishSpecies Z(int zone, string info, FishSpecies s)
-        {
-            s.Zone = zone;
-            s.Info = info;
-            return s;
-        }
 
         /// Các loài của một vùng (theo thứ tự trong bảng) – dùng cho album.
         public static List<FishSpecies> InZone(int zone)
@@ -133,16 +135,6 @@ namespace Beach.Fishing
             var r = new List<FishSpecies>();
             foreach (var s in All) if (s.Zone == zone) r.Add(s);
             return r;
-        }
-
-        static FishSpecies Make(string name, Rarity r, float w, float min, float max, float kgAtMax, float window,
-                                int minPrice, float perKg, FishArt.Shape shape, bool giant = false)
-        {
-            return new FishSpecies
-            {
-                Name = name, Rarity = r, Weight = w, MinCm = min, MaxCm = max, KgAtMax = kgAtMax, BiteWindow = window,
-                MinPrice = minPrice, PricePerKg = perKg, Shape = shape, Giant = giant
-            };
         }
 
         /// luck: cấp May mắn của cần câu (0..10) – tăng tỉ lệ cá hiếm và cá nặng.
@@ -237,42 +229,27 @@ namespace Beach.Fishing
         /// Chiều dài hiển thị (pixel) theo cm thật – nén lại để cá nhỏ vẫn nhìn rõ, cá khủng thì thật sự khủng.
         public static int DisplayLength(float cm) => Mathf.Clamp(Mathf.RoundToInt(4.2f * Mathf.Pow(cm, 0.45f)), 10, 80);
 
-        static readonly Dictionary<long, FishSprite> sized = new Dictionary<long, FishSprite>();
-        static readonly Dictionary<long, PixelCanvas> icons = new Dictionary<long, PixelCanvas>();
-
+        /// Hình của con cá: đúng PNG kéo vào file loài (một hình mỗi loài, hiện đúng cỡ pixel – cỡ cá ghi bằng số cm).
         public static FishSprite Sized(FishSpecies sp, int cm)
         {
-            int L = DisplayLength(cm);
-            long key = sp.Id * 1000L + L;
-            if (sized.TryGetValue(key, out var f)) return f;
-            // hình đã xuất ra PNG (3 cỡ mỗi loài): lấy cỡ gần nhất; chưa xuất thì vẽ như cũ
-            if (FishSpriteAsset.TryGet(sp.Id, L, out f)) { sized[key] = f; return f; }
-            var c = sp.Shape(L, out var glow);
-            f = new FishSprite
+            var s = sp.Sprite;
+            return new FishSprite
             {
-                Sprite = c.ToSprite(c.W / 2f, c.H / 2f),
-                Glow = glow != null ? glow.ToSprite(glow.W / 2f, glow.H / 2f) : null,
-                W = c.W, H = c.H
+                Sprite = s, Glow = sp.Glow,
+                W = s != null ? Mathf.RoundToInt(s.rect.width) : 0, H = s != null ? Mathf.RoundToInt(s.rect.height) : 0
             };
-            sized[key] = f;
-            return f;
         }
 
-        /// Hình cá thu nhỏ vừa khung maxW x maxH (dùng cho ô balo, thẻ, cửa hàng).
+        /// Giao diện cũ vẽ bằng code (chỉ chạy khi scene thiếu bảng Canvas) KHÔNG còn hình cá: cá giờ là PNG trong file loài.
+        /// Trả ô trống + báo lỗi đỏ chỉ ra bảng Canvas còn thiếu.
         public static PixelCanvas Icon(FishSpecies sp, int maxW, int maxH)
         {
-            long key = sp.Id * 1000000L + maxW * 1000L + maxH;
-            if (icons.TryGetValue(key, out var c)) return c;
-            int L = DisplayLength((sp.MinCm + sp.MaxCm) * 0.5f);
-            c = sp.Shape(L, out _);
-            while (L > 8 && (c.W > maxW || c.H > maxH))
-            {
-                L--;
-                c = sp.Shape(L, out _);
-            }
-            icons[key] = c;
-            return c;
+            AssetLink.Missing("UI/View (bảng Canvas) – giao diện cũ vẽ bằng code không còn hình cá");
+            return new PixelCanvas(1, 1);
         }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetCache() { all = null; byKey.Clear(); }
 
         // ---------------- chữ ----------------
         /// "350 g" nếu dưới 1 kg, ngược lại "3,2 kg" / "412 kg".

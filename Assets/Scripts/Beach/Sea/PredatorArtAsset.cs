@@ -3,8 +3,8 @@ using UnityEngine;
 namespace Beach
 {
     /// Hình thú dữ đã xuất ra PNG (menu BienDao/Dựng lại (đã chạy)/Xuất hình thú dữ). Hai loại file cùng kiểu này:
-    ///  - Resources/Predators/Kind0..5 : mỗi loài MỘT tấm atlas PNG (Assets/Art/Predators/Kinds/KindN.png) – bơi, nổi, cắn, xác, (orca) nhảy vọt. Game tải theo loài khi cần.
-    ///  - Resources/Predators/Common  : lao găm/bay, thanh máu, mũi tên chỉ hướng, dây kéo xác, phao tiêu, khuôn đèn phao.
+    ///  - Data/Predators/Kind0..5 : mỗi loài MỘT tấm atlas PNG (Assets/Art/Predators/Kinds/KindN.png) – bơi, nổi, cắn, xác, (orca) nhảy vọt. Game tải theo loài khi cần.
+    ///  - Data/Predators/Common  : lao găm/bay, thanh máu, mũi tên chỉ hướng, dây kéo xác, phao tiêu, khuôn đèn phao.
     /// Chưa xuất / ô trống thì hệ thống tương ứng báo lỗi và tự tắt (không vẽ thay thế).
     public class PredatorArtAsset : ScriptableObject
     {
@@ -28,12 +28,12 @@ namespace Beach
         static readonly AssetLink.Slot<Sharks, PredatorArtAsset[]> kindSlot = new AssetLink.Slot<Sharks, PredatorArtAsset[]>(
             o => o.PredatorArt, "Systems/Sharks → Predator Art", EditorKinds);
         static readonly AssetLink.Slot<Sharks, PredatorArtAsset> commonSlot = new AssetLink.Slot<Sharks, PredatorArtAsset>(
-            o => o.PredatorCommon, "Systems/Sharks → Predator Common", AssetLink.EditorFile<PredatorArtAsset>("Assets/Resources/Predators/Common.asset"));
+            o => o.PredatorCommon, "Systems/Sharks → Predator Common", AssetLink.EditorFile<PredatorArtAsset>("Assets/Data/Predators/Common.asset"));
 
         static PredatorArtAsset[] EditorKinds()
         {
             var r = new PredatorArtAsset[8];
-            for (int k = 0; k < r.Length; k++) { var f = AssetLink.EditorFile<PredatorArtAsset>("Assets/Resources/Predators/Kind" + k + ".asset"); r[k] = f != null ? f() : null; }
+            for (int k = 0; k < r.Length; k++) { var f = AssetLink.EditorFile<PredatorArtAsset>("Assets/Data/Predators/Kind" + k + ".asset"); r[k] = f != null ? f() : null; }
             return r;
         }
 

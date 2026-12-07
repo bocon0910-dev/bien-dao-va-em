@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Luật nhập âm thanh của game (Resources/Audio/…):
+/// Luật nhập âm thanh của game (Data/Audio/…):
 ///  - Music/* và tiếng nền lặp (amb_*, motor_loop): nén Vorbis, giữ NÉN trong bộ nhớ (bài nhạc 5 phút giải nén ≈ 100 MB – điện thoại
 ///    sẽ văng), nhạc tải nền (không chặn lúc vào game).
 ///  - Hiệu ứng ngắn: giải nén sẵn khi tải (phát tức thì, không trễ), ép mono.
@@ -14,7 +14,7 @@ public class BeachAudioImport : AssetPostprocessor
     void OnPreprocessAudio()
     {
         string p = assetPath.Replace('\\', '/');
-        if (!p.Contains("/Resources/Audio/")) return;
+        if (!p.Contains("/Data/Audio/")) return;
         var ai = (AudioImporter)assetImporter;
         string file = Path.GetFileNameWithoutExtension(p);
         bool music = p.Contains("/Audio/Music/");

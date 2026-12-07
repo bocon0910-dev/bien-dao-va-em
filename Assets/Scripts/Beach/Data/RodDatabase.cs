@@ -15,7 +15,7 @@ namespace Beach.Data
 
         // đọc qua ô Systems/Fishing → Rod Database (không tải ngầm theo đường dẫn)
         static readonly AssetLink.Slot<Beach.Fishing.FishingController, RodDatabase> slot = new AssetLink.Slot<Beach.Fishing.FishingController, RodDatabase>(
-            o => o.RodDb, "Systems/Fishing → Rod Database", AssetLink.EditorFile<RodDatabase>("Assets/Resources/Data/RodDatabase.asset"));
+            o => o.RodDb, "Systems/Fishing → Rod Database", AssetLink.EditorFile<RodDatabase>("Assets/Data/RodDatabase.asset"));
         static RodDatabase empty;
 
         /// File đang gán ở Systems/Fishing → Rod Database. Ô trống → lỗi đỏ + bộ số mặc định tạm để game không vỡ.
@@ -38,13 +38,13 @@ namespace Beach.Data
                 grip = new Color32(150, 30, 40, 255), rod = new Color32(38, 36, 44, 255), tip = new Color32(220, 60, 60, 255), reel = new Color32(150, 156, 170, 255) },
             new RodEntry { name = "Cần vàng", price = 12750, power = 2240f, luck = 6, zone = "Vực thẳm",
                 grip = new Color32(90, 40, 120, 255), rod = new Color32(236, 188, 70, 255), tip = new Color32(255, 244, 170, 255), reel = new Color32(255, 226, 120, 255) },
-            new RodEntry { name = "Cần Gỗ Thông", price = 28850, power = 4480f, luck = 7, zone = "Hồ băng",
+            new RodEntry { name = "Cần Gỗ Thông", price = 14400, power = 4480f, luck = 7, zone = "Hồ băng",
                 grip = new Color32(80, 42, 28, 255), rod = new Color32(156, 82, 52, 255), tip = new Color32(96, 170, 96, 255), reel = new Color32(170, 118, 70, 255) },
-            new RodEntry { name = "Cần Tuyết", price = 5800, power = 8960f, luck = 8, zone = "Vịnh Băng",
+            new RodEntry { name = "Cần Tuyết", price = 18800, power = 8960f, luck = 8, zone = "Vịnh Băng",
                 grip = new Color32(62, 88, 146, 255), rod = new Color32(168, 194, 228, 255), tip = new Color32(110, 170, 236, 255), reel = new Color32(236, 244, 255, 255) },
-            new RodEntry { name = "Cần Băng Giá", price = 16500, power = 17920f, luck = 9, zone = "Biển Tuyết",
+            new RodEntry { name = "Cần Băng Giá", price = 26500, power = 17920f, luck = 9, zone = "Biển Tuyết",
                 grip = new Color32(36, 86, 140, 255), rod = new Color32(120, 206, 246, 255), tip = new Color32(70, 200, 240, 255), reel = new Color32(100, 190, 240, 255) },
-            new RodEntry { name = "Cần Truyền Thuyết", price = 28000, power = 35840f, luck = 10, zone = "Vực Giá",
+            new RodEntry { name = "Cần Truyền Thuyết", price = 38000, power = 35840f, luck = 10, zone = "Vực Giá",
                 grip = new Color32(48, 40, 76, 255), rod = new Color32(104, 110, 156, 255), tip = new Color32(120, 255, 210, 255), reel = new Color32(240, 200, 90, 255) },
             };
         }

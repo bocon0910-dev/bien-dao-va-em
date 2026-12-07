@@ -10,9 +10,12 @@ namespace Beach
     /// </summary>
     public static partial class BeachArt
     {
+#if UNITY_EDITOR
         static readonly Color32 Clear = C(0, 0, 0, 0);
+#endif
         static readonly Color32 InkDark = C(26, 18, 34);
 
+#if UNITY_EDITOR
         // =====================================================================
         //  NỀN CÁT + CỎ
         // =====================================================================
@@ -112,6 +115,7 @@ namespace Beach
             c.Set(x - 1, y + 1, o); c.Set(x - 2, y + 2, d);
             c.Set(x + 1, y + 1, o); c.Set(x + 2, y + 2, d);
         }
+#endif
 
         // =====================================================================
         //  BẾN GỖ
@@ -124,6 +128,7 @@ namespace Beach
             return new[] { 0, 26, 52, 78, 104, 130, 156 };
         }
 
+#if UNITY_EDITOR
         public static Sprite Dock()
         {
             int deckW = BeachLayout.DockX1 - BeachLayout.DockX0;      // 24
@@ -204,22 +209,6 @@ namespace Beach
             return c.ToSprite(6.5f, 12);
         }
 
-        public static Sprite Bucket()
-        {
-            var c = new PixelCanvas(11, 11);
-            Color32 metal = C(146, 156, 170), dark = C(92, 100, 116), hi = C(200, 210, 222), water = C(40, 70, 96);
-            c.Rect(1, 3, 9, 6, metal);
-            c.Rect(7, 3, 3, 6, dark);
-            c.Rect(2, 3, 1, 6, hi);
-            c.Rect(1, 6, 9, 1, dark);
-            c.Ellipse(5.5f, 3f, 4.5f, 2f, hi);
-            c.Ellipse(5.5f, 3f, 3.5f, 1.3f, water);
-            // đuôi cá thò lên
-            c.Set(4, 0, C(236, 150, 80)); c.Set(6, 0, C(236, 150, 80)); c.Set(5, 1, C(214, 120, 64)); c.Set(5, 2, C(200, 210, 220));
-            c.Outline(InkDark);
-            return c.ToSprite(5.5f, 10);
-        }
-
         public static Sprite LanternPost(out Sprite glow)
         {
             var c = new PixelCanvas(11, 30);
@@ -259,50 +248,6 @@ namespace Beach
             g.Set(1, 1, C(255, 90, 90, 140)); g.Set(3, 1, C(255, 90, 90, 140));
             return Finish(c, g, 2.5f, 4.5f, out glow);
         }
-
-        // =====================================================================
-        //  THUYỀN
-        // =====================================================================
-        public static Sprite Boat()
-        {
-            var c = new PixelCanvas(30, 36);
-            float cx = 8.5f;
-            Color32 outC = C(88, 56, 40), rim = C(168, 118, 74), inC = C(128, 86, 56), floor = C(108, 72, 48), bench = C(178, 130, 84);
-            for (int r = 0; r < 32; r++)
-            {
-                float hw = r < 9 ? 6.6f * Mathf.Sqrt((r + 0.6f) / 9.6f) : r > 27 ? 6.6f - (r - 27) * 0.55f : 6.6f;
-                int y = r + 2;
-                int xa = Mathf.RoundToInt(cx - hw), xb = Mathf.RoundToInt(cx + hw);
-                for (int x = xa; x <= xb; x++) c.Set(x, y, outC);
-                float ih = hw - 1.6f;
-                if (r > 1 && r < 31 && ih > 0)
-                {
-                    int ia = Mathf.RoundToInt(cx - ih), ib = Mathf.RoundToInt(cx + ih);
-                    for (int x = ia; x <= ib; x++) c.Set(x, y, inC);
-                    c.Set(ia - 1, y, rim);
-                    if ((x8(ia) + r) % 2 == 0) c.Set(Mathf.RoundToInt(cx) - 2, y, floor);
-                    c.Set(Mathf.RoundToInt(cx) + 2, y, floor);
-                }
-            }
-            c.Rect(3, 13, 12, 2, bench); c.Rect(3, 13, 12, 1, Mul(bench, 1.15f));
-            c.Rect(4, 24, 10, 2, bench); c.Rect(4, 24, 10, 1, Mul(bench, 1.15f));
-            // mái chèo
-            c.Line(5, 7, 11, 30, C(200, 166, 116));
-            c.Rect(10, 28, 2, 4, C(186, 150, 104));
-            c.Outline(C(20, 14, 18));
-            // dây neo sang cọc bến
-            Color32 rope = C(206, 186, 140);
-            for (int i = 0; i <= 12; i++)
-            {
-                float t = i / 12f;
-                int x = Mathf.RoundToInt(Mathf.Lerp(15, 29, t));
-                int y = Mathf.RoundToInt(Mathf.Lerp(8, 4, t) + Mathf.Sin(t * Mathf.PI) * 2f);
-                c.Set(x, y, rope);
-            }
-            return c.ToSprite(8.5f, 18);
-        }
-
-        static int x8(int v) => v & 7;
 
         // =====================================================================
         //  LỀU
@@ -616,18 +561,6 @@ namespace Beach
             return c.ToSprite(14, 5);
         }
 
-        public static Sprite TackleBox()
-        {
-            var c = new PixelCanvas(12, 9);
-            c.Rect(1, 1, 10, 3, C(60, 128, 112));
-            c.Rect(1, 4, 10, 4, C(40, 92, 82));
-            c.Rect(1, 1, 10, 1, C(96, 170, 150));
-            c.Rect(5, 0, 2, 1, C(170, 176, 186));
-            c.Rect(5, 4, 2, 1, C(220, 196, 90));
-            c.Outline(InkDark);
-            return c.ToSprite(6, 8);
-        }
-
         // =====================================================================
         //  BÓNG, ÁNH SÁNG, VIGNETTE, ĐOM ĐÓM
         // =====================================================================
@@ -672,21 +605,6 @@ namespace Beach
             return c.ToSpriteOwn(radius, radius);
         }
 
-        public static Sprite Vignette(int w, int h)
-        {
-            var c = new PixelCanvas(w, h);
-            for (int y = 0; y < h; y++)
-                for (int x = 0; x < w; x++)
-                {
-                    float nx = (x + 0.5f) / w * 2 - 1, ny = (y + 0.5f) / h * 2 - 1;
-                    float d = Mathf.Sqrt(nx * nx * 1.1f + ny * ny * 0.9f);
-                    float a = Mathf.Clamp01((d - 0.72f) / 0.55f);
-                    float q = Mathf.Floor(a * 4 + Noise.Bayer(x, y)) / 4f;
-                    if (q > 0) c.Set(x, y, C(4, 4, 14, (int)(q * 150)));
-                }
-            return c.ToSprite(w / 2f, h / 2f);
-        }
-
         public static Sprite Firefly()
         {
             var c = new PixelCanvas(3, 3);
@@ -704,6 +622,7 @@ namespace Beach
             c.Set(0, 1, b);
             return c.ToSprite(1, 1);
         }
+#endif
 
         // =====================================================================
         //  NHÂN VẬT – ngư dân áo mưa vàng, mũ len đỏ

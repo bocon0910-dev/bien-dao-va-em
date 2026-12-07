@@ -206,22 +206,7 @@ namespace Beach
             c.Set(x, y, new Color32((byte)(g.r * (1 - k) + 20 * k), (byte)(g.g * (1 - k) + 34 * k), (byte)(g.b * (1 - k) + 60 * k), g.a));   // bóng ngả lạnh
         }
 
-        static void Boulder(PixelCanvas c, int cx, int cy, int rx, int ry, int seed)
-        {
-            var rnd = new System.Random(seed);
-            ShadowEllipse(c, cx + rx / 2 + 2, cy + 1, rx, Mathf.Max(2, ry / 2), 100);
-            for (int y = -ry - 2; y <= ry; y++)
-                for (int x = -rx; x <= rx; x++)
-                {
-                    float d = (x * x) / (float)(rx * rx) + (y * y) / (float)(ry * ry);
-                    if (d > 1f) continue;
-                    float lit = (-x * 0.6f - y * 0.8f) / rx;
-                    Color32 col = d > 0.82f ? C(62, 58, 64) : lit > 0.55f ? C(206, 202, 194) : lit > 0.2f ? C(170, 166, 160) : lit > -0.25f ? C(132, 128, 126) : C(96, 92, 96);
-                    if (rnd.NextDouble() < 0.05) col = C(96, 124, 76);                // rêu
-                    c.Set(cx + x, cy + y - 2, col);
-                }
-        }
-
+#if UNITY_EDITOR
         // ---------------- ngọn hải đăng (sprite riêng – xếp lớp với người đi quanh) ----------------
         public const int TowerW = 60, TowerH = 150;
 
@@ -422,10 +407,12 @@ namespace Beach
             c.Rect(2, 12, 8, 2, C(92, 60, 38)); c.Set(3, 12, C(130, 90, 56));
             return c;
         }
+#endif
 
         // ---------------- biểu tượng chỉ hướng từ xa (mép màn hình) ----------------
         public const int LighthouseIconW = 27, LighthouseIconH = 33, LighthouseIconFrames = 4;
 
+#if UNITY_EDITOR
         /// Biểu tượng hải đăng ở mép màn hình (chỉ hướng tới đảo): tháp trụ tròn có khối (sáng trái, tối phải, vệt bóng),
         /// sọc đỏ trắng, ban công, lồng đèn vàng phát tia quét hai bên, chân đá + sóng; viền ngoài vàng/trắng nhấp nháy theo frame.
         public static PixelCanvas LighthouseIcon(int frame = 0)
@@ -500,5 +487,6 @@ namespace Beach
             }
             return c;
         }
+#endif
     }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Beach.Fishing
 {
-    /// Cân bằng kéo cá – mọi con số nằm trong file dữ liệu FightTuning (Assets/Resources/Data/FightTuning.asset),
+    /// Cân bằng kéo cá – mọi con số nằm trong file dữ liệu FightTuning (Assets/Data/FightTuning.asset),
     /// chỉnh trong Inspector. Lớp này chỉ đọc số + tính các công thức.
     ///  - Mỗi cú cá húc hất vạch trắng lùi một góc trên cung. Với CẦN ĐÚNG VÙNG, cá cỡ trung bình: jerkDeg theo độ hiếm.
     ///  - Cá to hơn trung bình n% thì húc mạnh hơn n/2 %.
@@ -10,7 +10,7 @@ namespace Beach.Fishing
     public static class FightStyle
     {
         static readonly AssetLink.Slot<FishingController, FightTuning> slot = new AssetLink.Slot<FishingController, FightTuning>(
-            o => o.Tuning, "Systems/Fishing → Fight Tuning", AssetLink.EditorFile<FightTuning>("Assets/Resources/Data/FightTuning.asset"));
+            o => o.Tuning, "Systems/Fishing → Fight Tuning", AssetLink.EditorFile<FightTuning>("Assets/Data/FightTuning.asset"));
         static FightTuning empty;
 
         /// File thông số đang gán ở Systems/Fishing → Fight Tuning. Ô trống → lỗi đỏ + số mặc định tạm.

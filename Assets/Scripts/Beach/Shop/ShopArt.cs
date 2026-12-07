@@ -18,6 +18,7 @@ namespace Beach.UI
         public static readonly RectInt AllRect = new RectInt(6, 215, 36, 16);
         public static readonly RectInt SellRect = new RectInt(PanelW - 44, 214, 38, 18);
 
+#if UNITY_EDITOR
         // =====================================================================
         //  NHÂN VẬT – ông Tư đội nón lá
         // =====================================================================
@@ -161,56 +162,7 @@ namespace Beach.UI
             if (glow) c.Outline(C(255, 190, 80, 140));
             return c.ToSprite(10.5f, 21);
         }
-
-        // =====================================================================
-        //  BẢNG CỬA HÀNG
-        // =====================================================================
-        static void ShopHeader(PixelCanvas c)
-        {
-            Coin(c, 7, 5);
-            Header(c, Islands.Buyer, null, false);
-            string m = Money(Progress.Money);
-            int w = PixelFont.Measure(m);
-            int x = CloseRect.x - 6 - w;
-            Coin(c, x - 10, 4);
-            PixelFont.DrawShadowed(c, m, x, 3, Gold, Shadow);
-        }
-
-        /// tab 0: bán. checkedSet: chỉ số tuyệt đối các con cá đang chọn.
-        public static PixelCanvas SellPanel(int page, HashSet<int> checkedSet, IReadOnlyList<Catch> fish, int capacity)
-        {
-            var c = new PixelCanvas(PanelW, ShopH);
-            Window(c, C(200, 160, 70));
-            ShopHeader(c);
-            // ông Tư chỉ thu mua cá: dải hướng dẫn thay cho hàng tab
-            c.Rect(6, 19, PanelW - 12, 15, TabOn);
-            c.Rect(6, 34, PanelW - 12, 2, TabOn);
-            string hint = "Chọn cá để bán";
-            PixelFont.DrawShadowed(c, hint, (PanelW - PixelFont.Measure(hint)) / 2, 20, TextMain, Shadow);
-            if (fish.Count == 0)
-                PixelFont.DrawShadowed(c, "Balo chưa có cá", (PanelW - PixelFont.Measure("Balo chưa có cá")) / 2, 60, TextDim, Shadow);
-            for (int s = 0; s < PerPage; s++)
-            {
-                int i = page * PerPage + s;
-                var r = SlotRect(s);
-                if (i < fish.Count) FishSlot(c, r, fish[i], checkedSet.Contains(i) ? SlotMark.Checked : SlotMark.None, true);
-                else if (fish.Count > 0) EmptySlot(c, r, i >= capacity);
-            }
-            Pager(c, page, Pages(Mathf.Max(fish.Count, 1)));
-
-            // chân bảng: chọn hết, tổng tiền, nút bán
-            c.Rect(6, 210, PanelW - 12, 1, TabOn);
-            bool all = fish.Count > 0 && checkedSet.Count == fish.Count;
-            Button(c, AllRect, fish.Count == 0 ? C(40, 46, 70) : all ? C(60, 140, 90) : C(60, 80, 136), "Tất cả", fish.Count == 0 ? TextDim : TextMain);
-            int total = 0;
-            foreach (int i in checkedSet) if (i < fish.Count) total += FishData.Price(fish[i]);
-            string t = Money(total);
-            Coin(c, 47, 219);
-            PixelFont.DrawShadowed(c, t, 57, 219 - PixelFont.Above + 1, total > 0 ? Gold : TextDim, Shadow);
-            bool can = checkedSet.Count > 0;
-            Button(c, SellRect, can ? C(226, 150, 40) : C(70, 74, 92), "Bán", can ? TextMain : C(140, 144, 160));
-            return c;
-        }
+#endif
 
     }
 }

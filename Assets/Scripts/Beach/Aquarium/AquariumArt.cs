@@ -12,12 +12,15 @@ namespace Beach
     /// </summary>
     public static class AquariumArt
     {
+#if UNITY_EDITOR
         // ---------------- ngoài đảo ----------------
         /// Khu đất xây thủy cung: PlotW×PlotH, gốc (pivot) ở giữa mép dưới.
         public const int PlotW = 96, PlotH = 72;
+#endif
         /// Toà thủy cung: BuildW×BuildH, gốc ở giữa mép dưới; cửa vào ở (DoorX, DoorY) tính từ góc trên trái.
         public const int BuildW = 96, BuildH = 96, DoorX = 48, DoorY = 92;
 
+#if UNITY_EDITOR
         static readonly Color32 WorldInk = C(22, 16, 22);
         static readonly Color32 Rope = C(206, 186, 140), RopeSh = C(160, 138, 98);
 
@@ -304,17 +307,6 @@ namespace Beach
             // cưa tay đặt trên ván
             l.Rect(x + 8, y - 1, 8, 1, C(196, 204, 216));
             l.Rect(x + 15, y - 2, 3, 2, C(176, 62, 52));
-        }
-
-        static void Plank(PixelCanvas l, int x, int y, int len, int rise)
-        {
-            for (int i = 0; i < len; i++)
-            {
-                int yy = y + Mathf.RoundToInt(i * rise / (float)len);
-                l.Set(x + i, yy, C(222, 182, 122));
-                l.Set(x + i, yy + 1, C(176, 128, 82));
-            }
-            l.Set(x + len - 1, y + rise, C(238, 206, 150));
         }
 
         static void Bag(PixelCanvas l, int cx, int cy)
@@ -779,6 +771,7 @@ namespace Beach
             c.Poly(col, new Vector2(tx, cy), new Vector2(tx + dir * len * 0.26f, cy - ry * 1.15f), new Vector2(tx + dir * len * 0.26f, cy + ry * 1.15f));
             if (len >= 9) c.Poly(col, new Vector2(cx - dir * 1, cy - ry + 0.5f), new Vector2(cx + dir * 2, cy - ry - 1.6f), new Vector2(cx + dir * 3, cy - ry + 0.5f));
         }
+#endif
 
         // =====================================================================
         //  BÊN TRONG
@@ -791,11 +784,14 @@ namespace Beach
         public const int FloorTopY = 292, FloorBottomY = 392, FloorTopInset = 22, FloorBottomInset = 2;
         /// Cửa ra (chạm / đi tới đây là ra ngoài).
         public static readonly RectInt DoorRect = new RectInt(4, 246, 22, 48);
+#if UNITY_EDITOR
         /// Biển tên trên bệ bể (code viết chữ "Thủy cung Đảo …" vào đây).
         public static readonly RectInt PlaqueRect = new RectInt(62, 262, 56, 14);
+#endif
 
         // kính bể (phần trong khung)
         const int GX0 = 14, GX1 = 165, GY0 = 62, GY1 = 233, Surface = 67;
+#if UNITY_EDITOR
         static readonly float[] LampX = { 36, 90, 144 };
         const float LampY = 40;
 
@@ -826,6 +822,7 @@ namespace Beach
             float d = Mathf.Sqrt(dx * dx + dy * dy);
             return Mathf.Clamp01(1f - d / 22f);
         }
+#endif
 
         // =====================================================================
         //  CÁC LỚP BÊN TRONG (AquariumRoom ghép + chạy hoạt ảnh)
@@ -839,6 +836,7 @@ namespace Beach
         /// Miệng máy sủi khí (chuỗi bong bóng bắt đầu ở đây).
         public static readonly Vector2Int BubblerPos = new Vector2Int(158, 224);
 
+#if UNITY_EDITOR
         /// Tường, trần, đèn treo, nắp bể, nước nền (đá xa, cát), bệ, sàn + thảm, cửa. Tĩnh, sau cùng.
         public static PixelCanvas RoomBack()
         {
@@ -853,8 +851,10 @@ namespace Beach
             Door(c, l);
             return c;
         }
+#endif
 
         public const int KelpFrames = 6;
+#if UNITY_EDITOR
         static float KelpAnim(int frame) => (frame % KelpFrames) / (float)KelpFrames * Mathf.PI * 2f;
 
         /// Rong phía sau (xa, mờ) – nằm SAU đá / san hô.
@@ -902,9 +902,11 @@ namespace Beach
             BrainCoral(l, 96, 231, 6, 3.5f); Commit(c, l, DeepInk);
             return c;
         }
+#endif
 
         public const int LightFrames = 6;
 
+#if UNITY_EDITOR
         /// Ánh sáng trong nước (bán trong suốt, vẽ đè lên cá + bong bóng): tia sáng chéo, gợn sáng mặt nước, vệt sáng trên cát.
         public static PixelCanvas TankLight(int frame)
         {
@@ -971,9 +973,11 @@ namespace Beach
             TankFrame(c);
             return c;
         }
+#endif
 
         public const int GlareFrames = 12;
 
+#if UNITY_EDITOR
         /// Vệt sáng chéo trượt từ trái sang phải trên mặt kính (khung = GlassRect, góc trên trái là (0,0)).
         public static PixelCanvas Glare(int frame)
         {
@@ -1036,9 +1040,11 @@ namespace Beach
                 }
             return c;
         }
+#endif
 
         public const int CausticFrames = 4;
 
+#if UNITY_EDITOR
         /// Vệt sáng gợn sóng trên sàn ngay trước bệ (ánh nước rọi ra), bán trong suốt.
         public static PixelCanvas FloorCaustics(int frame)
         {
@@ -1060,10 +1066,13 @@ namespace Beach
             }
             return c;
         }
+#endif
 
         // ---------------- đồ đạc trong phòng: mỗi món một sprite, gốc ở giữa mép dưới chân ----------------
         public const int PropCount = 6;
+#if UNITY_EDITOR
         public static readonly string[] PropNames = { "bench", "info", "plant", "fern", "lamp", "minitank" };
+#endif
         public static readonly Vector2Int[] PropFoot =
         {
             new Vector2Int(48, 301), new Vector2Int(132, 301), new Vector2Int(163, 299),
@@ -1078,6 +1087,7 @@ namespace Beach
         /// Số khung: cây có 3 khung (0 đứng yên, 1 ngả trái, 2 ngả phải – rung khi có người đi sát).
         public static readonly int[] PropFrames = { 1, 1, 3, 3, 1, 1 };
 
+#if UNITY_EDITOR
         public static PixelCanvas Prop(int id, int frame)
         {
             var c = new PixelCanvas(InW, InH);
@@ -1114,32 +1124,6 @@ namespace Beach
                 }
             return o;
         }
-
-        // ---- giữ tương thích: ghép lớp tĩnh ----
-        /// Ảnh tĩnh: phòng + rong + đồ trong bể + đồ đạc (khung 0). Cá vẽ đè lên lớp này.
-        public static PixelCanvas InteriorBack()
-        {
-            var c = RoomBack();
-            Stamp(c, KelpRear(0));
-            Stamp(c, TankDecor());
-            Stamp(c, Kelp(0));
-            for (int i = 0; i < PropCount; i++)
-            {
-                var p = Prop(i, 0);
-                var foot = PropFoot[i];
-                for (int y = 0; y < p.H; y++)
-                    for (int x = 0; x < p.W; x++)
-                    {
-                        var col = p.Get(x, y);
-                        int dx = foot.x - p.W / 2 + x, dy = foot.y - p.H + y;
-                        if (col.a > 0 && c.In(dx, dy)) c.Blend(dx, dy, col);
-                    }
-            }
-            return c;
-        }
-
-        /// Ảnh tĩnh lớp trước cá: khung + phản chiếu kính.
-        public static PixelCanvas InteriorFront() => Glass();
 
         static void Wall(PixelCanvas c)
         {
@@ -2258,5 +2242,6 @@ namespace Beach
             for (int i = 0; i < rows.Length; i++) if (rows[i].Length > 11) rows[i] = rows[i].Substring(0, 11);
             return rows;
         }
+#endif
     }
 }

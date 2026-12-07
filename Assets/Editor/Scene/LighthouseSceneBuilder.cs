@@ -30,7 +30,7 @@ static class LighthouseSceneBuilder
         var unlit = AssetDatabase.LoadAssetAtPath<Material>(UnlitPath);
         var art = OffshoreArtAsset.Isle;
         if (lit == null || unlit == null || art == null)
-        { EditorUtility.DisplayDialog("Thiếu tài nguyên", "Cần SpriteLit.mat, SpriteUnlit.mat và Resources/Offshore/Lighthouse (OffshoreArtAsset đủ hình đảo).", "OK"); return; }
+        { EditorUtility.DisplayDialog("Thiếu tài nguyên", "Cần SpriteLit.mat, SpriteUnlit.mat và Data/Offshore/Lighthouse (OffshoreArtAsset đủ hình đảo).", "OK"); return; }
         if (rebuild && !EditorUtility.DisplayDialog("Dựng lại đảo hải đăng?", "Sẽ XOÁ các object Ground/Tower/LaoKhai/Fire/FireLight/LighthouseFar đã có rồi tạo mới (mất chỉnh tay). Tiếp tục?", "Dựng lại", "Huỷ"))
             return;
 

@@ -60,7 +60,7 @@ namespace Beach.Fishing
         }
     }
 
-    /// Toàn bộ thông số trận kéo cá – file dữ liệu chỉnh trong Inspector (Assets/Resources/Data/FightTuning.asset).
+    /// Toàn bộ thông số trận kéo cá – file dữ liệu chỉnh trong Inspector (Assets/Data/FightTuning.asset).
     /// Chỉnh cả lúc đang Play: game đọc lại mỗi khung hình.
     [CreateAssetMenu(fileName = "FightTuning", menuName = "BienDao/Fight Tuning")]
     public class FightTuning : ScriptableObject

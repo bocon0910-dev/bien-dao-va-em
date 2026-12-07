@@ -17,6 +17,11 @@ namespace Beach.UI
     {
         public static bool IsOpen { get; private set; }
         static AchievementUI instance;
+
+        [Header("File dữ liệu (Assets/Data/AchievementDatabase.asset)")]
+        [Tooltip("Định nghĩa thành tựu: tên, đơn vị, mốc, thưởng từng bậc.")]
+        [SerializeField] Beach.Data.AchievementDatabase achievementData;
+        public Beach.Data.AchievementDatabase AchievementDb => achievementData;
         /// Mở bảng (nút cúp / xem thử) nếu lúc này được phép.
         public static void RequestOpen() { if (instance != null) instance.TryOpen(); }
 
@@ -114,8 +119,8 @@ namespace Beach.UI
             {
                 bool done = Achievements.Finished(i), can = Achievements.CanClaim(i);
                 int val = Achievements.Value(i), target = Achievements.Target(i);
-                string title = done ? Achievements.Names[i] + " IV" : Achievements.Title(i);
-                string prog = done ? "Hoàn thành!" : Mathf.Min(val, target) + "/" + target + " " + Achievements.Units[i];
+                string title = done ? Achievements.Name(i) + " IV" : Achievements.Title(i);
+                string prog = done ? "Hoàn thành!" : Mathf.Min(val, target) + "/" + target + " " + Achievements.Unit(i);
                 view.SetRow(i, title, done, can, Mathf.Clamp01(val / (float)target), prog, "Nhận " + Achievements.Reward(i));
             }
         }

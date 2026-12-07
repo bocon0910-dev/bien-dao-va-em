@@ -22,7 +22,7 @@ namespace Beach
     public static class BoatTypes
     {
         static BoatType[] all;
-        /// Dữ liệu thuyền – trong Assets/Resources/Data/BoatDatabase.asset (Inspector).
+        /// Dữ liệu thuyền – trong Assets/Data/BoatDatabase.asset (Inspector).
         public static BoatType[] All
         {
             get
@@ -49,7 +49,7 @@ namespace Beach
     /// Các vùng biển, tính theo khoảng cách tới đất liền (MÉT hiển thị; 1 m = BeachLayout.PxPerMeter px trên bản đồ).
     public static class SeaZones
     {
-        // Tên + mép xa từng vùng: file dữ liệu Resources/Data/SeaZones_Beach / SeaZones_Ice (chỉnh trong Inspector hoặc kéo
+        // Tên + mép xa từng vùng: file dữ liệu Data/SeaZones_Beach / SeaZones_Ice (chỉnh trong Inspector hoặc kéo
         // vạch vùng trong Scene view khi chọn World/Sea/SeaArea). Album cần cả hai đảo cùng lúc nên dữ liệu nằm ở file, không ở scene.
         static readonly AssetLink.Slot<Boat, Beach.Data.SeaZoneSet> beachSlot = new AssetLink.Slot<Boat, Beach.Data.SeaZoneSet>(
             o => o.ZonesBeach, "Systems/Boat → Zones Beach", AssetLink.EditorFile<Beach.Data.SeaZoneSet>(Beach.Data.SeaZoneSet.BeachFile));

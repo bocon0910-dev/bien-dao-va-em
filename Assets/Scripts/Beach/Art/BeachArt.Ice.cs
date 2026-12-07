@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 using Beach.Pixel;
 using static Beach.Pixel.Pal;
@@ -99,3 +100,4 @@ namespace Beach
         }, glow);
     }
 }
+#endif

@@ -23,8 +23,8 @@ MonoBehaviour:
   maxCm: 40
   kgAtMax: 0.4
   biteWindow: 1.1
-  minPrice: 60
-  pricePerKg: 80
+  minPrice: 150
+  pricePerKg: 200
   strength: 570
   giant: 0
   huntPrice: 0

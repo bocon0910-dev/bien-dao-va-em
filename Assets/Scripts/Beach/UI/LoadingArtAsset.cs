@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Beach.UI
 {
     /// Hình màn loading đã xuất sẵn thành PNG (Assets/Art/UI/Loading): các khung cảnh câu cá + cảnh giơ từng loài cá lớn.
-    /// Tạo bằng menu BienDao/Dựng lại (đã chạy)/Giao diện/9. Màn loading. Nằm trong Resources để tải nhanh lúc mở game.
+    /// Tạo bằng menu BienDao/Dựng lại (đã chạy)/Giao diện/9. Màn loading. Nằm trong Assets/Data/UI.
     public class LoadingArtAsset : ScriptableObject
     {
         [System.Serializable]

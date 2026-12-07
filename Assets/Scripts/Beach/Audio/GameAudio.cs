@@ -18,7 +18,7 @@ namespace Beach
 
     /// <summary>
     /// Âm thanh của game (prefab Assets/Prefabs/Audio/GameAudio, sống xuyên các lần tải lại scene khi chuyển đảo).
-    /// MỌI THÔNG SỐ (file, độ to, cao độ, luật trộn) nằm trong AudioLibrary (Assets/Resources/Audio/AudioLibrary.asset) – chỉnh ở Inspector.
+    /// MỌI THÔNG SỐ (file, độ to, cao độ, luật trộn) nằm trong AudioLibrary (Assets/Data/Audio/AudioLibrary.asset) – chỉnh ở Inspector.
     /// Script này chỉ là bộ máy phát:
     ///  - Nhạc nền phát luân phiên, nối chéo; nhỏ lại khi kéo cá.
     ///  - Tiếng nền lặp tự nối chéo (sóng bờ / biển khơi / gió băng / máy thuyền theo tốc độ), mái chèo theo nhịp, hải âu ngẫu nhiên.
@@ -42,6 +42,16 @@ namespace Beach
         static int musicBeforeMute = 3, sfxBeforeMute = 3;
         float LevelGain(int l) => lib.levelGains != null && l < lib.levelGains.Length ? lib.levelGains[l] : (l == 0 ? 0f : 1f);
         AudioLibrary lib;
+
+        // ---------------- nguồn phát (AudioSource đặt sẵn trong prefab – menu BienDao/Đưa vào scene/Âm thanh → nguồn phát) ----------------
+        [Header("Nguồn phát (đặt sẵn trong prefab, không tạo lúc chạy)")]
+        [Tooltip("Các nguồn phát hiệu ứng một phát, xoay vòng. Nhiều nguồn = nhiều tiếng chồng được cùng lúc (tối thiểu 1).")]
+        [SerializeField] AudioSource[] sfxSources;
+        [Tooltip("Hai nguồn của nhạc nền (nối chéo bài này sang bài kia).")]
+        [SerializeField] AudioSource musicSourceA, musicSourceB;
+        [Tooltip("Đúng 8 nguồn cho 4 tiếng nền lặp, mỗi tiếng 2 nguồn nối chéo theo thứ tự: sóng bờ, biển khơi, gió, máy thuyền.")]
+        [SerializeField] AudioSource[] loopSources;
+        const int LoopVoices = 4;
 
         class Bank { public AudioLibrary.SfxEntry Entry; public int Last = -1; }
         readonly Dictionary<Sfx, Bank> banks = new Dictionary<Sfx, Bank>();
@@ -90,11 +100,22 @@ namespace Beach
             GameAudio a;
             if (prefab == null) { AssetLink.Missing("BeachGame → Audio Prefab (Assets/Prefabs/Audio/GameAudio) – không có tiếng"); return null; }
             if (prefab.library == null) { AssetLink.Missing("GameAudio (prefab Assets/Prefabs/Audio/GameAudio) → Library – không có tiếng"); return null; }
+            if (!prefab.SourcesOk()) return null;
             a = Instantiate(prefab); a.name = prefab.name;
             DontDestroyOnLoad(a.gameObject);
             inst = a;
             a.Init();
             return a;
+        }
+
+        /// Kiểm tra các ô nguồn phát trong prefab đã đủ chưa (thiếu = báo lỗi, không có tiếng).
+        bool SourcesOk()
+        {
+            bool ok = sfxSources != null && sfxSources.Length > 0 && System.Array.IndexOf(sfxSources, null) < 0
+                      && musicSourceA != null && musicSourceB != null
+                      && loopSources != null && loopSources.Length >= LoopVoices * 2 && System.Array.IndexOf(loopSources, null) < 0;
+            if (!ok) AssetLink.Missing("GameAudio (prefab Assets/Prefabs/Audio/GameAudio) → Sfx Sources / Music Source A,B / Loop Sources (8) – chạy menu BienDao/Đưa vào scene/Âm thanh → nguồn phát – không có tiếng");
+            return ok;
         }
 
         void Init()
@@ -105,32 +126,24 @@ namespace Beach
             Paused = SaveStore.GetInt(KeyPaused, 0) == 1;
 
             lib = library;                  // Ensure đã kiểm tra: không null
-            pool = new AudioSource[Mathf.Max(1, lib.voices)];
-            for (int i = 0; i < pool.Length; i++) pool[i] = NewSource(false);
-            musicA = NewSource(false); musicB = NewSource(false);
+            pool = sfxSources;
+            musicA = musicSourceA; musicB = musicSourceB;
             tracks = lib.tracks ?? new AudioClip[0];
             Track = tracks.Length > 0 ? Mathf.Clamp(Track, 0, tracks.Length - 1) : 0;
 
             if (lib.effects != null)
                 foreach (var e in lib.effects)
                     if (e != null && e.clips != null && e.clips.Length > 0) banks[e.id] = new Bank { Entry = e };
-            shore = Loop(lib.shore); sea = Loop(lib.sea); wind = Loop(lib.wind); motor = Loop(lib.motor);
+            shore = Loop(lib.shore, 0); sea = Loop(lib.sea, 1); wind = Loop(lib.wind, 2); motor = Loop(lib.motor, 3);
 
             Quests.Completed += _ => { questFrame = Time.frameCount; Play(Sfx.Quest); };
             SceneManager.sceneLoaded += (s, m) => { lastMoney = int.MinValue; panelWasOpen = false; };
             StartTrack(Track, 0f);
         }
 
-        AudioSource NewSource(bool loop)
+        LoopVoice Loop(AudioLibrary.LoopSound s, int index)
         {
-            var s = gameObject.AddComponent<AudioSource>();
-            s.playOnAwake = false; s.loop = loop; s.spatialBlend = 0f; s.dopplerLevel = 0f;
-            return s;
-        }
-
-        LoopVoice Loop(AudioLibrary.LoopSound s)
-        {
-            var v = new LoopVoice { A = NewSource(false), B = NewSource(false), Clip = s != null ? s.clip : null, Xf = s != null ? s.crossfade : 1f };
+            var v = new LoopVoice { A = loopSources[index * 2], B = loopSources[index * 2 + 1], Clip = s != null ? s.clip : null, Xf = s != null ? s.crossfade : 1f };
             v.Gain = v.Clip != null ? s.volume : 0f;
             return v;
         }

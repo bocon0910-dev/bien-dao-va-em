@@ -6,15 +6,14 @@ using Beach.Data;
 /// Game đọc các file này qua ô trên Systems/Fishing, Systems/Boat (xem BienDao/Công cụ/Nối file dữ liệu + hình vào hệ thống).
 static class DataSetup
 {
-    const string Dir = "Assets/Resources/Data";
+    const string Dir = "Assets/Data";
 
     static T Ensure<T>(string file) where T : ScriptableObject
     {
         string path = Dir + "/" + file + ".asset";
         var t = AssetDatabase.LoadAssetAtPath<T>(path);
         if (t != null) return t;
-        if (!AssetDatabase.IsValidFolder("Assets/Resources")) AssetDatabase.CreateFolder("Assets", "Resources");
-        if (!AssetDatabase.IsValidFolder(Dir)) AssetDatabase.CreateFolder("Assets/Resources", "Data");
+        if (!AssetDatabase.IsValidFolder("Assets/Data")) AssetDatabase.CreateFolder("Assets", "Data");
         t = ScriptableObject.CreateInstance<T>();
         AssetDatabase.CreateAsset(t, path);
         AssetDatabase.SaveAssets();

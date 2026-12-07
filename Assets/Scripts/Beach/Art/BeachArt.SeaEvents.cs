@@ -145,6 +145,7 @@ namespace Beach
 
         static bool WreckEll(float a, float b, float ra, float rb) => (a * a) / (ra * ra) + (b * b) / (rb * rb) <= 1f;
 
+#if UNITY_EDITOR
         /// Rương kho báu 14×12: đóng (ánh vàng lấp lánh qua khe) hoặc mở (đồng xu + kim cương).
         public static PixelCanvas WreckChest(bool open, int sparkle)
         {
@@ -169,12 +170,14 @@ namespace Beach
             c.Outline(C(24, 14, 10));
             return c;
         }
+#endif
 
         // =====================================================================
         //  XOÁY NƯỚC: elip dẹt (góc nhìn 3/4), dải bọt xoắn ốc hút vào tâm tối, 8 khung xoay
         // =====================================================================
         public const int WhirlR = 96;
 
+#if UNITY_EDITOR
         public static PixelCanvas Whirlpool(int frame, int frames, float strength)
         {
             int w = WhirlR * 2 + 4, h = WhirlR + 4;
@@ -224,10 +227,12 @@ namespace Beach
             }
             return c;
         }
+#endif
 
         // ---------------- vòng vàng báo vùng nhặt kho báu ----------------
         public const int TreasureRX = 120, TreasureRY = 68;     // bao quanh cả xác tàu (thân ±66 × ±35)
 
+#if UNITY_EDITOR
         /// Elip vàng nét đứt nằm trên mặt nước quanh rương; frame xoay nét đứt, pulse 0..1 làm sáng/viền sáng phập phồng.
         /// Thuyền đi vào trong elip này là nhặt được kho báu.
         public static PixelCanvas TreasureRing(int frame, int frames, float pulse)
@@ -275,10 +280,12 @@ namespace Beach
             }
             return c;
         }
+#endif
 
         // ---------------- biểu tượng có khối + viền vàng nhấp nháy (rương kho báu) ----------------
         public const int IconFrames = 4;
 
+#if UNITY_EDITOR
         /// Tô khối kiểu vát cạnh: pixel nào phía trên-trái để trống → mặt sáng; phía dưới-phải trống → mặt tối; còn lại tông giữa.
         /// pal: 0 sáng nhất, 1 sáng, 2 giữa, 3 tối. Chỉ đổi những pixel có màu đánh dấu key.
         static void IconBevel(PixelCanvas c, Color32 key, Color32[] pal)
@@ -345,6 +352,7 @@ namespace Beach
             c.Set(sx, sy - 1, C(255, 240, 160, 200)); c.Set(sx, sy + 1, C(255, 240, 160, 200));
             return c;
         }
+#endif
 
     }
 }

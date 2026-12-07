@@ -7,13 +7,13 @@ using Beach.Pixel;
 using Beach.EditorTools;
 
 /// Menu BienDao/Dựng lại (đã chạy)/Xuất hình câu cá: tư thế câu, phao, bong bóng, lấp lánh, mặt cá, gợn chạm, icon cần → PNG
-/// (Assets/Art/Fishing, gom Sprite Atlas) + FishingArtAsset (Assets/Resources/Fishing/FishingArt.asset).
+/// (Assets/Art/Fishing, gom Sprite Atlas) + FishingArtAsset (Assets/Data/Fishing/FishingArt.asset).
 /// Đồng thời đặt "Xem thử thanh kéo" vào scene (chỉ Editor) trên đầu Player.
 static class FishingArtBuilder
 {
     const string Dir = "Assets/Art/Fishing";
     const string LightDir = "Assets/Art/Lights";
-    const string DataDir = "Assets/Resources/Fishing";
+    const string DataDir = "Assets/Data/Fishing";
     static readonly string[] FaceName = { "Down", "Up", "Right", "Left" };
     static readonly string[] PoseName = { "Hold", "Windup", "Pull1", "Pull2", "Lift1", "Lift2" };
 
@@ -81,7 +81,7 @@ static class FishingArtBuilder
         sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/FightArc/FightArcFrame.png");               // khung: lưới pixel + 2 con cá
         sr.sortingOrder = 3000;
         var pv = go.AddComponent<FightArcPreview>();
-        pv.tuning = AssetDatabase.LoadAssetAtPath<FightTuning>("Assets/Resources/Data/FightTuning.asset");
+        pv.tuning = AssetDatabase.LoadAssetAtPath<FightTuning>("Assets/Data/FightTuning.asset");
         var player = Object.FindAnyObjectByType<PlayerController>();
         Vector2 foot = player != null ? BeachLayout.ToMap(player.transform.position) : BeachLayout.PlayerStart;
         go.transform.position = BeachLayout.ToWorld(foot + new Vector2(0, -30 - FishArt.ArcH / 2f));

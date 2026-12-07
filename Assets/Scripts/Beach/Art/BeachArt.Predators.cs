@@ -14,13 +14,11 @@ namespace Beach
     /// </summary>
     public static partial class BeachArt
     {
-        public const int PredKinds = 6;
         public const int PredSwimFrames = 4, PredSurfaceFrames = 2, PredBiteFrames = 2, PredBreachFrames = 4;
         public const int PredSheetSwim = 0, PredSheetSurface = 1, PredSheetBite = 2, PredSheetCarcass = 3, PredSheetBreach = 4;
 
-        /// Chiều dài thân mũi→đuôi (px, cỡ game – không phóng lúc chạy).
         public static int PredLength(int kind) => PredArt.Len[PredArt.K(kind)];
-
+#if UNITY_EDITOR
         /// Bơi dưới nước, thấy cả thân, nhuộm màu nước. frame 0..3 = chu kỳ quẫy đuôi; tilt −1/0/+1 = chúc đầu lên/ngang/xuống màn hình; depth 0 nông → 1 sâu.
         public static PixelCanvas PredSwimCanvas(int kind, int frame, int tilt, float depth) => PredArt.Swim(PredArt.K(kind), frame, tilt, depth);
 
@@ -35,12 +33,10 @@ namespace Beach
 
         /// Orca nhảy vọt, 4 khung: lao lên · bay · chúi mũi · đập nước tung cột bọt.
         public static PixelCanvas PredBreachCanvas(int frame) => PredArt.Breach(frame);
+#endif
 
         /// Pivot (px, x từ trái, y từ TRÊN) = tâm thân tại mặt nước. sheet: 0 bơi, 1 nổi, 2 cắn, 3 xác, 4 nhảy vọt (bỏ qua kind).
         public static Vector2 PredPivot(int kind, int sheet) => PredArt.Pivot(PredArt.K(kind), sheet);
-
-        /// Kích thước canvas (cố định theo loài + sheet).
-        public static Vector2Int PredCanvasSize(int kind, int sheet) => PredArt.Size(PredArt.K(kind), sheet);
 
         /// Điểm trên sống lưng (hoặc giữa bụng nếu là xác) tại t = 0 đuôi … 1 mũi, theo px canvas của sheet bơi/nổi/xác (cùng cỡ, cùng pivot).
         /// Dùng để cắm lao: t ≈ 0.45–0.7 là vùng lưng dày nhất.

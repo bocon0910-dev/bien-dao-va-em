@@ -34,10 +34,13 @@ static class IceIslandFxBuilder
             go.transform.SetParent(map.transform, false);
             fx = go.AddComponent<SnowFx>();
         }
+        // tuyết đã chuyển sang Particle System (menu "Hiệu ứng → Animation Clip + Particle") → không dựng lại lớp ảnh cũ
+        bool particles = fx.GetComponentInChildren<ParticleSystem>(true) != null;
+        if (particles) Debug.Log("[BienDao] Tuyết đã là Particle System – giữ nguyên, chỉ làm phần mảnh băng vỡ.");
         var so = new SerializedObject(fx);
         var layers = so.FindProperty("layers");
-        layers.arraySize = 2;
-        for (int i = 0; i < 2; i++)
+        if (!particles) layers.arraySize = 2;
+        for (int i = 0; i < (particles ? 0 : 2); i++)
         {
             string n = i == 0 ? "SnowFar" : "SnowNear";
             var t = fx.transform.Find(n);

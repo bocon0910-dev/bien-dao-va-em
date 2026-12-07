@@ -12,24 +12,24 @@ namespace Beach
     public static class Achievements
     {
         public const int Tracks = 3, Tiers = 4;
-        public static readonly string[] Names = { "Nhà sưu tầm", "Bậc thầy câu cá", "Thợ săn thủy quái" };
-        public static readonly string[] Units = { "loài", "con", "con" };
-        static readonly int[][] Targets =
+        /// Dữ liệu thành tựu – file Assets/Data/AchievementDatabase.asset, ô Systems/Achievements → Achievement Database.
+        static Beach.Data.AchievementEntry Entry(int track)
         {
-            new[] { 5, 10, 20, 60 },
-            new[] { 20, 50, 200, 1000 },
-            new[] { 10, 20, 50, 100 },
-        };
-        public static readonly int[] Rewards = { 5, 10, 20, 50 };
+            var l = Beach.Data.AchievementDatabase.Load().tracks;
+            return l[Mathf.Clamp(track, 0, l.Count - 1)];
+        }
+        static int At(int[] a, int tier) => a == null || a.Length == 0 ? 0 : a[Mathf.Clamp(tier, 0, a.Length - 1)];
+        public static string Name(int track) => Entry(track).name;
+        public static string Unit(int track) => Entry(track).unit;
         static readonly string[] Roman = { "I", "II", "III", "IV" };
 
         /// Giá trị hiện tại của loại thành tựu.
         public static int Value(int track)
         {
-            switch (track)
+            switch (Entry(track).source)
             {
-                case 0: return Progress.DiscoveredCount;
-                case 1: return Progress.FishCaughtCount;
+                case Beach.Data.AchievementSource.Collection: return Progress.DiscoveredCount;
+                case Beach.Data.AchievementSource.FishCaught: return Progress.FishCaughtCount;
                 default: return Progress.HuntKills;
             }
         }
@@ -37,9 +37,9 @@ namespace Beach
         /// Bậc đang hướng tới (0..3); = Tiers khi đã nhận đủ 4 bậc.
         public static int Tier(int track) => Mathf.Min(Progress.AchClaimed(track), Tiers);
         public static bool Finished(int track) => Tier(track) >= Tiers;
-        public static int Target(int track) => Targets[track][Mathf.Min(Tier(track), Tiers - 1)];
-        public static int Reward(int track) => Rewards[Mathf.Min(Tier(track), Tiers - 1)];
-        public static string Title(int track) => Names[track] + " " + Roman[Mathf.Min(Tier(track), Tiers - 1)];
+        public static int Target(int track) => At(Entry(track).targets, Mathf.Min(Tier(track), Tiers - 1));
+        public static int Reward(int track) => At(Entry(track).rewards, Mathf.Min(Tier(track), Tiers - 1));
+        public static string Title(int track) => Name(track) + " " + Roman[Mathf.Min(Tier(track), Tiers - 1)];
 
         public static bool CanClaim(int track) => !Finished(track) && Value(track) >= Target(track);
 

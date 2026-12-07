@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -33,13 +34,6 @@ namespace Beach
             catch (Exception e) { Debug.LogWarning("[Beach] LoadingArt: " + e.Message); }
             finally { PixelCanvas.PreviewCapture = prev; }
             return l;
-        }
-
-        /// Chữ pixel viền tối (canvas).
-        public static PixelCanvas Text(string s, Color32 col)
-        {
-            var l = Capture(() => PixelFont.MakeSprite(s, col, C(8, 8, 18)));
-            return l.Count > 0 ? l[0] : new PixelCanvas(1, 1);
         }
 
         /// Ảnh con cá lớn thứ i (BigFish) cỡ to + nhãn "Tên · dài".
@@ -284,3 +278,4 @@ namespace Beach
     
     }
 }
+#endif

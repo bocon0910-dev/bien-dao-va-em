@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f8dd42968af4bc695c7c86fb94e2049, type: 3}
+  m_Name: RodDatabase
+  m_EditorClassIdentifier: Assembly-CSharp:Beach.Data:RodDatabase
+  rods:
+  - name: "C\xE0nh c\xE2y"
+    price: 0
+    power: 280
+    luck: 0
+    zone: "N\u01B0\u1EDBc n\xF4ng"
+    grip:
+      serializedVersion: 2
+      rgba: 4280299590
+    rod:
+      serializedVersion: 2
+      rgba: 4282014852
+    tip:
+      serializedVersion: 2
+      rgba: 4284131990
+    reel:
+      serializedVersion: 2
+      rgba: 4288070870
+  - name: "C\u1EA7n th\u01B0\u1EDDng"
+    price: 1250
+    power: 560
+    luck: 2
+    zone: "Bi\u1EC3n kh\u01A1i"
+    grip:
+      serializedVersion: 2
+      rgba: 4284103720
+    rod:
+      serializedVersion: 2
+      rgba: 4293318340
+    tip:
+      serializedVersion: 2
+      rgba: 4282798316
+    reel:
+      serializedVersion: 2
+      rgba: 4292660936
+  - name: "C\u1EA7n chuy\xEAn nghi\u1EC7p"
+    price: 7450
+    power: 1120
+    luck: 4
+    zone: "Bi\u1EC3n s\xE2u"
+    grip:
+      serializedVersion: 2
+      rgba: 4280819350
+    rod:
+      serializedVersion: 2
+      rgba: 4281082918
+    tip:
+      serializedVersion: 2
+      rgba: 4282137820
+    reel:
+      serializedVersion: 2
+      rgba: 4289371286
+  - name: "C\u1EA7n v\xE0ng"
+    price: 12750
+    power: 2240
+    luck: 6
+    zone: "V\u1EF1c th\u1EB3m"
+    grip:
+      serializedVersion: 2
+      rgba: 4286064730
+    rod:
+      serializedVersion: 2
+      rgba: 4282825964
+    tip:
+      serializedVersion: 2
+      rgba: 4289393919
+    reel:
+      serializedVersion: 2
+      rgba: 4286112511
+  - name: "C\u1EA7n G\u1ED7 Th\xF4ng"
+    price: 14400
+    power: 4480
+    luck: 7
+    zone: "H\u1ED3 b\u0103ng"
+    grip:
+      serializedVersion: 2
+      rgba: 4280035920
+    rod:
+      serializedVersion: 2
+      rgba: 4281619100
+    tip:
+      serializedVersion: 2
+      rgba: 4284525152
+    reel:
+      serializedVersion: 2
+      rgba: 4282807978
+  - name: "C\u1EA7n Tuy\u1EBFt"
+    price: 18800
+    power: 8960
+    luck: 8
+    zone: "V\u1ECBnh B\u0103ng"
+    grip:
+      serializedVersion: 2
+      rgba: 4287780926
+    rod:
+      serializedVersion: 2
+      rgba: 4293182120
+    tip:
+      serializedVersion: 2
+      rgba: 4293700206
+    reel:
+      serializedVersion: 2
+      rgba: 4294964460
+  - name: "C\u1EA7n B\u0103ng Gi\xE1"
+    price: 26500
+    power: 17920
+    luck: 9
+    zone: "Bi\u1EC3n Tuy\u1EBFt"
+    grip:
+      serializedVersion: 2
+      rgba: 4287387172
+    rod:
+      serializedVersion: 2
+      rgba: 4294364792
+    tip:
+      serializedVersion: 2
+      rgba: 4293969990
+    reel:
+      serializedVersion: 2
+      rgba: 4293967460
+  - name: "C\u1EA7n Truy\u1EC1n Thuy\u1EBFt"
+    price: 38000
+    power: 35840
+    luck: 10
+    zone: "V\u1EF1c Gi\xE1"
+    grip:
+      serializedVersion: 2
+      rgba: 4283181104
+    rod:
+      serializedVersion: 2
+      rgba: 4288441960
+    tip:
+      serializedVersion: 2
+      rgba: 4292018040
+    reel:
+      serializedVersion: 2
+      rgba: 4284139760
+  bags:
+  - name: "Balo v\u1EA3i"
+    price: 0
+    capacity: 10
+  - name: Balo da
+    price: 250
+    capacity: 15
+  - name: "Balo leo n\xFAi"
+    price: 1300
+    capacity: 20
+  - name: "Balo th\xE1m hi\u1EC3m"
+    price: 2900
+    capacity: 30

@@ -6,16 +6,16 @@ using Beach.EditorTools;
 
 /// Menu BienDao/Dựng lại (đã chạy)/Xuất hình thuyền:
 ///  - Tàu máy (1 thuyền máy · 2 tàu cá lớn · 3 tàu phá băng): mỗi loại 1 tấm atlas PNG (Assets/Art/Boats/Ships/ShipN.png,
-///    nhiều sprite = các lát theo độ sâu, 8 hướng) + ShipArtAsset (Assets/Resources/Boats/ShipN.asset). Game tải khi cần.
+///    nhiều sprite = các lát theo độ sâu, 8 hướng) + ShipArtAsset (Assets/Data/Boats/ShipN.asset). Game tải khi cần.
 ///  - Thuyền chèo, người ngồi, khói, bọt, cầu ván, khuôn đèn: PNG lẻ trong Assets/Art/Boats/Parts (gom Sprite Atlas)
-///    + BoatArtAsset (Assets/Resources/Boats/BoatArt.asset).
+///    + BoatArtAsset (Assets/Data/Boats/BoatArt.asset).
 /// Muốn đổi dáng tàu: sửa thông số mô hình trong code vẽ (BeachArt.Ships) rồi bấm xuất lại – không sửa tay từng lát.
 static class BoatArtBuilder
 {
     const string ShipDir = "Assets/Art/Boats/Ships";
     const string PartDir = "Assets/Art/Boats/Parts";
     const string LightDir = "Assets/Art/Lights";
-    const string DataDir = "Assets/Resources/Boats";
+    const string DataDir = "Assets/Data/Boats";
 
     [MenuItem("BienDao/Dựng lại (đã chạy)/Xuất hình thuyền")]
     static void Build()
@@ -43,7 +43,7 @@ static class BoatArtBuilder
             SaveParts();
             ArtBaker.EnsureAtlas(PartDir + "/BoatParts.spriteatlas", PartDir);
             AssetDatabase.SaveAssets();
-            Debug.Log("[BienDao] Đã xuất hình thuyền: Assets/Art/Boats + Assets/Resources/Boats.");
+            Debug.Log("[BienDao] Đã xuất hình thuyền: Assets/Art/Boats + Assets/Data/Boats.");
         }
         finally
         {

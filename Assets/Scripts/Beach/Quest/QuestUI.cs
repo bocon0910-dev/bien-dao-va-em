@@ -70,7 +70,7 @@ namespace Beach.UI
             Talk(d.speaker, d.lines, d.portraitId);
         }
 
-        /// Mở hộp thoại với NPC có chân dung trong PortraitAsset (Assets/Resources/UI/Portraits.asset), vd. "khai", "captain".
+        /// Mở hộp thoại với NPC có chân dung trong PortraitAsset (Assets/Data/UI/Portraits.asset), vd. "khai", "captain".
         public static void Talk(string who, string[] text, string portraitId)
         {
             var q = instance;
@@ -198,7 +198,7 @@ namespace Beach.UI
         Sprite FaceSprite(bool talking)
         {
             var sp = PortraitAsset.Get(FaceId, talking);
-            if (sp == null) AssetLink.Missing("Resources/UI/Portraits.asset → chân dung \"" + FaceId + "\" (" + (talking ? "đang nói" : "thường") + ")");
+            if (sp == null) AssetLink.Missing("Data/UI/Portraits.asset → chân dung \"" + FaceId + "\" (" + (talking ? "đang nói" : "thường") + ")");
             return sp;
         }
 

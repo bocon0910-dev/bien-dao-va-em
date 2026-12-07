@@ -18,7 +18,7 @@ namespace Beach.Fishing
         [Tooltip("Khuôn đèn phao (đỏ) và đèn rọi khi khoe cá.")] public Sprite bobberLightCookie, showLightCookie;
 
         static readonly AssetLink.Slot<FishingController, FishingArtAsset> slot = new AssetLink.Slot<FishingController, FishingArtAsset>(
-            o => o.FishingArt, "Systems/Fishing → Fishing Art", AssetLink.EditorFile<FishingArtAsset>("Assets/Resources/Fishing/FishingArt.asset"));
+            o => o.FishingArt, "Systems/Fishing → Fishing Art", AssetLink.EditorFile<FishingArtAsset>("Assets/Data/Fishing/FishingArt.asset"));
         /// File đang gán ở Systems/Fishing → Fishing Art (null = ô trống, đã báo lỗi).
         public static FishingArtAsset Get => slot.Value;
 

@@ -20,8 +20,6 @@ namespace Beach.Pixel
         static int sx, sy, shelfH, packed, usedPx;
 
         public static bool Active { get; private set; }
-        public static int PageCount => pages.Count;
-
         public static void Begin()
         {
             // Play lại trong editor (không reload domain): bỏ các tấm của lần chơi trước

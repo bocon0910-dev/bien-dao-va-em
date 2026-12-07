@@ -337,6 +337,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cd44734be9b2ad409cf25ee54158b1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Beach.UI.ShopUI
+  economyData: {fileID: 11400000, guid: 613bd00b038533a4493da92811ccc984, type: 2}
 --- !u!1 &2635122776200927995
 GameObject:
   m_ObjectHideFlags: 0
@@ -909,6 +910,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b5e4f1d56d16254e8b8b6116699d365, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Beach.UI.AchievementUI
+  achievementData: {fileID: 11400000, guid: edbf677f2a8a92246a7d789d74b111e8, type: 2}
 --- !u!1 &6554968856850153952
 GameObject:
   m_ObjectHideFlags: 0
@@ -1069,6 +1071,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   predatorCommon: {fileID: 11400000, guid: d86d03cf69c0aae4bbc903683a973353, type: 2}
+  predatorData: {fileID: 11400000, guid: 85ec294cc291ad340b3e64376d4a2e78, type: 2}
   huntedSpecies:
   - {fileID: 11400000, guid: c375a788fdedafc4cbeccbdd31a385fc, type: 2}
   - {fileID: 11400000, guid: df51fecc6057f4f4983fc34ac10bd779, type: 2}
@@ -1268,6 +1271,20 @@ MonoBehaviour:
   rodDatabase: {fileID: 11400000, guid: f57cdecf66c56104dbacee3ca26184da, type: 2}
   fightTuning: {fileID: 11400000, guid: eb0dc2011f8e1eb439f91b5abbb15422, type: 2}
   fishingArt: {fileID: 11400000, guid: 2d5871c71ffffa7458d4f9260d79acf9, type: 2}
+  lineStyle:
+    lineColor:
+      serializedVersion: 2
+      rgba: 3539660004
+    sagCasting: 2
+    sagWaiting: 5
+    bendBite: 2.5
+    shakeBite: 1.2
+    shakeBiteHz: 34
+    bendFight: 3
+    bendFightHard: 4
+    shakeFight: 0.6
+    shakeFightHz: 40
+    bendFlying: 4
   starterEpic: {fileID: 11400000, guid: 32170c6a3d0d2474184c953fdce9dd52, type: 2}
   starterEpicCm: 110
   starterLegend: {fileID: 11400000, guid: 4b58c7c988766144abd226939dee54bb, type: 2}

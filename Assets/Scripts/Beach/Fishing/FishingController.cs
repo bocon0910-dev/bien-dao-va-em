@@ -65,7 +65,7 @@ namespace Beach.Fishing
         [SerializeField] int starterLegendCm = 36;
 
         [Header("Bộ hình câu cá")]
-        [Tooltip("Object World/FishingRig (menu BienDao/Đưa vào scene/Bộ câu cá). Để trống hoặc thiếu ô thì code tự dựng cả bộ như cũ.")]
+        [Tooltip("Object World/FishingRig (menu BienDao/Đưa vào scene/Bộ câu cá). Bắt buộc đủ ô – thiếu thì báo lỗi và tắt câu cá.")]
         [SerializeField] FishingRig rig;
         [Tooltip("Material thanh kéo cá (Assets/Art/FightArc/FightArc.mat): mọi màu, bán kính, độ dày nằm trên Material này – chỉnh lúc Play thấy ngay.")]
         [SerializeField] Material fightArcMaterial;
@@ -117,7 +117,6 @@ namespace Beach.Fishing
         Texture2D lineTex;
         SpriteRenderer arcSr;
         MaterialPropertyBlock arcProps;     // trạng thái từng khung gửi cho shader thanh kéo (Material dùng chung không bị sửa)
-        readonly Dictionary<string, Sprite> textCache = new Dictionary<string, Sprite>();
 
         State state = State.Idle;
         float stateTime;
@@ -162,38 +161,48 @@ namespace Beach.Fishing
             instance = this;
             Busy = false;
 
-            // hình đã xuất PNG (BienDao/Dựng lại (đã chạy)/Xuất hình câu cá); chưa xuất thì tạm vẽ bằng code
+            // hình đã xuất PNG (BienDao/Dựng lại (đã chạy)/Xuất hình câu cá) – thiếu thì báo lỗi, tắt câu cá (không vẽ thay bằng code)
             var art = FishingArtAsset.Get;
-            poses = FishingArtAsset.LoadPoses();
-            badgeA = art != null ? art.rodBadge : FishArt.RodBadge(false);
-            badgeB = art != null ? art.rodBadgeGlow : FishArt.RodBadge(true);
-            dots = art != null ? art.bubbleDots : new[] { FishArt.BubbleDots(1), FishArt.BubbleDots(2), FishArt.BubbleDots(3) };
-            alertA = art != null ? art.alert : FishArt.BubbleAlert(false);
-            alertB = art != null ? art.alertFlash : FishArt.BubbleAlert(true);
-            sparkleFrames = art != null ? art.sparkle : FishArt.Sparkle();
+            poses = art != null ? FishingArtAsset.LoadPoses() : null;
+            if (art == null || poses == null)
+            {
+                Debug.LogError("[BienDao] Systems/Fishing → Fishing Art trống hoặc thiếu 24 hình tư thế: tắt câu cá. Chạy menu BienDao/Dựng lại (đã chạy)/Xuất hình câu cá.", this);
+                enabled = false; return;
+            }
+            // bộ object hình phải có sẵn trong scene (menu BienDao/Đưa vào scene/Bộ câu cá: World/FishingRig + Main Camera/FishingHud)
+            if (rig == null || !rig.IsComplete(SparkleCount, TapCount))
+            {
+                Debug.LogError("[BienDao] Systems/Fishing → Rig trống hoặc FishingRig còn ô trống: tắt câu cá. Chạy menu BienDao/Đưa vào scene/Bộ câu cá trong scene này.", this);
+                enabled = false; return;
+            }
+            badgeA = art.rodBadge;
+            badgeB = art.rodBadgeGlow;
+            dots = art.bubbleDots;
+            alertA = art.alert;
+            alertB = art.alertFlash;
+            sparkleFrames = art.sparkle;
+            AdoptRig();
 
-            // bộ object hình: có FishingRig trong scene (menu BienDao/Đưa vào scene/Bộ câu cá) thì dùng, không thì tự dựng như cũ
-            bool useRig = rig != null && rig.IsComplete(SparkleCount, TapCount);
-            if (useRig) AdoptRig(); else FallbackRig();
+            bobber.sprite = art.bobber;
+            bobberGlow.sprite = art.bobberGlow;
 
-            Sprite bobGlowSprite;
-            if (art != null) { bobber.sprite = art.bobber; bobGlowSprite = art.bobberGlow; }
-            else bobber.sprite = BeachArt.Bobber(out bobGlowSprite);
-            bobberGlow.sprite = bobGlowSprite;
+            moodAngry = art.moodAngry;
+            moodSleep = art.moodSleep;
 
-            moodAngry = art != null ? art.moodAngry : FishArt.MoodAngry();
-            moodSleep = art != null ? art.moodSleep : FishArt.MoodSleep();
-
-            ui = CatchCardView.Instance;                       // thẻ cá + nhắc + chữ nổi trên Canvas (menu 11); null = vẽ bằng code như cũ
-            if (ui == null) hint.sprite = UiKit.TipSprite(new[] { "Chạm hoặc giữ để kéo!" }, C(255, 226, 120));     // ô nền tối: đọc rõ trên cát / nước
-            tapFrames = art != null ? art.tapRipple : FishArt.TapRipple();
+            ui = CatchCardView.Instance;                       // thẻ cá + nhắc + chữ nổi trên Canvas (UI.prefab → CatchCardView)
+            if (ui == null || ui.floatTip == null)
+            {
+                Debug.LogError("[Câu cá] Thiếu CatchCardView (hoặc ô Float Tip) trong UI.prefab – không hiện được thẻ cá / chữ nổi. Bộ câu bị tắt.");
+                enabled = false; return;
+            }
+            tapFrames = art.tapRipple;
             tapAge = new float[taps.Length];
             for (int i = 0; i < tapAge.Length; i++) tapAge[i] = 99f;
             sparkleAge = new float[sparkles.Length];
             for (int i = 0; i < sparkleAge.Length; i++) sparkleAge[i] = 99f;
 
-            SetLight(bobberLight, art != null ? art.bobberLightCookie : null, 10, new Color(1f, 0.3f, 0.3f));
-            SetLight(showLight, art != null ? art.showLightCookie : null, 34, new Color(1f, 0.94f, 0.82f));
+            SetLight(bobberLight, art.bobberLightCookie, new Color(1f, 0.3f, 0.3f));
+            SetLight(showLight, art.showLightCookie, new Color(1f, 0.94f, 0.82f));
         }
 
         /// Dùng object có sẵn trong scene; chỉ đặt lại vật liệu / lớp vẽ cho y hệt bản dựng bằng code.
@@ -252,65 +261,13 @@ namespace Beach.Fishing
             return sr;
         }
 
-        void SetLight(Light2D l, Sprite cookie, int fallbackRadius, Color c)
+        void SetLight(Light2D l, Sprite cookie, Color c)
         {
-            if (cookie == null && l.lightCookieSprite == null) cookie = BeachArt.LightCookie(fallbackRadius);   // fallback: chưa xuất PNG
+            if (cookie == null && l.lightCookieSprite == null) Debug.LogError("[BienDao] Systems/Fishing → Fishing Art thiếu khuôn đèn (bobberLightCookie / showLightCookie): đèn phao / đèn khoe cá sẽ không có vầng sáng.", this);
             if (cookie != null) l.lightType = Light2D.LightType.Sprite;
             if (cookie != null) l.lightCookieSprite = cookie;
             l.color = c;
             l.intensity = 0f;   // không tắt component để Light2D giữ mesh đã dựng
-        }
-
-        /// FALLBACK: scene chưa có FishingRig (chưa chạy menu, hoặc Đảo Băng xoá World) – dựng cả bộ bằng code như bản cũ.
-        void FallbackRig()
-        {
-            badge = MakeSr("RodBadge", unlit, OrderUI);
-            bubble = MakeSr("Bubble", unlit, OrderUI + 1);
-            floatText = MakeSr("FloatText", unlit, OrderUI + 2);
-
-            bobber = MakeSr("Bobber", lit, BeachLayout.OrderBobber);
-            bobberGlow = MakeSr("BobberGlow", unlit, BeachLayout.OrderBobber + 1);
-            fishShadow = MakeSr("FishShadow", lit, BeachLayout.OrderBobber - 1);
-
-            fish = MakeSr("CaughtFish", lit, 0);
-            fishGlow = MakeSr("CaughtFishGlow", unlit, 0);
-
-            lineTex = PixelCanvas.NewTexture(LineTexSize, LineTexSize);
-            line = MakeSr("RodAndLine", lit, 0);
-            line.sprite = PixelCanvas.MakeSprite(lineTex, LineTexSize / 2f, LineTexSize / 2f);
-
-            arcSr = MakeSr("FightArc", unlit, OrderUI);
-            SetupArc();
-            mood = MakeSr("FightMood", unlit, OrderUI);
-
-            hint = MakeSr("TapHint", unlit, 3150, cam.transform);
-            taps = new SpriteRenderer[TapCount];
-            for (int i = 0; i < taps.Length; i++) taps[i] = MakeSr("TapRipple", unlit, 3160, cam.transform);
-            card = MakeSr("CatchCard", unlit, 3200, cam.transform);
-
-            sparkles = new SpriteRenderer[SparkleCount];
-            for (int i = 0; i < sparkles.Length; i++) sparkles[i] = MakeSr("Sparkle", unlit, 0);
-
-            bobberLight = MakeLight("BobberLight");
-            showLight = MakeLight("CatchSpotlight");
-        }
-
-        SpriteRenderer MakeSr(string n, Material m, int order, Transform parent = null)
-        {
-            var go = new GameObject(n);
-            go.transform.SetParent(parent != null ? parent : transform, false);
-            var sr = go.AddComponent<SpriteRenderer>();
-            sr.sharedMaterial = m;
-            sr.sortingOrder = order;
-            sr.enabled = false;
-            return sr;
-        }
-
-        Light2D MakeLight(string n)
-        {
-            var go = new GameObject(n);
-            go.transform.SetParent(transform, false);
-            return go.AddComponent<Light2D>();      // cookie / màu / cường độ đặt trong SetLight
         }
 
         // =====================================================================
@@ -854,16 +811,7 @@ namespace Beach.Fishing
                 AlbumUI.MarkNew();
                 ShowFloat("Loài mới! Đã ghi vào album", C(255, 220, 110), player.MapPos + new Vector2(0, -34));
             }
-            if (ui != null) ui.ShowCard(current);
-            else
-            {
-                if (card.sprite != null)
-                {
-                    Destroy(card.sprite.texture);
-                    Destroy(card.sprite);
-                }
-                card.sprite = FishArt.CatchCard(current);
-            }
+            ui.ShowCard(current);
             GameAudio.Play(current.Species.Rarity >= Rarity.Rare ? Sfx.CatchRare : Sfx.Catch);
             if (current.Species.Rarity >= Rarity.Epic) Progress.ResetPity();         // câu ĐƯỢC cá lớn: bộ đếm bảo đảm về 0
             sparkleTimer = 0;
@@ -1448,19 +1396,9 @@ namespace Beach.Fishing
         {
             floatPos = p + new Vector2(0, -27);
             floatAge = 0;
-            if (ui != null && ui.floatTip != null)
-            {
-                ui.floatTip.hold = 1f; ui.floatTip.fade = 0.4f;
-                ui.floatTip.Show(text, col, 1f);
-                ui.PlaceTip(ui.floatTip, UiKit.MapToScreenPx(cam, floatPos));
-                return;
-            }
-            if (!textCache.TryGetValue(text, out var s))
-            {
-                s = UiKit.TipSprite(new[] { text }, col);      // ô nền tối: đọc rõ trên cát / nước
-                textCache[text] = s;
-            }
-            floatText.sprite = s;
+            ui.floatTip.hold = 1f; ui.floatTip.fade = 0.4f;
+            ui.floatTip.Show(text, col, 1f);
+            ui.PlaceTip(ui.floatTip, UiKit.MapToScreenPx(cam, floatPos));
         }
     }
 }

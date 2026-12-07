@@ -21,7 +21,7 @@ static class AquariumBuilder
 {
     const string Dir = "Assets/Art/Aquarium";
     const string AnimDir = "Assets/Art/Aquarium/Anim";
-    const string AssetPath = "Assets/Resources/Aquarium/AquariumArt.asset";
+    const string AssetPath = "Assets/Data/Aquarium/AquariumArt.asset";
     const string Menu = "BienDao/Dựng lại (đã chạy)/Giao diện/10. Thủy cung";
 
     // thứ tự vẽ các lớp căn phòng (khớp hằng số trong AquariumRoom / AquariumUI)
@@ -175,7 +175,7 @@ static class AquariumBuilder
 
     static AquariumArtAsset LoadOrCreateAsset()
     {
-        EnsureFolder("Assets/Resources/Aquarium");
+        EnsureFolder("Assets/Data/Aquarium");
         var a = AssetDatabase.LoadAssetAtPath<AquariumArtAsset>(AssetPath);
         if (a == null)
         {

@@ -7,18 +7,18 @@ using Beach;
 
 /// <summary>
 /// Menu BienDao/Đưa vào scene/Âm thanh (thư viện + prefab):
-///  1. Assets/Resources/Audio/AudioLibrary.asset – điền các mục CÒN THIẾU từ bảng mặc định bên dưới
+///  1. Assets/Data/Audio/AudioLibrary.asset – điền các mục CÒN THIẾU từ bảng mặc định bên dưới
 ///     (độ to từng file đã đo bằng K-weighting; giá trị này chỉ dùng lúc tạo, về sau chỉnh trong Inspector).
 ///  2. Prefab Assets/Prefabs/Audio/GameAudio (gắn thư viện) và gán vào BeachGame → Âm thanh.
 /// AN TOÀN KHI CHẠY LẠI: mục / ô đã có thì giữ nguyên chỉnh tay; chỉ thêm Sfx mới (khi code thêm giá trị vào enum Sfx).
 /// </summary>
 static class AudioLibraryBuilder
 {
-    const string LibPath = "Assets/Resources/Audio/AudioLibrary.asset";
+    const string LibPath = "Assets/Data/Audio/AudioLibrary.asset";
     const string PrefabDir = "Assets/Prefabs/Audio";
     const string PrefabPath = PrefabDir + "/GameAudio.prefab";
-    const string Sfx = "Assets/Resources/Audio/Sfx/";
-    const string Music = "Assets/Resources/Audio/Music/";
+    const string Sfx = "Assets/Data/Audio/Sfx/";
+    const string Music = "Assets/Data/Audio/Music/";
 
     // ---------- giá trị khởi tạo (đo độ to từng file → mục tiêu theo nhóm) ----------
     static readonly Dictionary<string, float> Gain = new Dictionary<string, float>

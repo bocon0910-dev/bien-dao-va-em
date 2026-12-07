@@ -65,7 +65,7 @@ namespace Beach
         /// Đổi số mét (hiển thị) ra px trên bản đồ.
         public static float Px(float meters) => meters * PxPerMeter;
         // Hình thang CHỈNH TRONG SCENE: object World/Sea/SeaArea (kéo tay cầm trong Scene view). Số dưới đây chỉ là giá trị
-        // trước khi SeaArea nạp vào (SeaArea.Awake gọi ApplySea). Mép xa từng vùng: file Resources/Data/SeaZones_*.asset.
+        // trước khi SeaArea nạp vào (SeaArea.Awake gọi ApplySea). Mép xa từng vùng: file Data/SeaZones_*.asset.
         public static int SeaCX { get; private set; } = 128;          // trục giữa của hình thang
         public static int SeaBotY { get; private set; } = 200;        // đáy hình thang (sát đảo)
         public static int PortY { get; private set; } = 102;          // mốc 0 m = chỗ neo thuyền ở bến nhỏ (khoảng cách tính từ đây)

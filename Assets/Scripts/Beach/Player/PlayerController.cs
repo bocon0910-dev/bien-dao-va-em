@@ -28,6 +28,8 @@ namespace Beach
         [Tooltip("Prefab một dấu chân (pool tạo khi vào game).")]
         [SerializeField] SpriteRenderer footprintPrefab;
         [SerializeField] int footprintCount = 48;
+        [Tooltip("Object rỗng 'Footprints' đặt sẵn trong scene – chứa các dấu chân (Instantiate từ prefab vào đây).")]
+        [SerializeField] Transform footprintHolder;
 
         static readonly int HashMoving = Animator.StringToHash("Moving"), HashFaceX = Animator.StringToHash("FaceX"),
                             HashFaceY = Animator.StringToHash("FaceY"), HashWalkRate = Animator.StringToHash("WalkRate");
@@ -116,10 +118,12 @@ namespace Beach
         public void Init(Vector2 start)
         {
             pos = start;
-            prints = new SpriteRenderer[footprintPrefab != null ? footprintCount : 0];
+            if (footprintPrefab != null && footprintHolder == null)
+                Debug.LogError("[BienDao] PlayerController → Footprint Holder trống (kéo object 'Footprints' trong scene vào ô đó) – tắt dấu chân.");
+            prints = new SpriteRenderer[footprintPrefab != null && footprintHolder != null ? footprintCount : 0];
             printAge = new float[prints.Length];
             printPos = new Vector2[prints.Length];
-            var holder = new GameObject("Footprints").transform;
+            var holder = footprintHolder;
             for (int i = 0; i < prints.Length; i++)
             {
                 prints[i] = Instantiate(footprintPrefab, holder);

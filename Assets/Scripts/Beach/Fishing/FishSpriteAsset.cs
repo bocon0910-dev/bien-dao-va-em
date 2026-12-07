@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Beach.Fishing
 {
-    /// BỘ HÌNH CÁ KIỂU CŨ (Assets/Resources/Fishing/FishSprites.asset: mỗi loài một tấm PNG 3 cỡ, ghép theo số thứ tự).
+    /// BỘ HÌNH CÁ KIỂU CŨ (Assets/Data/Fishing/FishSprites.asset: mỗi loài một tấm PNG 3 cỡ, ghép theo số thứ tự).
     /// Game KHÔNG còn đọc file này – hình cá nằm trong từng file loài (FishSpeciesAsset → Hình).
     /// Chỉ giữ để menu BienDao/Dữ liệu/Tách bảng cá thành mỗi loài một file đọc lại hình cũ. Chạy menu đó xong thì xoá cả file này lẫn FishSprites.asset.
     public class FishSpriteAsset : ScriptableObject

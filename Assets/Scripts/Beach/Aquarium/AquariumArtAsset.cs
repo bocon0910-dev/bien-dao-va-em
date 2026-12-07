@@ -53,7 +53,7 @@ namespace Beach
         }
 
         static readonly AssetLink.Slot<AquariumSite, AquariumArtAsset> slot = new AssetLink.Slot<AquariumSite, AquariumArtAsset>(
-            o => o.ArtAsset, "Systems/AquariumSite → Aquarium Art", AssetLink.EditorFile<AquariumArtAsset>("Assets/Resources/Aquarium/AquariumArt.asset"));
+            o => o.ArtAsset, "Systems/AquariumSite → Aquarium Art", AssetLink.EditorFile<AquariumArtAsset>("Assets/Data/Aquarium/AquariumArt.asset"));
         /// File đang gán ở Systems/AquariumSite → Aquarium Art (null = ô trống, đã báo lỗi).
         public static AquariumArtAsset Instance => slot.Value;
 

@@ -9,12 +9,12 @@ using Beach.UI;
 using Beach.EditorTools;
 using static Beach.Pixel.Pal;
 
-/// Menu BienDao/Dựng lại (đã chạy)/Giao diện/9. Màn loading: xuất toàn bộ hình màn loading ra PNG (Assets/Art/UI/Loading + LoadingArt.asset trong Resources)
+/// Menu BienDao/Dựng lại (đã chạy)/Giao diện/9. Màn loading: xuất toàn bộ hình màn loading ra PNG (Assets/Art/UI/Loading + LoadingArt.asset trong Assets/Data/UI)
 /// và dựng Canvas riêng "LoadingCanvas" (gốc scene) với LoadingView. LoadingScreen (logic) tìm LoadingView và điều khiển.
 static class UiLoadingBuilder
 {
     const string ArtDir = "Assets/Art/UI/Loading";
-    const string AssetPath = "Assets/Resources/UI/LoadingArt.asset";
+    const string AssetPath = "Assets/Data/UI/LoadingArt.asset";
 
     // toạ độ tính từ TÂM màn hình, y hướng xuống (như LoadingScreen.Layout cũ)
     const float SceneY = -8f;
@@ -83,8 +83,8 @@ static class UiLoadingBuilder
             var asset = AssetDatabase.LoadAssetAtPath<LoadingArtAsset>(AssetPath);
             if (asset == null)
             {
-                if (!AssetDatabase.IsValidFolder("Assets/Resources")) AssetDatabase.CreateFolder("Assets", "Resources");
-                if (!AssetDatabase.IsValidFolder("Assets/Resources/UI")) AssetDatabase.CreateFolder("Assets/Resources", "UI");
+                if (!AssetDatabase.IsValidFolder("Assets/Data")) AssetDatabase.CreateFolder("Assets", "Data");
+                if (!AssetDatabase.IsValidFolder("Assets/Data/UI")) AssetDatabase.CreateFolder("Assets/Data", "UI");
                 asset = ScriptableObject.CreateInstance<LoadingArtAsset>();
                 AssetDatabase.CreateAsset(asset, AssetPath);
             }

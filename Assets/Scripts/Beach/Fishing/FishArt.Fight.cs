@@ -52,6 +52,10 @@ namespace Beach.Fishing
             sr.SetPropertyBlock(mpb);
         }
 
+#if UNITY_EDITOR
+#if UNITY_EDITOR
+        // Phần vẽ bằng code dưới đây CHỈ dùng trong Editor (menu BienDao/Dựng lại (đã chạy)/Xuất hình câu cá → PNG);
+        // game chạy đọc PNG qua FishingArtAsset (tapRipple / moodAngry / moodSleep).
         /// Vòng sáng nở ra ở chỗ ngón tay chạm (3 khung, unlit).
         public static Sprite[] TapRipple()
         {
@@ -172,5 +176,7 @@ namespace Beach.Fishing
             }
             return fr;
         }
+#endif
+#endif
     }
 }

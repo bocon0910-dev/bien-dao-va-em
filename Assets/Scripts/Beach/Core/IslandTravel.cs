@@ -6,7 +6,7 @@ namespace Beach
 {
     /// <summary>
     /// Chạy hiệu ứng chuyển đảo: tối màn hình → lưu đảo mới → nạp scene của đảo đó.
-    /// Do Islands.TravelTo tạo lúc chạy (vật tạm "IslandTravel"), tự mất khi cảnh nạp lại – không đặt vào scene.
+    /// Đặt sẵn trong scene (Systems/IslandTravel – menu BienDao/Đưa vào scene/Đặt IslandTravel vào scene); mất khi cảnh nạp lại rồi cảnh mới có bản của nó.
     /// </summary>
     public class IslandTravel : MonoBehaviour
     {
@@ -14,6 +14,10 @@ namespace Beach
         public float fadeTime = 0.7f;
         [Tooltip("Chờ bao lâu (giây) rồi mới nạp lại cảnh – nên lớn hơn fadeTime một chút.")]
         public float loadDelay = 0.8f;
+
+        public static IslandTravel Instance { get; private set; }
+        void Awake() => Instance = this;
+        void OnDestroy() { if (Instance == this) Instance = null; }
 
         public void Begin(IslandId target) => StartCoroutine(Run(target));
 

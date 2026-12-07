@@ -7,12 +7,15 @@ namespace Beach
     /// Pixel art cho phần ra khơi: thuyền 8 hướng + mái chèo, nhân vật ngồi, phao đèn, cá heo, đàn cá.
     public static partial class BeachArt
     {
+#if UNITY_EDITOR
         public const int BoatCanvasSize = 46;
+#endif
         public const int BoatFrames = 5;          // 0: gác chèo, 1..4: các nhịp khua chèo
 
         /// Góc (độ, theo màn hình: 0 = phải, 90 = xuống) của hướng thứ i trong 8 hướng.
         public static float BoatAngle(int dir) => dir * 45f;
 
+#if UNITY_EDITOR
         /// boats[dir, frame] – thân thuyền vẽ lại theo từng góc nên giữ nét pixel.
         public static Sprite[,] Boats()
         {
@@ -22,6 +25,7 @@ namespace Beach
                     r[d, f] = BoatCanvas(BoatAngle(d) * Mathf.Deg2Rad, f).ToSprite(BoatCanvasSize / 2f, BoatCanvasSize / 2f);
             return r;
         }
+#endif
 
         // nửa bề ngang thân thuyền tại toạ độ dọc lx (âm: đuôi, dương: mũi)
         static float HullHalf(float lx)
@@ -32,6 +36,7 @@ namespace Beach
             return 7f;
         }
 
+#if UNITY_EDITOR
         public static PixelCanvas BoatCanvas(float ang, int frame)
         {
             int S = BoatCanvasSize;
@@ -116,6 +121,7 @@ namespace Beach
             c.Outline(C(20, 14, 18));
             return c;
         }
+#endif
 
         /// Đầu mái chèo (toạ độ tương đối tâm thuyền, map px) ở nhịp quạt nước – để tạo bọt.
         public static Vector2 OarTip(float ang, int side)
@@ -127,6 +133,7 @@ namespace Beach
             return new Vector2(b.x * ca - b.y * sa, b.x * sa + b.y * ca);
         }
 
+#if UNITY_EDITOR
         /// Nhân vật ngồi trên thuyền (chỉ phần từ thắt lưng trở lên), theo 4 hướng nhìn.
         public static Sprite[] SeatedCharacter()
         {
@@ -222,47 +229,7 @@ namespace Beach
             lamp = g.ToSprite(6.5f, 20);
             return c.ToSprite(6.5f, 20);
         }
+#endif
 
-        /// Cá heo nhảy: 3 khung (vọt lên, giữa không trung, cắm xuống), hướng sang phải.
-        public static Sprite[] Dolphin()
-        {
-            var r = new Sprite[3];
-            Color32 back = C(96, 116, 146), belly = C(196, 208, 222), fin = C(76, 94, 122);
-            for (int f = 0; f < 3; f++)
-            {
-                var c = new PixelCanvas(30, 22);
-                float tilt = (1 - f) * 0.45f;    // >0: chúi lên
-                float ca = Mathf.Cos(tilt), sa = Mathf.Sin(tilt);
-                for (int y = 0; y < 22; y++)
-                    for (int x = 0; x < 30; x++)
-                    {
-                        float dx = x + 0.5f - 15f, dy = y + 0.5f - 11f;
-                        float lx = dx * ca + dy * sa, ly = -dx * sa + dy * ca;    // toạ độ dọc thân (lx: phải là mũi)
-                        float half = lx > 9 ? Mathf.Max(0, 3.2f - (lx - 9) * 0.9f) : lx < -8 ? Mathf.Max(0, 3.4f - (-8 - lx) * 0.6f) : 3.6f;
-                        bool bodyPx = Mathf.Abs(lx) < 13f && ly > -half && ly < half * 0.9f;
-                        bool tail = lx < -11f && lx > -15f && Mathf.Abs(ly) < (-11f - lx) * 1.2f;
-                        bool dorsal = lx > -3f && lx < 2f && ly < -half && ly > -half - (2f - Mathf.Abs(lx + 0.5f) * 0.6f) * 1.6f;
-                        if (bodyPx) c.Set(x, y, ly > 0.8f ? belly : back);
-                        else if (tail || dorsal) c.Set(x, y, fin);
-                    }
-                // mắt
-                float ex = 9.5f, ey = -0.8f;
-                c.Set(Mathf.FloorToInt(15f + ex * ca - ey * sa), Mathf.FloorToInt(11f + ex * sa + ey * ca), C(20, 20, 30));
-                c.Outline(C(18, 22, 34));
-                r[f] = c.ToSprite(15, 11);
-            }
-            return r;
-        }
-
-        /// Đốm sáng nhỏ cho đàn cá phát quang (unlit).
-        public static Sprite GlowFish()
-        {
-            var c = new PixelCanvas(4, 3);
-            c.Rect(1, 1, 2, 1, C(150, 255, 230));
-            c.Set(0, 1, C(90, 230, 220, 160));
-            c.Set(3, 1, C(220, 255, 250));
-            c.Set(1, 0, C(90, 230, 220, 90)); c.Set(1, 2, C(90, 230, 220, 90));
-            return c.ToSprite(2, 1.5f);
-        }
     }
 }

@@ -25,7 +25,7 @@ namespace Beach
         public Plank[] planks;
 
         static readonly AssetLink.Slot<Boat, BoatArtAsset> slot = new AssetLink.Slot<Boat, BoatArtAsset>(
-            o => o.BoatArt, "Systems/Boat → Boat Art", AssetLink.EditorFile<BoatArtAsset>("Assets/Resources/Boats/BoatArt.asset"));
+            o => o.BoatArt, "Systems/Boat → Boat Art", AssetLink.EditorFile<BoatArtAsset>("Assets/Data/Boats/BoatArt.asset"));
         /// File đang gán ở Systems/Boat → Boat Art (null = ô trống, đã báo lỗi).
         public static BoatArtAsset Get => slot.Value;
 

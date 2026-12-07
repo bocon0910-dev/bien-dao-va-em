@@ -6,13 +6,13 @@ using Beach.Data;
 
 /// <summary>
 /// Menu BienDao/Đưa vào scene/Vùng biển (khung lái thuyền) – chạy một lần cho MỖI scene đảo (Beach.unity, Ice.unity):
-///  1. Tạo file vùng biển Assets/Resources/Data/SeaZones_Beach.asset + SeaZones_Ice.asset (nếu chưa có) với số đang dùng.
+///  1. Tạo file vùng biển Assets/Data/SeaZones_Beach.asset + SeaZones_Ice.asset (nếu chưa có) với số đang dùng.
 ///  2. Đặt World/Sea/SeaArea vào scene đang mở (hình thang đúng như cũ), nối vào IslandMap → Sea.
 /// AN TOÀN KHI CHẠY LẠI: file / object đã có thì giữ nguyên chỉnh tay.
 /// </summary>
 static class SeaAreaSceneBuilder
 {
-    const string Dir = "Assets/Resources/Data";
+    const string Dir = "Assets/Data";
 
     /// Tạo 2 file vùng biển nếu chưa có (chỉ khi bấm menu – không tự chạy khi mở Unity).
     internal static void EnsureSets(out SeaZoneSet beach, out SeaZoneSet ice)

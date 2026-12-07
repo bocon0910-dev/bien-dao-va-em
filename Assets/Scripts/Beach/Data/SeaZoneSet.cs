@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Beach.Data
 {
     /// <summary>
-    /// CÁC VÙNG BIỂN của một đảo (Assets/Resources/Data/SeaZones_Beach.asset, SeaZones_Ice.asset):
+    /// CÁC VÙNG BIỂN của một đảo (Assets/Data/SeaZones_Beach.asset, SeaZones_Ice.asset):
     /// tên vùng + mép xa (mét tính từ bến). Thuyền nào đi tới vùng nào: BienDao/Dữ liệu/Mở dữ liệu thuyền.
     /// Chỉnh số trong Inspector, hoặc chọn World/Sea/SeaArea rồi kéo vạch vùng trong Scene view.
     /// KHÔNG đổi SỐ LƯỢNG vùng: cá, thuyền, album đều đánh số theo vùng.
@@ -13,7 +13,7 @@ namespace Beach.Data
     [CreateAssetMenu(fileName = "SeaZones", menuName = "BienDao/Vùng biển của một đảo")]
     public class SeaZoneSet : ScriptableObject
     {
-        public const string BeachFile = "Assets/Resources/Data/SeaZones_Beach.asset", IceFile = "Assets/Resources/Data/SeaZones_Ice.asset";
+        public const string BeachFile = "Assets/Data/SeaZones_Beach.asset", IceFile = "Assets/Data/SeaZones_Ice.asset";
 
         [Serializable]
         public class Zone

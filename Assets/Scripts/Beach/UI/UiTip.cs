@@ -7,7 +7,7 @@ namespace Beach.UI
     /// Ô chữ nhắc / thông báo nổi (toast) trên Canvas, giống UiKit.TipPanel cũ: khung tối viền xanh, chữ có bóng,
     /// mỗi dòng cách 12 px, ô tự co theo chữ. Show(...) hiện rồi tự mờ dần (mờ theo 4 nấc như bản cũ);
     /// Show(..., hold: 0) thì hiện mãi tới khi Hide().
-    [ExecuteAlways]
+    [ExecuteAlways, RequireComponent(typeof(CanvasGroup))]
     public class UiTip : MonoBehaviour
     {
         [Tooltip("Khung ô (Image 9-slice).")] public Image box;
@@ -23,7 +23,12 @@ namespace Beach.UI
         void OnEnable()
         {
             group = GetComponent<CanvasGroup>();
-            if (group == null) group = gameObject.AddComponent<CanvasGroup>();
+            if (group == null)
+            {
+                Debug.LogError("[BienDao] " + name + " (UiTip) thiếu CanvasGroup trên cùng object – thêm component CanvasGroup vào đó. Tip bị tắt.", this);
+                enabled = false;
+                return;
+            }
             group.blocksRaycasts = false; group.interactable = false;
             if (Application.isPlaying) group.alpha = 0f;
         }

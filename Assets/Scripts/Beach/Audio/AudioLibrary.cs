@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Beach
 {
     /// <summary>
-    /// THƯ VIỆN ÂM THANH (Assets/Resources/Audio/AudioLibrary.asset) – mọi thông số âm thanh chỉnh ở đây, không cần sửa code:
+    /// THƯ VIỆN ÂM THANH (Assets/Data/Audio/AudioLibrary.asset) – mọi thông số âm thanh chỉnh ở đây, không cần sửa code:
     ///  - Nhạc nền: danh sách bài, độ to, mức nhỏ lại khi kéo cá, thời gian nối chéo.
     ///  - Hiệu ứng: mỗi Sfx một mục – các biến thể (file + độ to riêng từng file), độ to chung, cao độ, độ lệch cao độ ngẫu nhiên.
     ///    Thêm biến thể = kéo thêm file vào "Clips". Đổi tiếng = kéo file khác vào.

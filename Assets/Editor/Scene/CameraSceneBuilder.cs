@@ -129,7 +129,7 @@ static class CameraSceneBuilder
         var m = AssetDatabase.LoadAssetAtPath<Material>(MatPath);
         if (m != null) return m;
         var sh = Shader.Find("Beach/Vignette");
-        if (sh == null) { Debug.LogError("[BienDao] Không thấy shader Beach/Vignette (Assets/Resources/Shaders/Vignette.shader)."); return null; }
+        if (sh == null) { Debug.LogError("[BienDao] Không thấy shader Beach/Vignette (Assets/Shaders/Vignette.shader)."); return null; }
         m = new Material(sh);
         AssetDatabase.CreateAsset(m, MatPath);
         return m;

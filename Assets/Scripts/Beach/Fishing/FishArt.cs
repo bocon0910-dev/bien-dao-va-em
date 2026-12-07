@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 using Beach.Pixel;
 using static Beach.Pixel.Pal;
@@ -19,8 +20,6 @@ namespace Beach.Fishing
                     if (p.a > 0) dst.Set(dx + x, dy + y, p);
                 }
         }
-
-        static readonly Color32 FishInk = C(20, 18, 32);
 
         // =====================================================================
         //  BONG BÓNG CHAT
@@ -85,63 +84,6 @@ namespace Beach.Fishing
         }
 
         // =====================================================================
-        //  THẺ CÁ VỪA BẮT ĐƯỢC
-        // =====================================================================
-        public static Sprite CatchCard(Catch k)
-        {
-            int W = 156, H = 58;
-            var c = new PixelCanvas(W, H);
-            Color32 rc = FishData.RarityColor(k.Species.Rarity);
-            Color32 bg = C(20, 24, 46, 244), slot = C(34, 42, 76);
-            c.Rect(1, 0, W - 2, H, rc);
-            c.Rect(0, 1, W, H - 2, rc);
-            c.Rect(2, 2, W - 4, H - 4, Mul(rc, 0.45f));
-            c.Rect(3, 3, W - 6, H - 6, bg);
-            // ô hiển thị cá
-            c.Rect(7, 7, 40, 40, slot);
-            for (int y = 7; y < 47; y++)
-                for (int x = 7; x < 47; x++)
-                {
-                    float dx = x - 27, dy = y - 27;
-                    float d = Mathf.Sqrt(dx * dx + dy * dy);
-                    if (d < 19 && Noise.Bayer(x, y) < (1 - d / 19f) * 0.7f) c.Set(x, y, Lerp(slot, rc, 0.25f));
-                }
-            if (k.Species.Rarity >= Rarity.Epic)
-                for (int i = 0; i < 8; i++)
-                {
-                    float a = i / 8f * Mathf.PI * 2;
-                    for (int r = 9; r < 19; r += 2)
-                        c.Set(27 + Mathf.RoundToInt(Mathf.Cos(a) * r), 27 + Mathf.RoundToInt(Mathf.Sin(a) * r), Lerp(slot, rc, 0.5f));
-                }
-            var art = FishData.Icon(k.Species, 38, 30);
-            Blit(c, art, 27 - art.W / 2, 27 - art.H / 2);
-            // chữ
-            Color32 shadow = C(6, 8, 18);
-            PixelFont.DrawShadowed(c, k.Species.Name, 53, 3, C(255, 252, 244), shadow);
-            PixelFont.DrawShadowed(c, FishData.RarityName(k.Species.Rarity), 53, 16, rc, shadow);
-            string size = FishData.LengthText(k.Cm), kg = FishData.WeightText(k.Kg);
-            PixelFont.DrawShadowed(c, size, 53, 29, C(196, 210, 236), shadow);
-            PixelFont.DrawShadowed(c, kg, 53 + PixelFont.Measure(size) + 8, 29, C(196, 210, 236), shadow);
-            if (k.Big) PixelFont.DrawShadowed(c, "Cỡ bự!", 53, 42, C(255, 170, 90), shadow);
-            // sao độ hiếm (dưới ô cá)
-            int stars = (int)k.Species.Rarity + 1;
-            int s0 = 27 - (stars * 7 - 2) / 2;
-            for (int i = 0; i < stars; i++) Star(c, s0 + i * 7, 40, rc);
-            return c.ToSprite(W / 2f, H / 2f);
-        }
-
-        internal static void Star(PixelCanvas c, int x, int y, Color32 col)
-        {
-            Color32 d = Mul(col, 0.6f);
-            c.Set(x + 2, y, col);
-            c.Rect(x + 1, y + 1, 3, 1, col);
-            c.Rect(x, y + 2, 5, 1, col);
-            c.Rect(x + 1, y + 3, 3, 1, col);
-            c.Set(x, y + 4, d); c.Set(x + 4, y + 4, d);
-            c.Set(x + 2, y + 2, C(255, 255, 240));
-        }
-
-        // =====================================================================
         //  LẤP LÁNH
         // =====================================================================
         public static Sprite[] Sparkle()
@@ -165,3 +107,4 @@ namespace Beach.Fishing
         }
     }
 }
+#endif

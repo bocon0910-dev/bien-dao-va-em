@@ -6,14 +6,14 @@ using Beach.Pixel;
 using Beach.EditorTools;
 
 /// Menu BienDao/Dựng lại (đã chạy)/Xuất hình ngoài khơi (kỳ quan, hải đăng): bộ xương Mosasaurus, xác tàu, rương, xoáy nước, vòng vàng, icon rương
-/// → Assets/Art/Offshore/Wonders (+ Bones) + Assets/Resources/Offshore/Wonders.asset; đảo hải đăng (nền đảo, tháp, Lão Khải,
-/// lửa trại, icon hải đăng, khuôn đèn) → Assets/Art/Offshore/Lighthouse + Assets/Resources/Offshore/Lighthouse.asset.
+/// → Assets/Art/Offshore/Wonders (+ Bones) + Assets/Data/Offshore/Wonders.asset; đảo hải đăng (nền đảo, tháp, Lão Khải,
+/// lửa trại, icon hải đăng, khuôn đèn) → Assets/Art/Offshore/Lighthouse + Assets/Data/Offshore/Lighthouse.asset.
 /// Chân dung Lão Khải (QuestUI.Talk nhận PixelCanvas) vẫn vẽ bằng code.
 static class OffshoreArtBuilder
 {
     const string Dir = "Assets/Art/Offshore";
     const string LightDir = "Assets/Art/Lights";
-    const string DataDir = "Assets/Resources/Offshore";
+    const string DataDir = "Assets/Data/Offshore";
     const int Tile = 256;      // khớp SeaWonders.Tile
 
     [MenuItem("BienDao/Dựng lại (đã chạy)/Xuất hình ngoài khơi (kỳ quan, hải đăng)")]
@@ -33,7 +33,7 @@ static class OffshoreArtBuilder
             BuildLighthouse();
             ArtBaker.EnsureAtlas(Dir + "/Wonders/Wonders.spriteatlas", Dir + "/Wonders");
             AssetDatabase.SaveAssets();
-            Debug.Log("[BienDao] Đã xuất hình ngoài khơi: Assets/Art/Offshore + Assets/Resources/Offshore.");
+            Debug.Log("[BienDao] Đã xuất hình ngoài khơi: Assets/Art/Offshore + Assets/Data/Offshore.");
         }
         finally
         {

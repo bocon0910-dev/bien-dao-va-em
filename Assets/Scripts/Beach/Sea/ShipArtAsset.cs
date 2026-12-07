@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Beach
 {
     /// Hình một loại tàu máy đã xuất ra PNG (menu BienDao/Dựng lại (đã chạy)/Xuất hình thuyền): 8 hướng, mỗi hướng cắt thành n lát theo độ sâu.
-    /// Ảnh nằm trong một tấm atlas PNG (Assets/Resources/Boats/ShipN.png), file này chỉ giữ danh sách sprite + độ sâu từng lát.
+    /// Ảnh nằm trong một tấm atlas PNG (Assets/Data/Boats/ShipN.png), file này chỉ giữ danh sách sprite + độ sâu từng lát.
     public class ShipArtAsset : ScriptableObject
     {
         [System.Serializable]
@@ -42,7 +42,7 @@ namespace Beach
         static ShipArtAsset[] EditorShips()
         {
             var r = new ShipArtAsset[4];
-            for (int t = 1; t < r.Length; t++) { var f = AssetLink.EditorFile<ShipArtAsset>("Assets/Resources/Boats/Ship" + t + ".asset"); r[t] = f != null ? f() : null; }
+            for (int t = 1; t < r.Length; t++) { var f = AssetLink.EditorFile<ShipArtAsset>("Assets/Data/Boats/Ship" + t + ".asset"); r[t] = f != null ? f() : null; }
             return r;
         }
 

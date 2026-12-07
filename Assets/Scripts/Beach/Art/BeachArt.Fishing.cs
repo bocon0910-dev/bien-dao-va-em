@@ -9,6 +9,7 @@ namespace Beach
     {
         public enum Pose { Hold = 0, Windup = 1, Pull1 = 2, Pull2 = 3, Lift1 = 4, Lift2 = 5 }
 
+#if UNITY_EDITOR
         static readonly Color32 MOUTH = C(150, 48, 60);
 
         /// poses[facing, pose]. Lift1/Lift2 luôn quay mặt về phía người chơi (tư thế khoe cá).
@@ -31,6 +32,7 @@ namespace Beach
                 }
             return r;
         }
+#endif
 
         /// Vị trí tay cầm cần và ngọn cần (map pixel, so với chân nhân vật, y hướng xuống).
         public static void RodGeometry(Facing f, Pose p, out Vector2 hand, out Vector2 tip)
@@ -77,6 +79,7 @@ namespace Beach
         /// Độ cao của tay khi giơ cá lên (map pixel so với chân).
         public static int LiftHandY(Pose p) => p == Pose.Lift2 ? -20 : -19;
 
+#if UNITY_EDITOR
         // ------------------------------------------------------------------
         static void PoseFront(PixelCanvas c, Pose pose, bool back)
         {
@@ -243,5 +246,6 @@ namespace Beach
                 c.Rect(4, y0 + 3, 2, 2, SKIN); c.Set(4, y0 + 4, SKIN_SH);
             }
         }
+#endif
     }
 }

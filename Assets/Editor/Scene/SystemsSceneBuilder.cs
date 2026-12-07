@@ -55,7 +55,7 @@ static class SystemsSceneBuilder
             if (c is Beach.Fishing.FishingController)
             {
                 var so = new SerializedObject(c);
-                so.FindProperty("fightTuning").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Object>("Assets/Resources/Data/FightTuning.asset");
+                so.FindProperty("fightTuning").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Object>("Assets/Data/FightTuning.asset");
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
             added++;

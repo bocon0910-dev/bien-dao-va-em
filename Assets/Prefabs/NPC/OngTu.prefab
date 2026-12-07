@@ -338,7 +338,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2773981874646015593}
   - component: {fileID: 8120312234541172628}
-  - component: {fileID: 7096353899821964534}
+  - component: {fileID: 6075112276889570122}
   m_Layer: 0
   m_Name: MarkLight
   m_TagString: Untagged
@@ -430,18 +430,25 @@ MonoBehaviour:
           rid: -2
         m_Provider2DCache:
           rid: -2
---- !u!114 &7096353899821964534
-MonoBehaviour:
+--- !u!95 &6075112276889570122
+Animator:
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6669538745970758770}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 83c424fb24b04155955d05fbfea4af06, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Beach.LightPulse
-  baseIntensity: 0.65
-  amplitude: 0.2
-  speed: 4
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a7b6d852cd21a854bac438e76beb2d90, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

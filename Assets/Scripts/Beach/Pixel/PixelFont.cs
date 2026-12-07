@@ -184,14 +184,5 @@ namespace Beach.Pixel
             Draw(c, text, x, top, col);
         }
 
-        /// Sprite chữ có viền tối bao quanh (dùng cho chữ nổi trên đầu nhân vật).
-        public static Sprite MakeSprite(string text, Color32 col, Color32 outline)
-        {
-            int w = Measure(text) + 2;
-            var c = new PixelCanvas(w, LineH + 2);
-            Draw(c, text, 1, 1, col);
-            c.Outline(outline, true);
-            return c.ToSprite(Mathf.Floor(w / 2f), LineH + 1);      // neo nguyên pixel (bề ngang lẻ: không lệch nửa pixel → không nhoè khi di chuyển)
-        }
     }
 }

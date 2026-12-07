@@ -17,9 +17,11 @@ namespace Beach
         /// Số khung hoạt hình của thân thuyền (cờ bay, ra-đa quay).
         public const int ShipFrames = 3;
 
+#if UNITY_EDITOR
         /// Bộ sprite của một thuyền máy – dựng một lần khi thuyền được trang bị lần đầu.
         /// Bề dày một lát cắt theo chiều sâu (map px). Nhỏ → che khuất chính xác hơn, nhiều sprite hơn.
         public const float SliceDepth = 4f;
+#endif
         /// Số lát tối đa của một hướng (tàu lớn nằm dọc màn hình ≈ 30).
         public const int MaxSlices = 40;
 
@@ -43,6 +45,7 @@ namespace Beach
             public Sprite[,] wave;
         }
 
+#if UNITY_EDITOR
         /// onlyDir ≥ 0: chỉ dựng một hướng (tàu neo đứng yên) – đỡ tốn thời gian tải + chỗ trong atlas.
         public static ShipSet MotorBoatSet(int type, int onlyDir = -1)
         {
@@ -150,6 +153,7 @@ namespace Beach
                 sheet.Add(o, pv - x0[s], pv + y[s] - y0[s], sp => set(ss, sp));
             }
         }
+#endif
 
         /// Hệ số phóng to khi vẽ trong game: thuyền máy 1.5×, tàu cá 2× (sở hữu thuyền to mới "đã").
         /// Mô hình được dò tia lại ở cỡ lớn (không phóng ảnh) nên các hướng chéo vẫn sạch nét.
@@ -158,9 +162,7 @@ namespace Beach
 
         static int BaseCanvas(int type) => type == 3 ? 100 : type == 2 ? 80 : 62;
 
-        /// Cỡ canvas (px) sprite thân thuyền trong game.
-        public static int ShipCanvas(int type) => ShipPx(BaseCanvas(type), ShipScale(type));
-
+#if UNITY_EDITOR
         /// Cỡ canvas sau khi phóng – luôn CHẴN để tâm sprite trùng mép pixel (lẻ thì các lát lệch nửa pixel → hở).
         static int ShipPx(int baseSize, float sc) => Mathf.RoundToInt(baseSize * sc / 2f) * 2;
 
@@ -177,13 +179,7 @@ namespace Beach
         }
 
         static int ShipDir(float ang) => ((Mathf.RoundToInt(ang * Mathf.Rad2Deg / 45f) % 8) + 8) % 8;
-
-        /// Các lớp rời của một hướng (xem trước / kiểm tra): 0 thân, 1 đèn, 2 cửa sổ sáng, 3 người lái.
-        public static PixelCanvas[] MotorBoatLayers(int type, int dir, int frame)
-        {
-            var r = RenderShip(Model(type), dir, ShipScale(type));
-            return new[] { r.frames[frame], r.lamps, r.windows, r.driver };
-        }
+#endif
 
         /// Vị trí boong đuôi (người đứng câu) so với tâm thuyền, theo loại thuyền (đã nhân hệ số phóng).
         public static float AftDeck(int type) => (type == 3 ? -15f : type == 2 ? -12f : type == 1 ? -15f : 0f) * ShipScale(type);
@@ -199,11 +195,6 @@ namespace Beach
         public static Vector3 ShipLamp(int type, int which) { var m = Model(type); return Scaled(type, which == 0 ? m.lampPort : which == 1 ? m.lampStar : m.lampMast); }
         /// Khoảng cách (map px) từ chỗ đặt sprite xuống mặt nước dưới tâm thuyền.
         public static int ShipDraft(int type) => Mathf.RoundToInt((Model(type).hull.depth + 3f) * ShipScale(type));
-        /// Khoảng cách (map px) từ chỗ đặt sprite (mũi quay ngang) xuống mép dưới cùng của mạn gần người xem.
-        public static float ShipBottom(int type) { var h = Model(type).hull; return (3f + h.halfW + h.depth) * ShipScale(type); }
-        /// Khoảng cách (map px) từ chỗ đặt sprite (mũi quay ngang) xuống mép mạn gần người xem – chỗ gác cầu ván.
-        public static float ShipGunwale(int type) { var h = Model(type).hull; return (3f + h.halfW - h.bulwark) * ShipScale(type); }
-
         // ---------------------------------------------------------------------
         //  Đường viền thân ở MẶT NƯỚC (dùng cho va chạm / điểm chạm): góc nhìn 3/4 vẽ thuyền lệch lên,
         //  chỗ thân chạm nước thấp hơn chỗ đặt sprite một đoạn = HullWaterOffset.
@@ -397,10 +388,12 @@ namespace Beach
             };
         }
 
+#if UNITY_EDITOR
         // ---------------------------------------------------------------------
         //  Dò tia
         // ---------------------------------------------------------------------
         const int NoHit = -999;
+#endif
 
         class Ctx
         {
@@ -461,6 +454,7 @@ namespace Beach
             }
         }
 
+#if UNITY_EDITOR
         class ShipRender
         {
             public PixelCanvas[] frames;          // thân thuyền theo khung hoạt hình
@@ -652,6 +646,7 @@ namespace Beach
                     else if (p.a > 0) dst.Blend(x, y, p);
                 }
         }
+#endif
 
         // ---------------------------------------------------------------------
         //  Tiện ích tô chi tiết
@@ -1380,6 +1375,7 @@ namespace Beach
             return m;
         }
 
+#if UNITY_EDITOR
         // ---------------------------------------------------------------------
         //  Người lái sau kính buồng lái (mũ len đỏ, áo mưa vàng của nhân vật)
         // ---------------------------------------------------------------------
@@ -1577,38 +1573,6 @@ namespace Beach
             return c.ToSprite(len, 6);
         }
 
-        public static Sprite Gangplank(int len)
-        {
-            const int W = 13;
-            var c = new PixelCanvas(W, len);
-            Color32 wood = C(184, 134, 86), woodLo = C(150, 106, 66), seam = C(108, 74, 46), edge = C(124, 86, 54);
-            Color32 rope = C(220, 196, 146), ropeSh = C(160, 132, 92), post = C(96, 66, 42), postHi = C(140, 100, 64);
-            for (int y = 0; y < len; y++)
-            {
-                for (int x = 3; x <= 9; x++)
-                {
-                    Color32 col = (y % 3 == 2) ? seam : (x == 3 || x == 9) ? edge : ((y / 3 + x) % 5 == 0 ? woodLo : wood);
-                    if (y % 3 == 0 && x > 3 && x < 9) col = Lerp(col, C(240, 214, 170), 0.18f);   // mép trên tấm ván bắt sáng
-                    c.Set(x, y, col);
-                }
-                c.Set(10, y, C(60, 44, 40, 160));                                                 // bóng ván đổ sang phải
-            }
-            // dây vịn + cọc
-            for (int side = 0; side < 2; side++)
-            {
-                int rx = side == 0 ? 1 : 11;
-                for (int y = 1; y < len - 1; y++) c.Set(rx, y, side == 0 ? rope : ropeSh);
-                for (int y = 1; y < len - 1; y += 7)
-                {
-                    c.Set(rx, y, postHi);
-                    c.Set(rx + (side == 0 ? 1 : -1), y, post);
-                }
-                c.Set(rx, len - 2, postHi);
-            }
-            c.Outline(C(26, 18, 22));
-            return c.ToSprite(W / 2f, len);
-        }
-
         /// Mảng bọt trắng trên mặt nước: 4 cỡ, tan dần (lit).
         public static Sprite[] ShipFoam()
         {
@@ -1721,103 +1685,6 @@ namespace Beach
         }
 
         // =====================================================================
-        //  CÁ MẬP
-        // =====================================================================
-        /// Bóng cá mập dưới nước nhìn từ trên xuống: [dir, frame] (frame: đuôi quẫy trái / phải).
-        public static Sprite[,] SharkShadow()
-        {
-            var r = new Sprite[8, 2];
-            for (int d = 0; d < 8; d++)
-                for (int f = 0; f < 2; f++)
-                {
-                    float ang = BoatAngle(d) * Mathf.Deg2Rad;
-                    float ca = Mathf.Cos(ang), sa = Mathf.Sin(ang);
-                    var c = new PixelCanvas(56, 56);
-                    float sway = f == 0 ? 0.35f : -0.35f;
-                    for (int y = 0; y < 56; y++)
-                        for (int x = 0; x < 56; x++)
-                        {
-                            float dx = x + 0.5f - 28, dy = y + 0.5f - 28;
-                            float lx = dx * ca + dy * sa, ly = -dx * sa + dy * ca;
-                            // đuôi quẫy: phần sau lệch ngang
-                            if (lx < -6f) ly -= (lx + 6f) * sway * 0.35f;
-                            float half = lx > 8f ? 5.5f * Mathf.Sqrt(Mathf.Max(0f, 1f - (lx - 8f) * (lx - 8f) / 100f))
-                                       : lx < -10f ? Mathf.Max(0f, 5.5f - (-10f - lx) * 0.55f) : 5.5f;
-                            bool body = lx > -19f && lx < 18f && Mathf.Abs(ly) <= half;
-                            bool tail = lx <= -17f && lx > -25f && Mathf.Abs(ly) < (-17f - lx) * 0.9f + 0.5f && Mathf.Abs(ly) > (-17f - lx) * 0.25f - 1f;
-                            bool fins = lx > 0f && lx < 7f && Mathf.Abs(ly) > half - 0.5f && Mathf.Abs(ly) < half + (7f - lx) * 0.9f;
-                            if (body || tail || fins) c.Set(x, y, C(8, 20, 38, 190));
-                        }
-                    r[d, f] = c.ToSprite(28, 28);
-                }
-            return r;
-        }
-
-        /// Vây lưng cá mập nhô khỏi mặt nước (lit), vây nghiêng về phía sau so với hướng bơi.
-        public static Sprite SharkFin(bool facingRight)
-        {
-            var c = new PixelCanvas(13, 12);
-            Color32 fin = C(96, 108, 124), finSh = C(62, 72, 88), hi = C(150, 162, 178), foam = C(220, 236, 240);
-            for (int y = 0; y < 9; y++)
-            {
-                float t = y / 8f;                         // 0: đỉnh, 1: chân vây
-                int left = Mathf.RoundToInt(Mathf.Lerp(7f, 2f, t)), right = Mathf.RoundToInt(Mathf.Lerp(8f, 9f, t * t));
-                for (int x = left; x <= right; x++) c.Set(x, y + 1, x <= left + 1 ? hi : x >= right - 1 ? finSh : fin);
-            }
-            c.Rect(0, 10, 13, 1, foam);
-            c.Set(1, 9, foam); c.Set(11, 9, foam);
-            if (!facingRight) c.MirrorX();
-            c.Outline(C(16, 18, 28));
-            return c.ToSprite(6.5f, 10.5f);
-        }
-
-        /// Cá mập ngóc lên cắn: [0] vừa trồi lên, [1] há miệng to.
-        public static Sprite[] SharkLunge()
-        {
-            var r = new Sprite[2];
-            for (int f = 0; f < 2; f++)
-            {
-                var c = new PixelCanvas(34, 36);
-                Color32 skin = C(110, 124, 140), skinSh = C(76, 88, 106), belly = C(224, 228, 228), mouth = C(120, 24, 36), tooth = C(246, 246, 236);
-                int top = f == 0 ? 10 : 2;
-                float open = f == 0 ? 2f : 6f;
-                // thân đầu hình nón chĩa lên
-                for (int y = top; y < 32; y++)
-                {
-                    float t = (y - top) / (float)(32 - top);
-                    float half = Mathf.Lerp(3f, 11f, Mathf.Sqrt(t));
-                    for (int x = Mathf.RoundToInt(17 - half); x <= Mathf.RoundToInt(17 + half); x++)
-                    {
-                        float u = (x - (17 - half)) / (2 * half);
-                        Color32 col = u < 0.3f ? skin : u > 0.75f ? skinSh : Lerp(skin, belly, 0.55f);
-                        c.Set(x, y, col);
-                    }
-                }
-                // miệng há + hai hàm răng
-                int my = top + 9;
-                for (int y = 0; y < (int)open * 2; y++)
-                {
-                    float half = Mathf.Lerp(6.5f, 3f, Mathf.Abs(y - open) / open);
-                    for (int x = Mathf.RoundToInt(17 - half); x <= Mathf.RoundToInt(17 + half); x++) c.Set(x, my + y, mouth);
-                }
-                for (int x = 12; x <= 22; x += 2) { c.Set(x, my, tooth); c.Set(x + 1, my + (int)open * 2 - 1, tooth); }
-                // mắt
-                c.Set(10, top + 6, C(16, 16, 22)); c.Set(24, top + 6, C(16, 16, 22));
-                // nước bắn quanh chân
-                Color32 foam = C(220, 238, 244), foam2 = C(150, 200, 220);
-                for (int x = 2; x < 32; x++)
-                {
-                    int y = 32 + (int)(Mathf.Abs(Mathf.Sin(x * 0.9f)) * 2f);
-                    c.Set(x, y, (x % 3 == 0) ? foam2 : foam);
-                }
-                c.Set(4, 29, foam); c.Set(29, 28, foam); c.Set(7, 26, foam2); c.Set(27, 25, foam2);
-                c.Outline(C(14, 16, 26));
-                r[f] = c.ToSprite(17, 33);
-            }
-            return r;
-        }
-
-        // =====================================================================
         //  ÔNG BÁN THUYỀN – mũ thuyền trưởng, áo sọc thuỷ thủ
         // =====================================================================
         public static Sprite[] BoatSeller()
@@ -1912,5 +1779,6 @@ namespace Beach
             c.Ellipse(ox + 4f, oy + 13f, 1.8f, 1.8f, m);
             c.Set(ox + 2, oy + 2, C(255, 120, 100)); c.Set(ox + 3, oy + 3, C(255, 120, 100));   // vết nứt đỏ
         }, glow);
+#endif
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Beach.Fishing;
 
-// Dữ liệu game: FishDatabase (danh sách file loài cá – Assets/Data/Fish) · RodDatabase · BoatDatabase (Assets/Resources/Data).
+// Dữ liệu game: FishDatabase (danh sách file loài cá – Assets/Data/Fish) · RodDatabase · BoatDatabase (Assets/Data).
 // Cá: file lưu ghi theo Mã loài → thêm/bỏ/đổi chỗ tự do. Cần, thuyền, balo: file lưu dùng chỉ số → chỉ thêm vào CUỐI.
 namespace Beach.Data
 {

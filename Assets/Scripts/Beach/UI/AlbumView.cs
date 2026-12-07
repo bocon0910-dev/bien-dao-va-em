@@ -286,7 +286,12 @@ namespace Beach.UI
             clone.name = "FlipPage";
             clone.transform.SetSiblingIndex(content.GetSiblingIndex() + 1);
             var cg = clone.GetComponent<CanvasGroup>();
-            if (cg == null) cg = clone.AddComponent<CanvasGroup>();
+            if (cg == null)
+            {
+                Debug.LogError("[BienDao] AlbumView → Content thiếu CanvasGroup (chạy menu BienDao/Đưa vào scene/Album → CanvasGroup trang lật) – bỏ hiệu ứng lật trang.", this);
+                Destroy(clone); clone = null;
+                return;
+            }
             cg.blocksRaycasts = false; cg.interactable = false;
             cloneG.Clear(); cloneC.Clear();
             foreach (var g in clone.GetComponentsInChildren<Graphic>(true)) { cloneG.Add(g); cloneC.Add(g.color); }

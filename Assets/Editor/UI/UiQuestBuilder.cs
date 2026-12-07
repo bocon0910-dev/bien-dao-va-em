@@ -12,11 +12,11 @@ using static Beach.Pixel.Pal;
 
 /// Menu BienDao/Dựng lại (đã chạy)/Giao diện/7: dựng trên Canvas (UI/View) thẻ nhiệm vụ + mũi tên + bàn tay + mẹo (QuestView),
 /// hộp thoại NPC (DialogView + PortraitAsset) và thành tựu (AchievementView). Mọi hình bake ra PNG trong
-/// Assets/Art/UI/Quest, Portraits, Achievements; chân dung gom trong Assets/Resources/UI/Portraits.asset.
+/// Assets/Art/UI/Quest, Portraits, Achievements; chân dung gom trong Assets/Data/UI/Portraits.asset.
 static class UiQuestBuilder
 {
     const string QuestDir = "Assets/Art/UI/Quest", PortraitDir = "Assets/Art/UI/Portraits", AchDir = "Assets/Art/UI/Achievements";
-    const string PortraitAssetPath = "Assets/Resources/UI/Portraits.asset";
+    const string PortraitAssetPath = "Assets/Data/UI/Portraits.asset";
     const int CardW = 100, DlgW = 172, DlgH = 56, AchW = InventoryArt.PanelW, AchRowH = 50, AchRowsTop = 22;
     static readonly Color32 Mint = C(120, 236, 150), PlaceCol = C(140, 206, 236), TipCol = C(255, 238, 150);
 
@@ -190,7 +190,7 @@ static class UiQuestBuilder
         var kIdle = Bake(BeachArt.KhaiPortrait(false), PortraitDir + "/Khai_Idle.png");
         var kTalk = Bake(BeachArt.KhaiPortrait(true), PortraitDir + "/Khai_Talk.png");
         ArtBaker.EnsureAtlas(PortraitDir + "/Portraits.spriteatlas", PortraitDir);
-        EnsureFolder("Assets/Resources/UI");
+        EnsureFolder("Assets/Data/UI");
         var pa = AssetDatabase.LoadAssetAtPath<PortraitAsset>(PortraitAssetPath);
         if (pa == null) { pa = ScriptableObject.CreateInstance<PortraitAsset>(); AssetDatabase.CreateAsset(pa, PortraitAssetPath); }
         pa.entries = new[]

@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Beach
 {
     /// Hình ngoài khơi đã xuất ra PNG (menu BienDao/Dựng lại (đã chạy)/Xuất hình ngoài khơi): kỳ quan (bộ xương, xác tàu, xoáy nước…) ở
-    /// Assets/Resources/Offshore/Wonders.asset và đảo hải đăng ở Assets/Resources/Offshore/Lighthouse.asset (PNG: Assets/Art/Offshore).
+    /// Assets/Data/Offshore/Wonders.asset và đảo hải đăng ở Assets/Data/Offshore/Lighthouse.asset (PNG: Assets/Art/Offshore).
     /// Chưa xuất / ô trống thì hệ thống tương ứng báo lỗi và tự tắt (không vẽ thay thế).
     public class OffshoreArtAsset : ScriptableObject
     {
@@ -24,9 +24,9 @@ namespace Beach
         [Tooltip("Khuôn đèn lửa trại.")] public Sprite fireCookie;
 
         static readonly AssetLink.Slot<SeaWonders, OffshoreArtAsset> wondersSlot = new AssetLink.Slot<SeaWonders, OffshoreArtAsset>(
-            o => o.WondersArt, "Systems/SeaWonders → Wonders Art", AssetLink.EditorFile<OffshoreArtAsset>("Assets/Resources/Offshore/Wonders.asset"));
+            o => o.WondersArt, "Systems/SeaWonders → Wonders Art", AssetLink.EditorFile<OffshoreArtAsset>("Assets/Data/Offshore/Wonders.asset"));
         static readonly AssetLink.Slot<Lighthouse, OffshoreArtAsset> isleSlot = new AssetLink.Slot<Lighthouse, OffshoreArtAsset>(
-            o => o.IsleArt, "Systems/Lighthouse → Isle Art", AssetLink.EditorFile<OffshoreArtAsset>("Assets/Resources/Offshore/Lighthouse.asset"));
+            o => o.IsleArt, "Systems/Lighthouse → Isle Art", AssetLink.EditorFile<OffshoreArtAsset>("Assets/Data/Offshore/Lighthouse.asset"));
 
         /// Kỳ quan (ô Systems/SeaWonders → Wonders Art); null nếu ô trống / file thiếu hình (hệ thống báo lỗi và tắt).
         public static OffshoreArtAsset Wonders { get { var a = wondersSlot.Value; return a != null && a.WondersOk() ? a : null; } }

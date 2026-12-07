@@ -6,7 +6,7 @@ using Beach;
 /// <summary>
 /// Menu BienDao/Đưa vào scene/Bộ xương Mosa: đặt các mảnh bộ xương Mosasaurus (kỳ quan Đảo Dừa) thành object thật
 /// dưới World/MosaSkeleton – mỗi mảnh là một instance của prefab Assets/Prefabs/Sea/MosaBone (sửa prefab = sửa mọi mảnh),
-/// hình + vị trí lấy từ OffshoreArtAsset (Resources/Offshore/Wonders). Gán gốc vào SeaWonders → lúc chạy không dựng gì nữa.
+/// hình + vị trí lấy từ OffshoreArtAsset (Data/Offshore/Wonders). Gán gốc vào SeaWonders → lúc chạy không dựng gì nữa.
 /// Bộ xương chỉ để ngắm (không va chạm) nên kéo / xoá / thêm mảnh thoải mái.
 /// AN TOÀN KHI CHẠY LẠI: đã có mảnh thì không đụng tới (muốn dựng lại: xoá World/MosaSkeleton rồi chạy lại).
 /// </summary>

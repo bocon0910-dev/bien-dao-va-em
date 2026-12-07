@@ -17,8 +17,8 @@ using Beach.Fishing;
 /// </summary>
 static class FishSpeciesSplit
 {
-    const string DbPath = "Assets/Resources/Data/FishDatabase.asset";
-    const string SheetAsset = "Assets/Resources/Fishing/FishSprites.asset";
+    const string DbPath = "Assets/Data/FishDatabase.asset";
+    const string SheetAsset = "Assets/Data/Fishing/FishSprites.asset";
     const string DataDir = "Assets/Data/Fish";
     const string ArtDir = "Assets/Art/Fish/Species";
     const string SystemsPrefab = "Assets/Prefabs/Shared/Systems.prefab";

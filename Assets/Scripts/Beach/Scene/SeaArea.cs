@@ -29,7 +29,7 @@ namespace Beach
         public int portY = 102;
 
         [Header("Các vùng xa (theo loại thuyền)")]
-        [Tooltip("File tên + mép xa từng vùng của đảo này (Resources/Data/SeaZones_*.asset).")]
+        [Tooltip("File tên + mép xa từng vùng của đảo này (Data/SeaZones_*.asset).")]
         public SeaZoneSet zones;
 
         [Header("Hiển thị trong Scene view")]

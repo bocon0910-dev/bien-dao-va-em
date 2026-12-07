@@ -13,7 +13,7 @@ namespace Beach.Data
 
         // đọc qua ô Systems/Boat → Boat Database (không tải ngầm theo đường dẫn)
         static readonly AssetLink.Slot<Beach.Boat, BoatDatabase> slot = new AssetLink.Slot<Beach.Boat, BoatDatabase>(
-            o => o.BoatDb, "Systems/Boat → Boat Database", AssetLink.EditorFile<BoatDatabase>("Assets/Resources/Data/BoatDatabase.asset"));
+            o => o.BoatDb, "Systems/Boat → Boat Database", AssetLink.EditorFile<BoatDatabase>("Assets/Data/BoatDatabase.asset"));
         static BoatDatabase empty;
 
         /// File đang gán ở Systems/Boat → Boat Database. Ô trống → lỗi đỏ + bộ số mặc định tạm để game không vỡ.

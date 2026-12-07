@@ -36,11 +36,11 @@ namespace Beach
         [SerializeField] AquariumArtAsset aquariumArt;
         public AquariumArtAsset ArtAsset => aquariumArt;
 
-        [Header("Hình trong scene (BienDao/Dựng lại (đã chạy)/Giao diện/10. Thủy cung đặt sẵn; thiếu thì tự tạo)")]
+        [Header("Hình trong scene (BienDao/Dựng lại (đã chạy)/Giao diện/10. Thủy cung đặt sẵn; thiếu thì báo lỗi)")]
         public SpriteRenderer plotSr;
         public SpriteRenderer buildSr, glowSr;
         [Tooltip("Hạt bụi bay lúc vừa xây xong (10 hạt).")] public SpriteRenderer[] dust;
-        [Tooltip("Đèn ấm trước cửa (đặt sẵn ở World/Aquarium/AquariumLight; trống thì tự tạo). Code chỉ bật/tắt cường độ.")] public Light2D doorLight;
+        [Tooltip("Đèn ấm trước cửa (đặt sẵn ở World/Aquarium/AquariumLight). Code chỉ bật/tắt cường độ.")] public Light2D doorLight;
         public const float DoorLightIntensity = 0.75f;
         public static readonly Color DoorLightColor = new Color(0.55f, 0.85f, 1f);
         public static readonly Vector2 DoorLightOffset = new Vector2(0, -20);
@@ -50,82 +50,57 @@ namespace Beach
 
         // huy hiệu trên đầu nhân vật khi đứng trước cửa (như NPC): búa = xây · bể cá = vào – chạm vào để dùng (người chơi joystick)
         Camera cam;
-        SpriteRenderer badge;
-        Sprite buildA, buildB, enterA, enterB;
-        Material badgeUnlit;
 
         public void Build(PlayerController p, Camera camera, Material lit, Material unlit)
         {
             player = p;
             cam = camera;
             Near = false;
-            badgeUnlit = unlit;      // huy hiệu vẽ code chỉ dựng lười khi HeadBadge chưa có icon
             Vector3 at = BeachLayout.ToWorld(Base);
             int order = BeachLayout.Order(Base.y);
 
-            // hình đã xuất ra PNG (Đảo Băng có bản phủ tuyết riêng); chưa xuất thì vẽ bằng code như cũ
+            // hình + đèn + bụi đều đặt sẵn trong scene (World/Aquarium); thiếu ô nào → báo lỗi, tắt hệ thống
             bool frost = Islands.IsIce;
             var art = AquariumArtAsset.Instance;
-            Sprite plotS = art != null ? (frost ? art.plotIce : art.plotBeach) : null;
-            Sprite buildS = art != null ? (frost ? art.buildingIce : art.buildingBeach) : null;
-            Sprite glowS = art != null ? art.buildingGlow : null;
-            if (plotS == null || buildS == null)
+            if (art == null) { enabled = false; return; }
+            Sprite plotS = frost ? art.plotIce : art.plotBeach;
+            Sprite buildS = frost ? art.buildingIce : art.buildingBeach;
+            Sprite glowS = art.buildingGlow;
+            const int DustCount = 10;
+            if (plotSr == null || buildSr == null || glowSr == null || doorLight == null || dust == null || dust.Length < DustCount
+                || plotS == null || buildS == null || glowS == null || art.dust == null)
             {
-                // Đảo Băng: phủ tuyết lên khu đất + toà nhà như mọi vật khác trên đảo
-                if (frost) { BeachArt.FrostCover = 0.45f; BeachArt.FrostSeed = 17; PixelCanvas_SetFilter(true); }
-                plotS = AquariumArt.Plot().ToSprite(AquariumArt.PlotW / 2, AquariumArt.PlotH);
-                buildS = AquariumArt.Building().ToSprite(AquariumArt.BuildW / 2, AquariumArt.BuildH);
-                if (frost) PixelCanvas_SetFilter(false);
+                Debug.LogError("[AquariumSite] Thiếu ô trong scene/asset: plotSr/buildSr/glowSr/doorLight/dust(10) hoặc hình plot/building/glow/dust trong AquariumArt. Chạy menu BienDao/Dựng lại (đã chạy)/Giao diện/10. Thủy cung đặt sẵn (hoặc Đảo Băng: IceParity). Tắt thủy cung ngoài đảo.");
+                enabled = false;
+                return;
             }
-            if (glowS == null) glowS = AquariumArt.BuildingGlow().ToSpriteOwn(AquariumArt.BuildW / 2, AquariumArt.BuildH);
-            plotSr = Use(plotSr, "AquariumPlot", lit, order);
-            buildSr = Use(buildSr, "Aquarium", lit, order);
-            glowSr = Use(glowSr, "AquariumGlow", unlit, order + 1);
+            foreach (var d in dust) if (d == null) { Debug.LogError("[AquariumSite] Mảng dust có ô trống – dựng lại thủy cung đặt sẵn."); enabled = false; return; }
+            plotSr = Use(plotSr, lit, order);
+            buildSr = Use(buildSr, lit, order);
+            glowSr = Use(glowSr, unlit, order + 1);
             plotSr.sprite = plotS;
             buildSr.sprite = buildS;
             glowSr.sprite = glowS;
             plotSr.transform.position = buildSr.transform.position = glowSr.transform.position = at;
 
-            // đèn ấm trước cửa (chỉ bật khi đã xây)
-            if (doorLight == null)
-            {
-                var lg = new GameObject("AquariumLight");
-                lg.transform.SetParent(transform, false);
-                lg.transform.position = BeachLayout.ToWorld(Base + DoorLightOffset);
-                doorLight = lg.AddComponent<Light2D>();
-                doorLight.lightType = Light2D.LightType.Sprite;
-                doorLight.lightCookieSprite = art != null && art.doorLightCookie != null ? art.doorLightCookie : BeachArt.LightCookie(40);
-                doorLight.color = DoorLightColor;
-            }
+            // đèn ấm trước cửa (đặt sẵn; chỉ bật khi đã xây)
             doorLight.intensity = 0f;
 
             // bụi bay lúc vừa xây xong
-            const int DustCount = 10;
-            var dustS = art != null ? art.dust : null;
-            if (dustS == null)
-            {
-                var dc = new Beach.Pixel.PixelCanvas(3, 3);
-                dc.Rect(0, 1, 3, 1, Beach.Pixel.Pal.C(222, 206, 170)); dc.Rect(1, 0, 1, 3, Beach.Pixel.Pal.C(222, 206, 170));
-                dustS = dc.ToSprite(1, 1);
-            }
-            if (dust == null || dust.Length < DustCount) System.Array.Resize(ref dust, DustCount);
             dustV = new Vector2[dust.Length];
-            for (int i = 0; i < dust.Length; i++) { dust[i] = Use(dust[i], "Dust", unlit, order + 2); dust[i].sprite = dustS; }
+            for (int i = 0; i < dust.Length; i++) { dust[i] = Use(dust[i], unlit, order + 2); dust[i].sprite = art.dust; }
 
             Refresh();
         }
 
-        /// Dùng hình đặt sẵn trong scene (đổi vật liệu + thứ tự vẽ); không có thì tạo mới.
-        SpriteRenderer Use(SpriteRenderer scene, string n, Material m, int order)
+        /// Dùng hình đặt sẵn trong scene (đổi vật liệu + thứ tự vẽ).
+        static SpriteRenderer Use(SpriteRenderer scene, Material m, int order)
         {
-            if (scene == null) return UiKit.NewSr(n, transform, m, order);
             scene.sharedMaterial = m;
             scene.sortingOrder = order;
             scene.enabled = false;
             return scene;
         }
-
-        static void PixelCanvas_SetFilter(bool on) => Beach.Pixel.PixelCanvas.Filter = on ? BeachArt.FrostFilter : (System.Action<Beach.Pixel.PixelCanvas>)null;
 
         /// Hiện khu đất hay toà nhà theo trạng thái đã xây; thêm vùng chặn đi lại tương ứng.
         void Refresh()
@@ -185,29 +160,15 @@ namespace Beach
                 if (Built) AquariumUI.Enter();
                 else AskBuild();
             }
-            UpdateBadge(p);
+            UpdateBadge();
             UpdateDust();
         }
 
-        void UpdateBadge(Vector2 p)
+        void UpdateBadge()
         {
             bool want = Near && !AquariumUI.Inside && !ConfirmDialog.IsOpen;
-            if (want && Beach.UI.HeadBadge.Show(Built ? "aquarium_enter" : "aquarium_build")) want = false;
-            if (want && badge == null)       // lười: chỉ vẽ icon cũ khi HeadBadge chưa có
-            {
-                buildA = AquariumArt.Badge(false, false).ToSprite(AquariumArt.BadgeW / 2, AquariumArt.BadgeH - 1);
-                buildB = AquariumArt.Badge(false, true).ToSprite(AquariumArt.BadgeW / 2, AquariumArt.BadgeH - 1);
-                enterA = AquariumArt.Badge(true, false).ToSprite(AquariumArt.BadgeW / 2, AquariumArt.BadgeH - 1);
-                enterB = AquariumArt.Badge(true, true).ToSprite(AquariumArt.BadgeW / 2, AquariumArt.BadgeH - 1);
-                badge = UiKit.NewSr("AquariumBadge", transform, badgeUnlit, 2500);
-            }
-            if (badge != null) badge.enabled = want;
-            if (!want) return;
-            float time = Time.time;
-            bool glow = Mathf.FloorToInt(time * 2f) % 2 == 1;
-            badge.sprite = Built ? (glow ? enterB : enterA) : (glow ? buildB : buildA);
-            int bob = Mathf.FloorToInt(time * 2.5f) % 2;
-            badge.transform.position = BeachLayout.ToWorld(p + new Vector2(0, -25 - bob));
+            if (want) Beach.UI.HeadBadge.Show(Built ? "aquarium_enter" : "aquarium_build");
+            // huy hiệu do HeadBadge (đặt sẵn trong UI) vẽ; thiếu kind thì chỉ không hiện, không vẽ thay
         }
 
         void AskBuild()

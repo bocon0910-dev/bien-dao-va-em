@@ -33,7 +33,7 @@ namespace Beach
     public static class Progress
     {
         static GearTier[] bags;
-        /// Các cấp balo – dữ liệu trong Assets/Resources/Data/RodDatabase.asset.
+        /// Các cấp balo – dữ liệu trong Assets/Data/Data/RodDatabase.asset.
         public static GearTier[] Bags
         {
             get
@@ -49,7 +49,9 @@ namespace Beach
         }
 
         public const int MaxStat = 10;
-        public const int StartMoney = 30;
+        /// Số liệu kinh tế (giá, công thức lao…) – file Assets/Data/EconomyData.asset, ô Systems/Shop → Economy Data.
+        static Beach.Data.EconomyData Eco => Beach.Data.EconomyData.Load();
+        public static int StartMoney => Eco.startMoney;
 
         /// 8 cần: 4 của Đảo Dừa (0–3, bán ở chú Ba) + 4 của Đảo Băng (4–7, bán ở Bác Thiết).
         /// Sức cần = 2,8 × sức con Huyền thoại mạnh nhất vùng phù hợp; mỗi vùng mạnh gấp đôi vùng trước, nối tiếp qua 2 đảo
@@ -58,7 +60,7 @@ namespace Beach
         /// → người chơi trung bình đủ tiền ở con thứ 12–13, ~72% đủ trong 15 con (mô phỏng scratchpad StarterEcon.cs).
         /// Riêng Cần thường = tiền 7 con đầu: con hướng dẫn + 3 con + Cực hiếm (con 5) + Huyền thoại (con 6) đảm bảo + 1 con nữa.
         static RodType[] rods;
-        /// Dữ liệu cần – trong Assets/Resources/Data/RodDatabase.asset (Inspector).
+        /// Dữ liệu cần – trong Assets/Data/Data/RodDatabase.asset (Inspector).
         public static RodType[] Rods
         {
             get
@@ -204,20 +206,20 @@ namespace Beach
         }
 
         // ---------------- lao móc (săn cá mập) ----------------
-        public const int HarpoonPrice = 1300;          // ≈ 3 con Biển khơi
-        public static readonly string[] HarpoonStatNames = { "Sức mạnh", "Tầm ném", "Tốc độ ném" };
-        static readonly float[] HarpoonBase = { 60f, 50f, 55f };      // nâng hết 3 chỉ số ≈ 33.000 (≈ 12 con Vực thẳm)
-        static readonly float[] HarpoonGrowth = { 1.6f, 1.55f, 1.6f };
+        public static int HarpoonPrice => Eco.harpoonPrice;          // ≈ 3 con Biển khơi
+        public static string[] HarpoonStatNames => Eco.harpoonStatNames;
+        static float[] HarpoonBase => Eco.harpoonBase;           // nâng hết 3 chỉ số ≈ 33.000 (≈ 12 con Vực thẳm)
+        static float[] HarpoonGrowth => Eco.harpoonGrowth;
         static readonly int[] hstats = new int[3];
 
         public static bool HasHarpoon { get; private set; }
         public static int HarpoonStat(int i) => hstats[i];
         /// Sát thương mỗi phát: 12 → 30.
-        public static float HarpoonDamageAt(int lv) => 12f + 1.8f * lv;
+        public static float HarpoonDamageAt(int lv) => Eco.harpoonDamageBase + Eco.harpoonDamagePerLevel * lv;
         /// Tầm ném (px tính từ người ném): 70 → 110.
-        public static float HarpoonRangeAt(int lv) => 70f + 4f * lv;
+        public static float HarpoonRangeAt(int lv) => Eco.harpoonRangeBase + Eco.harpoonRangePerLevel * lv;
         /// Giây giữa hai lần ném: 1.2 → 0.5.
-        public static float HarpoonCooldownAt(int lv) => 1.2f - 0.07f * lv;
+        public static float HarpoonCooldownAt(int lv) => Eco.harpoonCooldownBase - Eco.harpoonCooldownPerLevel * lv;
         public static float HarpoonDamage => HarpoonDamageAt(hstats[0]);
         public static float HarpoonRange => HarpoonRangeAt(hstats[1]);
         public static float HarpoonCooldown => HarpoonCooldownAt(hstats[2]);
@@ -250,11 +252,12 @@ namespace Beach
         }
 
         // ---------------- đảo băng ----------------
-        public const int IceSpeciesNeeded = 30, IceUnlockPrice = 48800;     // ≈ 20 con Vực thẳm (Cần vàng + Tàu cá lớn) + album 30 loài
+        public static int IceSpeciesNeeded => Eco.iceSpeciesNeeded;     // album 30 loài
+        public static int IceUnlockPrice => Eco.iceUnlockPrice;         // ≈ 20 con Vực thẳm (Cần vàng + Tàu cá lớn)
         /// THỬ NGHIỆM (chỉ trong Editor): true = tuyến Đảo Băng luôn mở sẵn. Đổi về false khi muốn chơi đúng luật.
         public static readonly bool DevIceOpen = false;      // readonly (không phải const) để trình biên dịch khỏi cảnh báo "code không chạy tới"
         /// Bản build thử nghiệm (define BIENDAO_TEST): số xu tối thiểu có sẵn khi mở game.
-        public const int TestMoney = 100000;
+        public static int TestMoney => Eco.testMoney;
         public static IslandId CurrentIsland { get; private set; }
         public static bool IceUnlocked { get; private set; }
 
@@ -332,7 +335,8 @@ namespace Beach
 
         /// Mở màn: lần cắn câu sau khi đã kéo được 4 con là Cực hiếm Cá Ngừ Vây Vàng, sau 5 con là Huyền thoại Cá Đèn Lồng
         /// (con hướng dẫn tính là con số 1). Mỗi suất chỉ một lần: cá sổng là mất suất.
-        public const int StarterEpicAt = 4, StarterLegendAt = 5;
+        public static int StarterEpicAt => Eco.starterEpicAt;
+        public static int StarterLegendAt => Eco.starterLegendAt;
         public static bool StarterEpicUsed { get; private set; }
         public static bool StarterLegendUsed { get; private set; }
         /// Lần cắn câu này có phải con đảm bảo không: 0 không · 1 Cực hiếm · 2 Huyền thoại. Gọi là dùng luôn suất.
@@ -368,7 +372,7 @@ namespace Beach
         static readonly bool[] aquariumBuilt = new bool[2];
         static readonly List<Catch>[] tanks = { new List<Catch>(), new List<Catch>() };
 
-        public static int AquariumPrice(IslandId id) => id == IslandId.Ice ? 27650 : 12750;   // ≈ 12 con Biển Tuyết / Biển sâu
+        public static int AquariumPrice(IslandId id) => id == IslandId.Ice ? Eco.aquariumPriceIce : Eco.aquariumPriceBeach;   // ≈ 12 con Biển Tuyết / Biển sâu
         public static bool AquariumBuilt(IslandId id) => aquariumBuilt[(int)id];
         public static IReadOnlyList<Catch> Tank(IslandId id) => tanks[(int)id];
 

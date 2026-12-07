@@ -6,14 +6,14 @@ using Beach.Pixel;
 using Beach.EditorTools;
 
 /// Menu BienDao/Dựng lại (đã chạy)/Xuất hình thú dữ (cá mập…): mỗi loài (cá mập thường, đầu búa, trắng, hải cẩu, Greenland, orca) một tấm atlas PNG
-/// (Assets/Art/Predators/Kinds/KindN.png) + PredatorArtAsset (Assets/Resources/Predators/KindN.asset, game tải theo loài).
-/// Hình dùng chung (lao, thanh máu, mũi tên, dây kéo xác, phao tiêu) → PNG lẻ Assets/Art/Predators/Parts + Resources/Predators/Common.asset.
+/// (Assets/Art/Predators/Kinds/KindN.png) + PredatorArtAsset (Assets/Data/Predators/KindN.asset, game tải theo loài).
+/// Hình dùng chung (lao, thanh máu, mũi tên, dây kéo xác, phao tiêu) → PNG lẻ Assets/Art/Predators/Parts + Data/Predators/Common.asset.
 static class PredatorArtBuilder
 {
     const string KindDir = "Assets/Art/Predators/Kinds";
     const string PartDir = "Assets/Art/Predators/Parts";
     const string LightDir = "Assets/Art/Lights";
-    const string DataDir = "Assets/Resources/Predators";
+    const string DataDir = "Assets/Data/Predators";
 
     [MenuItem("BienDao/Dựng lại (đã chạy)/Xuất hình thú dữ (cá mập…)")]
     static void Build()
@@ -35,7 +35,7 @@ static class PredatorArtBuilder
             SaveCommon();
             ArtBaker.EnsureAtlas(PartDir + "/PredatorParts.spriteatlas", PartDir);
             AssetDatabase.SaveAssets();
-            Debug.Log("[BienDao] Đã xuất hình thú dữ: Assets/Art/Predators + Assets/Resources/Predators.");
+            Debug.Log("[BienDao] Đã xuất hình thú dữ: Assets/Art/Predators + Assets/Data/Predators.");
         }
         finally
         {

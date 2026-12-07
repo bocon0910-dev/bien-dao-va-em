@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d015a788e639b549922b4b47b9deab7, type: 3}
+  m_Name: EconomyData
+  m_EditorClassIdentifier: BienDao::Beach.Data.EconomyData
+  startMoney: 30
+  testMoney: 100000
+  harpoonPrice: 1300
+  harpoonStatNames:
+  - "S\u1EE9c m\u1EA1nh"
+  - "T\u1EA7m n\xE9m"
+  - "T\u1ED1c \u0111\u1ED9 n\xE9m"
+  harpoonBase:
+  - 60
+  - 50
+  - 55
+  harpoonGrowth:
+  - 1.6
+  - 1.55
+  - 1.6
+  harpoonDamageBase: 12
+  harpoonDamagePerLevel: 1.8
+  harpoonRangeBase: 70
+  harpoonRangePerLevel: 4
+  harpoonCooldownBase: 1.2
+  harpoonCooldownPerLevel: 0.07
+  iceSpeciesNeeded: 30
+  iceUnlockPrice: 48800
+  aquariumPriceBeach: 12750
+  aquariumPriceIce: 27650
+  starterEpicAt: 4
+  starterLegendAt: 5

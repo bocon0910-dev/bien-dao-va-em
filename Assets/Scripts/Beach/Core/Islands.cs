@@ -31,9 +31,13 @@ namespace Beach
         public static void TravelTo(IslandId target)
         {
             if (Travelling) return;
+            if (IslandTravel.Instance == null)
+            {
+                Debug.LogError("[BienDao] Thiếu IslandTravel trong scene (Systems/IslandTravel) – không chuyển đảo được. Chạy menu BienDao/Đưa vào scene/Đặt IslandTravel vào scene.");
+                return;
+            }
             Travelling = true;
-            var go = new GameObject("IslandTravel");
-            go.AddComponent<IslandTravel>().Begin(target);
+            IslandTravel.Instance.Begin(target);
         }
 
         /// BeachGame gọi sau khi dựng xong cảnh.

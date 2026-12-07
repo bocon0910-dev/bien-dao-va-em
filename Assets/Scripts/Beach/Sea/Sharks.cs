@@ -22,12 +22,22 @@ namespace Beach
         public const int Seal = 3, Greenland = 4, Orca = 5, Kinds = 6;
         static bool IsIceKind(int k) => k >= Seal;
         // [hải cẩu, Greenland, orca]
-        static readonly float[] IceChase = { 66f, 48f, 70f }, IceDash = { 110f, 0f, 135f }, IceBite = { 40f, 60f, 120f }, IceKnock = { 26f, 34f, 70f };
+        // Số liệu thú săn nằm trong file Assets/Data/PredatorDatabase.asset (ô Systems/Sharks → Predator Database)
+        static Beach.Data.PredatorDatabase D => Beach.Data.PredatorDatabase.Load();
+        static float[] IceChase => D.iceChase;
+        static float[] IceDash => D.iceDash;
+        static float[] IceBite => D.iceBite;
+        static float[] IceKnock => D.iceKnock;
         // theo vùng biển băng 0..2: lúc yên ổn / đang bị đuổi
-        static readonly int[] IceCalm = { 1, 1, 1 }, IcePack = { 2, 2, 2 };
+        static int[] IceCalm => D.iceCalm;
+        static int[] IcePack => D.icePack;
         // biển băng thưa hơn biển Đảo Dừa: khó (đòn đau) nhưng không dồn dập
-        const float IceSpawnMin = 38f, IceSpawnMax = 65f, IceFirstMin = 14f, IceFirstMax = 24f, IcePackRush = 1.4f;
-        const float PredatorFromPort = 480f;          // biển băng: cách bến 480 m trở ra mới có thú dữ (ra hẳn khỏi bến mới gặp)
+        static float IceSpawnMin => D.iceSpawnMin;
+        static float IceSpawnMax => D.iceSpawnMax;
+        static float IceFirstMin => D.iceFirstMin;
+        static float IceFirstMax => D.iceFirstMax;
+        static float IcePackRush => D.icePackRush;
+        static float PredatorFromPort => D.predatorFromPort;          // biển băng: cách bến 480 m trở ra mới có thú dữ (ra hẳn khỏi bến mới gặp)
         const float BreachTime = 1.1f, RamTime = 1.0f;
 
         class Shark
@@ -53,43 +63,46 @@ namespace Beach
 
         // theo vùng 0..3: số cá mập tối đa, tốc độ đuổi, sát thương mỗi cú cắn
         // (thuyền: chèo 45 · máy 64 · tàu lớn 78 khi chạy hết tốc)
-        static readonly int[] MaxCount = { 0, 1, 1, 2 };      // lúc yên ổn: số cá mập tối đa lượn quanh thuyền
-        static readonly int[] MaxPack = { 0, 3, 4, 5 };       // đang bị đuổi: bầy kéo tới đông dần, tối đa chừng này con
-        static readonly float[] ChaseSpeed = { 0, 55, 64, 76 };
-        static readonly float[] BiteDamage = { 0, 50, 50, 50 };   // mỗi cú cắn 50 máu: thuyền chèo 2 phát, thuyền máy 5, tàu lớn 8
+        static int[] MaxCount => D.maxCount;      // lúc yên ổn: số cá mập tối đa lượn quanh thuyền
+        static int[] MaxPack => D.maxPack;       // đang bị đuổi: bầy kéo tới đông dần, tối đa chừng này con
+        static float[] ChaseSpeed => D.chaseSpeed;
+        static float[] BiteDamage => D.biteDamage;   // mỗi cú cắn 50 máu: thuyền chèo 2 phát, thuyền máy 5, tàu lớn 8
 
-        const float GreenlandNotice = 50f;     // cá mập Greenland lờ đờ: phải lướt sát qua mới bị để ý
+        static float GreenlandNotice => D.greenlandNotice;     // cá mập Greenland lờ đờ: phải lướt sát qua mới bị để ý
         const float NoticeRange = 130f, GiveUpRange = 210f, GiveUpTime = 3f, StalkTime = 2f;
-        const float RoamSpeed = 20f, LeaveSpeed = 42f, RestMin = 0.8f, RestMax = 1.2f;
+        static float RoamSpeed => D.roamSpeed;
+        static float LeaveSpeed => D.leaveSpeed;
+        const float RestMin = 0.8f, RestMax = 1.2f;
 
         // Cú lao: nhanh hơn mọi thuyền hiện có (tàu lớn 78) – chỉ một con tàu siêu tốc trong tương lai mới chạy thoát hẳn.
         // Né được bằng cách bẻ lái gấp lúc nó vừa phóng (cá mập lao gần như thẳng, quẹo chậm hơn thuyền).
-        static readonly float[] DashSpeed = { 0, 100, 110, 120 };
+        static float[] DashSpeed => D.dashSpeed;
         const float DashTime = 0.85f, WindTime = 0.35f, WindAfterBite = 0.25f;
         const float DashRange = 150f, DashCoolMin = 3.5f, DashCoolMax = 5.5f, DashTurn = 1.9f;
-        const float SpawnMin = 22f, SpawnMax = 40f, FirstSpawnMin = 5f, FirstSpawnMax = 9f;
-        const float CuriousSpeed = 16f;   // cá mập đang lượn ngầm: chỗ lượn trôi dần về phía thuyền (tò mò) → sớm muộn cũng chạm mặt
-        const float PackRush = 2.5f;     // đang bị đuổi / thuyền vừa bị cắn: đồng hồ gọi thêm cá mập chạy nhanh gấp bấy nhiêu (mùi máu)
+        static float SpawnMin => D.spawnMin;
+        static float SpawnMax => D.spawnMax;
+        static float FirstSpawnMin => D.firstSpawnMin;
+        static float FirstSpawnMax => D.firstSpawnMax;
+        static float CuriousSpeed => D.curiousSpeed;   // cá mập đang lượn ngầm: chỗ lượn trôi dần về phía thuyền (tò mò) → sớm muộn cũng chạm mặt
+        static float PackRush => D.packRush;     // đang bị đuổi / thuyền vừa bị cắn: đồng hồ gọi thêm cá mập chạy nhanh gấp bấy nhiêu (mùi máu)
         public const int ArrowDirs = 8, ArrowSize = 11;
 
         // ---- loài & săn bằng lao ----
         // tỉ lệ loài theo vùng (thường, đầu búa, trắng lớn)
-        static readonly float[][] KindOdds =
-        {
-            new[] { 1f, 0f, 0f },
-            new[] { 0.85f, 0.15f, 0f },          // Biển khơi
-            new[] { 0.30f, 0.60f, 0.10f },       // Biển sâu
-            new[] { 0f, 0.35f, 0.65f },          // Vực thẳm
-        };
+        static Vector3[] KindOdds => D.kindOdds;     // theo vùng 0..3: x thường, y đầu búa, z trắng lớn
         /// Số phát lao (chưa nâng cấp, 12 sát thương) để hạ từng loài.
-        static readonly int[] HitsToKill = { 8, 11, 14, 8, 14, 20 };
-        const float BaseHarpoon = 12f, RestDamageMul = 2f;
+        static int[] HitsToKill => D.hitsToKill;
+        static float BaseHarpoon => D.baseHarpoon;
+        static float RestDamageMul => D.restDamageMul;
 
         [Header("File dữ liệu + hình (mọi hệ thống khác đọc qua các ô này – bấm vào ô để tới file)")]
         [Tooltip("Hình từng loài thú săn: ô 0 Cá Mập Thường, 1 Đầu Búa, 2 Trắng Lớn, 3 Hải Cẩu Báo, 4 Greenland, 5 Cá Voi Sát Thủ.")]
         [SerializeField] PredatorArtAsset[] predatorArt = new PredatorArtAsset[8];
         [Tooltip("Hình dùng chung: lao bay / găm, thanh máu, mũi tên chỉ hướng, phao kéo xác.")]
         [SerializeField] PredatorArtAsset predatorCommon;
+        [Tooltip("Số liệu thú săn: máu, tốc độ, sát thương, số lượng, thời gian sinh (Assets/Data/PredatorDatabase.asset).")]
+        [SerializeField] Beach.Data.PredatorDatabase predatorData;
+        public Beach.Data.PredatorDatabase PredatorDb => predatorData;
         public PredatorArtAsset[] PredatorArt => predatorArt;
         public PredatorArtAsset PredatorCommon => predatorCommon;
 
@@ -131,7 +144,7 @@ namespace Beach
         float spawnTimer;
         bool wasSharkWater;
         // ---- yên ổn khi vừa ra vùng biển mới: SafeTime giây không sinh thêm cá mập / thủy quái nào ----
-        const float SafeTime = 60f;
+        static float SafeTime => D.safeTime;
         float safeT;
         int lastZone = -1;
 
@@ -251,7 +264,7 @@ namespace Beach
                 if (k == Orca && CountKind(Orca) >= 1) k = Seal;
                 return k;
             }
-            var odds = KindOdds[Mathf.Clamp(zone, 0, 3)];
+            var odds = KindOdds[Mathf.Clamp(zone, 0, KindOdds.Length - 1)];
             float rr = Random.value;
             for (int k = 0; k < 3; k++) { rr -= odds[k]; if (rr <= 0f) return k; }
             return 0;

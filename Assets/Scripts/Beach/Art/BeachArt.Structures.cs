@@ -39,6 +39,7 @@ namespace Beach
             }
         }
 
+#if UNITY_EDITOR
         /// Mặt đứng phía trước của sàn (độ dày ván) – tạo cảm giác sàn nổi trên mặt nước.
         static void DeckFace(PixelCanvas c, int x, int y, int w)
         {
@@ -297,5 +298,6 @@ namespace Beach
             c.Outline(C(22, 16, 22));
             return c.ToSprite(8, 13);   // đáy sprite nằm sát mặt quầy
         }
+#endif
     }
 }

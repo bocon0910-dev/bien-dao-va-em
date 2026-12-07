@@ -25,7 +25,7 @@ namespace Beach.Data
 
         // đọc qua ô Systems/Fishing → Fish Database (không tải ngầm theo đường dẫn)
         static readonly AssetLink.Slot<Beach.Fishing.FishingController, FishDatabase> slot = new AssetLink.Slot<Beach.Fishing.FishingController, FishDatabase>(
-            o => o.FishDb, "Systems/Fishing → Fish Database", AssetLink.EditorFile<FishDatabase>("Assets/Resources/Data/FishDatabase.asset"));
+            o => o.FishDb, "Systems/Fishing → Fish Database", AssetLink.EditorFile<FishDatabase>("Assets/Data/FishDatabase.asset"));
         static FishDatabase empty;
 
         /// File đang gán ở Systems/Fishing → Fish Database. Ô trống → lỗi đỏ + danh sách rỗng để game không vỡ.

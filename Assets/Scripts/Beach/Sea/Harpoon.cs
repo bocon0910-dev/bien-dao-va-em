@@ -63,6 +63,7 @@ namespace Beach
             player = p;
             fly = common.harpoonFly;
             poses = Beach.Fishing.FishingArtAsset.LoadPoses();
+            if (poses == null) { Debug.LogError("[Harpoon] Thiếu 24 hình tư thế câu (Systems/Fishing → Fishing Art → Poses): tắt lao cá.", this); enabled = false; return; }
             held = Instantiate(heldPrefab, transform, false); held.name = "HarpoonHeld"; held.gameObject.SetActive(true); held.enabled = false;
             shotPool = new PrefabPool<SpriteRenderer>(shotPrefab, transform, null, prewarm);
             for (int i = 0; i < shots.Length; i++) shots[i] = new Shot();

@@ -18,8 +18,10 @@ namespace Beach.UI
         public const int IconSize = 11;
         /// Bàn tay chỉ (ngón trỏ chỉ lên-trái). Đầu ngón trỏ nằm ở (HandTipX, HandTipY).
         public const int HandW = 14, HandH = 16, HandTipX = 1, HandTipY = 1;
+#if UNITY_EDITOR
         /// Chân dung thuyền trưởng (bán thân) PortraitSize×PortraitSize.
         public const int PortraitSize = 30;
+#endif
 
         static Color32 Ink => InventoryArt.Ink;
 
@@ -257,6 +259,7 @@ namespace Beach.UI
             c.Outline(Ink);
         }
 
+#if UNITY_EDITOR
         // =====================================================================
         //  BÀN TAY CHỈ 14×16 – ngón trỏ chỉ lên-trái, cổ tay áo ở dưới-phải
         // =====================================================================
@@ -413,5 +416,6 @@ namespace Beach.UI
             c.Outline(Ink);
             return c;
         }
+#endif
     }
 }

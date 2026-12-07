@@ -13,29 +13,40 @@ namespace Beach.UI
     public static class InventoryArt
     {
         public const int PanelW = 136, PanelH = 212;
+#if UNITY_EDITOR
         public const int InfoW = 128, InfoH = 80, ItemInfoH = 60;
+#endif
         public const int HudW = 28, HudH = 36, MoneyW = 70, MoneyH = 14;
         public const int Cols = 2, PerPage = 10;
 
         public static readonly Color32 Ink = C(16, 12, 26), Shadow = C(6, 8, 18);
+#if UNITY_EDITOR
         public static readonly Color32 Frame = C(78, 108, 168), Bg = C(20, 24, 46, 248);
+#endif
         public static readonly Color32 SlotBg = C(34, 42, 76), SlotIn = C(26, 32, 60), SlotEdge = C(52, 64, 108);
+#if UNITY_EDITOR
         public static readonly Color32 TabOn = C(48, 62, 110), TabOff = C(26, 32, 58);
+#endif
         public static readonly Color32 TextMain = C(255, 252, 244), TextDim = C(150, 164, 200), Gold = C(255, 214, 80);
 
+#if UNITY_EDITOR
         // ---------------- vùng bấm ----------------
         public static RectInt SlotRect(int i) => new RectInt(6 + (i % Cols) * 64, 38 + (i / Cols) * 31, 60, 28);
+#endif
         public static RectInt TabRect(int i) => TabRect(i, 2);
         /// Tab thứ i khi bảng có n tab (2 tab: rộng 61 px như cũ).
         public static RectInt TabRect(int i, int n) { int w = (PanelW - 12 - (n - 1) * 2) / n; return new RectInt(6 + i * (w + 2), 19, w, 15); }
         public static readonly RectInt CloseRect = new RectInt(PanelW - 18, 4, 12, 12);
+#if UNITY_EDITOR
         public static readonly RectInt PrevRect = new RectInt(6, 194, 22, 14);
         public static readonly RectInt NextRect = new RectInt(PanelW - 28, 194, 22, 14);
         public static RectInt ReleaseRect(bool confirm) =>
             confirm ? new RectInt(InfoW - 42, 61, 36, 14) : new RectInt(InfoW - 32, 61, 26, 14);
+#endif
 
         public static int Pages(int capacity) => Mathf.Max(1, (capacity + PerPage - 1) / PerPage);
 
+#if UNITY_EDITOR
         // =====================================================================
         //  BỘ VẼ DÙNG CHUNG
         // =====================================================================
@@ -47,6 +58,7 @@ namespace Beach.UI
             c.Rect(2, 2, W - 4, H - 4, Mul(border, 0.45f));
             c.Rect(3, 3, W - 6, H - 6, Bg);
         }
+#endif
 
         public static void ButtonFrame(PixelCanvas c, int ox, int oy, int w, int h)
         {
@@ -57,6 +69,7 @@ namespace Beach.UI
             c.Rect(ox + 1, oy + h - 2, w - 2, 1, Mul(fill, 0.7f));
         }
 
+#if UNITY_EDITOR
         /// Nút chữ nhật bo góc có nhãn ở giữa.
         public static void Button(PixelCanvas c, RectInt r, Color32 col, string label, Color32 textCol)
         {
@@ -67,6 +80,7 @@ namespace Beach.UI
             int tw = PixelFont.Measure(label);
             PixelFont.DrawShadowed(c, label, r.x + (r.width - tw + 1) / 2, r.y + (r.height - 7) / 2 - PixelFont.Above, textCol, Mul(col, 0.45f));
         }
+#endif
 
         public static void Header(PixelCanvas c, string title, string count, bool countWarn)
         {
@@ -84,8 +98,10 @@ namespace Beach.UI
             }
         }
 
+#if UNITY_EDITOR
         // ---------------- tab dạng icon ----------------
         public enum TabIcon { Fish, Items, Rod, Bag, Harpoon }
+#endif
         const int IconTabW = 24;
 
         /// Tab thứ i trong hàng n tab khi tab "active" đang chọn: tab chọn rộng ra (icon + tên), tab khác chỉ có icon.
@@ -97,37 +113,7 @@ namespace Beach.UI
             return new RectInt(x, 19, i == active ? wide : IconTabW, 15);
         }
 
-        public static void Tabs(PixelCanvas c, TabIcon[] icons, string[] names, int tab)
-        {
-            for (int i = 0; i < icons.Length; i++)
-            {
-                var r = TabRect(i, icons.Length, tab);
-                bool on = i == tab;
-                Color32 col = on ? TabOn : TabOff;
-                c.Rect(r.x + 1, r.y, r.width - 2, r.height, col);
-                c.Rect(r.x, r.y + 1, r.width, r.height - 1, col);
-                if (on) c.Rect(r.x + 1, r.y, r.width - 2, 1, C(120, 150, 214));
-                var ic = TabIconArt(icons[i]);
-                if (!on)
-                    for (int k = 0; k < ic.Px.Length; k++) { var p = ic.Px[k]; if (p.a > 0) ic.Px[k] = Lerp(p, TabOff, 0.45f); }
-                if (on)
-                {
-                    int tw = PixelFont.Measure(names[i]), total = ic.W + 3 + tw;
-                    int x0 = r.x + (r.width - total) / 2;
-                    Blit(c, ic, x0, r.y + 2);
-                    PixelFont.DrawShadowed(c, names[i], x0 + ic.W + 3, r.y + 1, TextMain, Shadow);
-                }
-                else Blit(c, ic, r.x + (r.width - ic.W) / 2, r.y + 2);
-            }
-            c.Rect(6, 34, PanelW - 12, 2, TabOn);
-        }
-
-        static void Blit(PixelCanvas dst, PixelCanvas src, int x0, int y0)
-        {
-            for (int y = 0; y < src.H; y++)
-                for (int x = 0; x < src.W; x++) { var p = src.Get(x, y); if (p.a > 0) dst.Set(x0 + x, y0 + y, p); }
-        }
-
+#if UNITY_EDITOR
         /// Icon 12x11 cho tab.
         public static PixelCanvas TabIconArt(TabIcon icon)
         {
@@ -185,76 +171,6 @@ namespace Beach.UI
             return c;
         }
 
-        public static void Tabs(PixelCanvas c, string[] names, int tab)
-        {
-            for (int i = 0; i < names.Length; i++)
-            {
-                var r = TabRect(i, names.Length);
-                bool on = i == tab;
-                Color32 col = on ? TabOn : TabOff;
-                c.Rect(r.x + 1, r.y, r.width - 2, r.height, col);
-                c.Rect(r.x, r.y + 1, r.width, r.height - 1, col);
-                if (on) c.Rect(r.x + 1, r.y, r.width - 2, 1, C(120, 150, 214));
-                int tw = PixelFont.Measure(names[i]);
-                PixelFont.DrawShadowed(c, names[i], r.x + (r.width - tw) / 2, r.y + 1, on ? TextMain : TextDim, Shadow);
-            }
-            c.Rect(6, 34, PanelW - 12, 2, TabOn);
-        }
-
-        public static void Pager(PixelCanvas c, int page, int pages)
-        {
-            if (pages <= 1) return;
-            Button(c, PrevRect, page > 0 ? C(60, 80, 136) : C(40, 46, 70), "<", page > 0 ? TextMain : TextDim);
-            Button(c, NextRect, page < pages - 1 ? C(60, 80, 136) : C(40, 46, 70), ">", page < pages - 1 ? TextMain : TextDim);
-            string s = "Trang " + (page + 1) + "/" + pages;
-            PixelFont.DrawShadowed(c, s, (PanelW - PixelFont.Measure(s)) / 2, PrevRect.y + 1 - PixelFont.Above + 3, TextDim, Shadow);
-        }
-
-        public enum SlotMark { None, Selected, Checked }
-
-        /// Ô chứa một con cá. priceTag: hiện giá bán ở đáy ô (cửa hàng).
-        public static void FishSlot(PixelCanvas c, RectInt r, Catch k, SlotMark mark, bool priceTag)
-        {
-            Color32 rc = FishData.RarityColor(k.Species.Rarity);
-            bool on = mark == SlotMark.Checked;
-            c.Rect(r.x, r.y, r.width, r.height, Mul(rc, 0.55f));
-            c.Rect(r.x + 1, r.y + 1, r.width - 2, r.height - 2, on ? Lerp(SlotBg, C(80, 200, 110), 0.25f) : SlotBg);
-            c.Rect(r.x + 1, r.y + 1, r.width - 2, 1, SlotIn);
-            c.Rect(r.x + 1, r.y + 1, 1, r.height - 2, SlotIn);
-            int cx = r.x + r.width / 2, cy = r.y + (priceTag ? 10 : r.height / 2 - 1);
-            for (int y = r.y + 2; y < r.y + r.height - 3; y++)
-                for (int x = r.x + 2; x < r.x + r.width - 2; x++)
-                {
-                    float dx = (x - cx) / 26f, dy = (y - cy) / 12f;
-                    float d = Mathf.Sqrt(dx * dx + dy * dy);
-                    if (d < 1f && Noise.Bayer(x, y) < (1 - d) * 0.6f) c.Set(x, y, Lerp(SlotBg, rc, 0.22f));
-                }
-            var art = FishData.Icon(k.Species, r.width - 6, priceTag ? 17 : r.height - 6);
-            FishArt.Blit(c, art, cx - art.W / 2, cy - art.H / 2);
-            c.Rect(r.x + 2, r.y + r.height - 3, r.width - 4, 1, rc);
-            if (k.Big) FishArt.Star(c, r.x + r.width - 8, r.y + 3, C(255, 196, 92));
-            if (priceTag)
-            {
-                string p = Money(FishData.Price(k));
-                int w = PixelFont.Measure(p) + 9;
-                int px = r.x + r.width - 3 - w, py = r.y + r.height - 12;
-                c.Rect(px - 1, py - 1, w + 2, 10, C(14, 16, 30, 230));
-                Coin(c, px, py);
-                PixelFont.Draw(c, p, px + 9, py + 1 - PixelFont.Above, Gold);
-            }
-            if (mark == SlotMark.Selected) Border(c, r, C(255, 244, 190));
-            if (on)
-            {
-                Border(c, r, C(120, 236, 140));
-                // dấu tích
-                int x = r.x + 3, y = r.y + 3;
-                c.Rect(x - 1, y - 1, 9, 8, C(40, 140, 70));
-                Color32 w = TextMain;
-                c.Set(x + 1, y + 3, w); c.Set(x + 2, y + 4, w); c.Set(x + 3, y + 5, w);
-                c.Set(x + 4, y + 4, w); c.Set(x + 5, y + 3, w); c.Set(x + 6, y + 2, w); c.Set(x + 6, y + 1, w);
-            }
-        }
-
         public static void EmptySlot(PixelCanvas c, RectInt r, bool locked)
         {
             c.Rect(r.x, r.y, r.width, r.height, locked ? C(30, 34, 54) : SlotEdge);
@@ -266,14 +182,6 @@ namespace Beach.UI
             c.Rect(x + 1, y, 5, 1, l); c.Set(x + 1, y + 1, l); c.Set(x + 5, y + 1, l); c.Set(x + 1, y + 2, l); c.Set(x + 5, y + 2, l);
             c.Rect(x, y + 3, 7, 5, l);
             c.Set(x + 3, y + 5, C(16, 18, 32));
-        }
-
-        static void Border(PixelCanvas c, RectInt r, Color32 col)
-        {
-            c.Rect(r.x - 1, r.y - 1, r.width + 2, 1, col);
-            c.Rect(r.x - 1, r.y + r.height, r.width + 2, 1, col);
-            c.Rect(r.x - 1, r.y, 1, r.height, col);
-            c.Rect(r.x + r.width, r.y, 1, r.height, col);
         }
 
         /// Đồng xu vàng 8x8, góc trên-trái tại (x, y).
@@ -288,6 +196,7 @@ namespace Beach.UI
             c.Rect(x + 5, y + 6, 2, 1, sh); c.Set(x + 6, y + 5, sh);
             c.Rect(x + 3, y + 2, 2, 4, sh); c.Set(x + 3, y + 2, hi);
         }
+#endif
 
         public static string Money(int v)
         {
@@ -296,6 +205,7 @@ namespace Beach.UI
             return s;
         }
 
+#if UNITY_EDITOR
         // =====================================================================
         //  ICON BALO / CẦN CÂU THEO CẤP
         // =====================================================================
@@ -433,36 +343,6 @@ namespace Beach.UI
             return c.ToSprite(10.5f, 21);
         }
 
-        /// Nút balo ở góc màn hình, kèm số cá đang có.
-        public static PixelCanvas Hud(int count, int max, int tier)
-        {
-            var c = new PixelCanvas(HudW, HudH);
-            ButtonFrame(c, 2, 1, 24, 24);
-            DrawBackpack(c, 7, 6, tier);
-            c.Outline(Ink);
-            string s = count + "/" + max;
-            var t = new PixelCanvas(HudW + 8, 9);
-            int w = PixelFont.Measure(s);
-            PixelFont.Draw(t, s, (t.W - w) / 2, 1 - PixelFont.Above, count >= max ? C(255, 132, 116) : TextMain);
-            t.Outline(Ink, true);
-            FishArt.Blit(c, t, -4, 26);
-            return c;
-        }
-
-        /// Ô hiển thị tiền ở góc trên-trái màn hình.
-        public static PixelCanvas MoneyHud(int money)
-        {
-            var c = new PixelCanvas(MoneyW, MoneyH);
-            string s = Money(money);
-            int w = Mathf.Min(MoneyW - 2, PixelFont.Measure(s) + 15);
-            c.Rect(1, 1, w, 12, C(20, 24, 46, 220));
-            c.Rect(2, 0, w - 2, 14, C(20, 24, 46, 220));
-            Coin(c, 3, 3);
-            PixelFont.Draw(c, s, 13, 4 - PixelFont.Above, Gold);
-            c.Outline(Ink);
-            return c;
-        }
-
         // =====================================================================
         //  HÒM ĐỒ
         // =====================================================================
@@ -489,94 +369,7 @@ namespace Beach.UI
             c.Outline(C(26, 18, 34));
             return c.ToSprite(9, 15);
         }
+#endif
 
-        // =====================================================================
-        //  BẢNG BALO
-        // =====================================================================
-        /// tab: 0 = cá, 1 = vật phẩm. selected: chỉ số tuyệt đối đang chọn (-1 nếu không).
-        public static PixelCanvas Panel(int tab, int page, int selected, IReadOnlyList<Catch> fish, int capacity)
-        {
-            var c = new PixelCanvas(PanelW, PanelH);
-            Window(c, Frame);
-            DrawBackpack(c, 6, 4, Progress.BagTier);
-            if (tab == 0) Header(c, "Balo", fish.Count + "/" + capacity, fish.Count >= capacity);
-            else Header(c, "Balo", null, false);
-            Tabs(c, new[] { TabIcon.Fish, TabIcon.Items }, new[] { "Cá", "Vật phẩm" }, tab);
-
-            if (tab == 0)
-            {
-                for (int s = 0; s < PerPage; s++)
-                {
-                    int i = page * PerPage + s;
-                    var r = SlotRect(s);
-                    if (i < fish.Count) FishSlot(c, r, fish[i], i == selected ? SlotMark.Selected : SlotMark.None, false);
-                    else EmptySlot(c, r, i >= capacity);
-                }
-                Pager(c, page, Pages(capacity));
-            }
-            else
-            {
-                for (int s = 0; s < PerPage; s++)
-                {
-                    var r = SlotRect(s);
-                    if (s > 1) { EmptySlot(c, r, false); continue; }
-                    c.Rect(r.x, r.y, r.width, r.height, C(120, 100, 60));
-                    c.Rect(r.x + 1, r.y + 1, r.width - 2, r.height - 2, SlotBg);
-                    if (s == 0) DrawBackpack(c, r.x + (r.width - 13) / 2, r.y + 7, Progress.BagTier);
-                    else DrawRod(c, r.x + (r.width - 18) / 2, r.y + 5, Progress.RodTier);
-                    if (s == selected) Border(c, r, C(255, 244, 190));
-                }
-            }
-            return c;
-        }
-
-        // =====================================================================
-        //  CỬA SỔ THÔNG TIN
-        // =====================================================================
-        public static PixelCanvas Info(Catch k, bool confirmRelease)
-        {
-            var c = new PixelCanvas(InfoW, InfoH);
-            Color32 rc = FishData.RarityColor(k.Species.Rarity);
-            Window(c, rc);
-            PixelFont.DrawShadowed(c, k.Species.Name, 7, 3, TextMain, Shadow);
-            PixelFont.DrawShadowed(c, FishData.RarityName(k.Species.Rarity), 7, 15, rc, Shadow);
-            int stars = (int)k.Species.Rarity + 1;
-            for (int i = 0; i < stars; i++) FishArt.Star(c, InfoW - 13 - i * 7, 20, rc);
-            Field(c, "Dài:", FishData.LengthText(k.Cm), 7, 27);
-            Field(c, "Nặng:", FishData.WeightText(k.Kg), 7, 39);
-            Field(c, "Nơi bắt:", string.IsNullOrEmpty(k.Place) ? "?" : k.Place, 7, 51);
-            Field(c, "Giá:", Money(FishData.Price(k)) + " xu", 7, 63);
-
-            var b = ReleaseRect(confirmRelease);
-            Button(c, b, confirmRelease ? C(196, 56, 62) : C(52, 116, 108), confirmRelease ? "Chắc?" : "Thả", TextMain);
-            return c;
-        }
-
-        public static PixelCanvas ItemInfo(int item)
-        {
-            var c = new PixelCanvas(InfoW, ItemInfoH);
-            Window(c, C(200, 170, 100));
-            if (item == 0)
-            {
-                var b = Progress.Bag;
-                PixelFont.DrawShadowed(c, b.Name, 7, 3, TextMain, Shadow);
-                Field(c, "Sức chứa:", b.Capacity + " con cá", 7, 16);
-                PixelFont.DrawShadowed(c, "Nâng cấp ở nhà bè", 7, 29, TextDim, Shadow);
-            }
-            else
-            {
-                PixelFont.DrawShadowed(c, Progress.RodName, 7, 3, TextMain, Shadow);
-                Field(c, "Sức kéo:", Mathf.RoundToInt(Progress.RodPower).ToString(), 7, 16);
-                Field(c, "May mắn:", "+" + Progress.Luck, 7, 29);
-                PixelFont.DrawShadowed(c, "Hợp: " + Progress.Rod.Zone, 7, 42, TextDim, Shadow);
-            }
-            return c;
-        }
-
-        public static void Field(PixelCanvas c, string label, string value, int x, int top)
-        {
-            PixelFont.DrawShadowed(c, label, x, top, TextDim, Shadow);
-            PixelFont.DrawShadowed(c, value, x + PixelFont.Measure(label) + 4, top, TextMain, Shadow);
-        }
     }
 }

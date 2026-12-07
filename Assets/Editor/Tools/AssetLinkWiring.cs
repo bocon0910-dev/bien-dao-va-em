@@ -25,7 +25,7 @@ using Beach.UI;
 /// </summary>
 static class AssetLinkWiring
 {
-    const string R = "Assets/Resources/";
+    const string R = "Assets/Data/";
 
     [MenuItem("BienDao/Công cụ/Nối file dữ liệu + hình vào hệ thống", priority = 40)]
     static void Run()
@@ -39,6 +39,9 @@ static class AssetLinkWiring
         Create<RodDatabase>(R + "Data/RodDatabase.asset", filled);
         Create<BoatDatabase>(R + "Data/BoatDatabase.asset", filled);
         Create<FightTuning>(R + "Data/FightTuning.asset", filled);
+        Create<EconomyData>(R + "EconomyData.asset", filled);
+        Create<PredatorDatabase>(R + "PredatorDatabase.asset", filled);
+        Create<AchievementDatabase>(R + "AchievementDatabase.asset", filled);
         SeaAreaSceneBuilder.EnsureSets(out _, out _);
 
         // ---------- 2. prefab dùng chung ----------
@@ -57,6 +60,9 @@ static class AssetLinkWiring
             c |= FillArray<Sharks>(root, "Systems/Sharks", "predatorArt", 8, i => i <= 5 ? R + "Predators/Kind" + i + ".asset" : null, filled, empty);
             c |= Fill<Sharks>(root, "Systems/Sharks", filled, empty, ("predatorCommon", R + "Predators/Common.asset"));
             c |= Fill<QuestUI>(root, "Systems/Quests", filled, empty, ("questDatabase", "Assets/Data/QuestDatabase.asset"));
+            c |= Fill<Beach.UI.ShopUI>(root, "Systems/Shop", filled, empty, ("economyData", R + "EconomyData.asset"));
+            c |= Fill<Sharks>(root, "Systems/Sharks", filled, empty, ("predatorData", R + "PredatorDatabase.asset"));
+            c |= Fill<Beach.UI.AchievementUI>(root, "Systems/Achievements", filled, empty, ("achievementData", R + "AchievementDatabase.asset"));
             c |= Fill<Lighthouse>(root, "Systems/Lighthouse", filled, empty, ("khaiDialogue", "Assets/Data/Dialogues/LaoKhai.asset"));
             c |= Fill<SeaWonders>(root, "Systems/SeaWonders", filled, empty, ("wondersArt", R + "Offshore/Wonders.asset"));
             c |= Fill<Lighthouse>(root, "Systems/Lighthouse", filled, empty, ("isleArt", R + "Offshore/Lighthouse.asset"));

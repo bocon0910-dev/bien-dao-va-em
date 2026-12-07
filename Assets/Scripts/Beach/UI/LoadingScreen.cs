@@ -31,11 +31,17 @@ namespace Beach
         /// Đã bấm "Bấm để tiếp tục" (đang mờ dần hoặc đã xong) – BeachGame bật game lên từ lúc này.
         public bool Continued => phase == Phase.Fade || phase == Phase.Done;
 
+        /// Dùng LoadingScreen đặt sẵn trong scene (Systems/LoadingScreen) – không tạo object lúc chạy.
         public static LoadingScreen Create(Camera cam, Material unlit, LoadingView view)
         {
-            var go = new GameObject("LoadingScreen");
-            go.layer = Layer;
-            var ls = go.AddComponent<LoadingScreen>();
+            var ls = FindAnyObjectByType<LoadingScreen>(FindObjectsInactive.Include);
+            if (ls == null)
+            {
+                Debug.LogError("[BienDao] Thiếu LoadingScreen trong scene (Systems/LoadingScreen) – chạy menu BienDao/Đưa vào scene/Đặt IslandTravel + LoadingScreen vào scene. Bỏ qua màn loading.");
+                BeachGame.MarkContinued();          // không có màn loading: coi như đã "bấm tiếp tục" (giống Abort)
+                return null;
+            }
+            ls.gameObject.layer = Layer;
             ls.view = view;
             ls.Build(cam, unlit);
             return ls;

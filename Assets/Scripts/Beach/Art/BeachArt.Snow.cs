@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 using Beach.Pixel;
 using static Beach.Pixel.Pal;
@@ -368,11 +369,6 @@ namespace Beach
             return c.ToSprite(cx + 0.5f, baseY + 0.5f);
         }
 
-        // =====================================================================
-        //  BỤI CÂY ĐÓNG BĂNG – cành khô, tuyết đọng, đôi khi có quả mọng đỏ
-        // =====================================================================
-        public static Sprite SnowShrub(int seed) => SnowShrubCanvas(seed).ToSprite(7.5f, 11);
-
         public static PixelCanvas SnowShrubCanvas(int seed)
         {
             var c = new PixelCanvas(15, 12);
@@ -702,3 +698,4 @@ namespace Beach
         }
     }
 }
+#endif

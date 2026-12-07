@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering.Universal;
 using Beach.Fishing;
 using Beach.Pixel;
 
@@ -19,6 +18,11 @@ namespace Beach.UI
         public static bool IsOpen { get; private set; }
         public static bool Near { get; private set; }
 
+        [Header("File dữ liệu (mọi hệ thống khác đọc qua ô này)")]
+        [Tooltip("Số liệu kinh tế: giá lao, phí mở Đảo Băng, giá thủy cung, tiền khởi đầu… (Assets/Data/EconomyData.asset).")]
+        [SerializeField] Beach.Data.EconomyData economyData;
+        public Beach.Data.EconomyData EconomyDb => economyData;
+
         // vị trí lấy từ prefab ông Tư trong scene (Interactable); chưa có trong scene (Đảo Băng) → giá trị mặc định
         static readonly Vector2 DefNpcPos = new Vector2(224, 255);
         static readonly Rect DefTalkZone = new Rect(200, 262, 50, 32);
@@ -30,72 +34,39 @@ namespace Beach.UI
 
         PlayerController player;
         Camera cam;
-        UiKit.Surface panel;
-        ShopView view;             // bảng Canvas đặt trong scene (UI/View/ShopPanel); không có thì vẽ bảng cũ
-        SpriteRenderer dim, badge, npc, dollar, toast;
-        Sprite badgeA, badgeB;
-        Material badgeMat;      // giữ để dựng icon dự phòng muộn
-        Sprite[] npcFrames;
-        Light2D dollarLight;
-        readonly Dictionary<string, Sprite> toastCache = new Dictionary<string, Sprite>();
+        ShopView view;             // bảng Canvas đặt trong scene (UI/View/ShopPanel)
 
         int page;
         readonly HashSet<int> picked = new HashSet<int>();
         bool dirty;
         int drawnVersion = -1;
-        float openT, toastT = 99f;
 
         // =====================================================================
         public void Build(PlayerController p, Camera camera, Material lit, Material unlit)
         {
-            player = p; cam = camera; badgeMat = unlit;
+            player = p; cam = camera;
             IsOpen = false; Near = false;
             instance = this;
 
-            if (Interactable.Get(SpotRole.Shop) == null)      // TẠM cho Đảo Băng (chưa có scene riêng): vẽ NPC bằng code
+            if (Interactable.Get(SpotRole.Shop) == null)
             {
-                npcFrames = Islands.IsIce ? BeachArt.IceMerchant() : ShopArt.Merchant();
-                npc = UiKit.NewSr("OngTu", transform, lit, BeachLayout.Order(NpcPos.y));
-                npc.enabled = true;
-                npc.sprite = npcFrames[0];
-                npc.transform.position = BeachLayout.ToWorld(NpcPos);
-
-                dollar = UiKit.NewSr("DollarMark", transform, unlit, OrderBadge - 1);
-                dollar.sprite = ShopArt.DollarMark();
-                dollar.enabled = true;
-                var lgo = new GameObject("DollarLight");
-                lgo.transform.SetParent(transform, false);
-                dollarLight = lgo.AddComponent<Light2D>();
-                dollarLight.lightType = Light2D.LightType.Sprite;
-                dollarLight.lightCookieSprite = BeachArt.LightCookie(18);
-                dollarLight.color = new Color(1f, 0.82f, 0.3f);
-                dollarLight.intensity = 0.8f;
+                Debug.LogError("[BienDao] Scene thiếu NPC Ông Tư (prefab Assets/Prefabs/NPC/OngTu hoặc OngTu_Ice, Interactable role = Shop) – tiệm bán cá bị tắt.");
+                enabled = false; return;
             }
 
             view = ShopView.Instance;
-            if (view != null)
+            if (view == null)
             {
-                view.SlotClicked = ClickSlot;
-                view.PrevClicked = () => ClickPage(-1);
-                view.NextClicked = () => ClickPage(1);
-                view.AllClicked = ClickAll;
-                view.SellClicked = ClickSell;
-                view.CloseClicked = () => { if (IsOpen) Close(); };
-                view.panel.Hide();
-                return;
+                Debug.LogError("[BienDao] Scene thiếu bảng ShopView (UI/View/ShopPanel trong prefab UI) – tiệm bán cá bị tắt.");
+                enabled = false; return;
             }
-            panel = new UiKit.Surface("ShopPanel", InventoryArt.PanelW, ShopArt.ShopH, cam.transform, unlit, OrderPanel);
-            dim = UiKit.Dim(cam.transform, unlit, OrderDim);
-            toast = UiKit.NewSr("ShopToast", cam.transform, unlit, OrderToast);
-        }
-
-        // icon vẽ bằng code chỉ dựng khi chưa có PNG HeadBadge (lười: đường chính không tốn gì)
-        void EnsureFallbackBadge()
-        {
-            if (badge != null) return;
-            badgeA = ShopArt.ShopBadge(false);
-            badgeB = ShopArt.ShopBadge(true);
-            badge = UiKit.NewSr("ShopBadge", transform, badgeMat, OrderBadge);
+            view.SlotClicked = ClickSlot;
+            view.PrevClicked = () => ClickPage(-1);
+            view.NextClicked = () => ClickPage(1);
+            view.AllClicked = ClickAll;
+            view.SellClicked = ClickSell;
+            view.CloseClicked = () => { if (IsOpen) Close(); };
+            view.panel.Hide();
         }
 
         // =====================================================================
@@ -119,7 +90,6 @@ namespace Beach.UI
             {
                 UiKit.Consume();
                 if (esc) Close();
-                else if (pointer && view == null) Tap(sp);
             }
             UpdateVisuals(p);
         }
@@ -130,10 +100,10 @@ namespace Beach.UI
             UiKit.Consume();
             player.Locked = true;
             player.Facing = BeachArt.Facing.Up;
-            page = 0; openT = 0;
+            page = 0;
             picked.Clear();
             dirty = true;
-            if (view != null) view.panel.Show();
+            view.panel.Show();
         }
 
         void Close()
@@ -141,7 +111,7 @@ namespace Beach.UI
             IsOpen = false;
             player.Locked = false;
             picked.Clear();
-            if (view != null) view.panel.Hide();
+            view.panel.Hide();
         }
 
         /// Xem thử từ ShopView (Play mode): mở bảng ngay, không cần đứng trước quầy.
@@ -163,23 +133,6 @@ namespace Beach.UI
             if (s == null || !IsOpen || Backpack.Fish.Count == 0) return null;
             var r = s.picked.Count == 0 ? ShopArt.AllRect : ShopArt.SellRect;
             return new Vector2(-InventoryArt.PanelW / 2f + r.x + r.width / 2f, s.PanelCy - ShopArt.ShopH / 2f + r.y + r.height / 2f);
-        }
-
-        void Tap(Vector2 sp)
-        {
-            Vector2 pp = sp - new Vector2(-InventoryArt.PanelW / 2f, PanelCy - ShopArt.ShopH / 2f);
-            if (!UiKit.In(pp, new RectInt(0, 0, InventoryArt.PanelW, ShopArt.ShopH))) { Close(); return; }
-            if (UiKit.In(pp, InventoryArt.CloseRect, 3)) { Close(); return; }
-
-            // chọn cá (bấm lần nữa để bỏ chọn), chọn tất cả, bán
-            var fish = Backpack.Fish;
-            int pages = InventoryArt.Pages(Mathf.Max(fish.Count, 1));
-            if (pages > 1 && UiKit.In(pp, InventoryArt.PrevRect, 2)) { ClickPage(-1); return; }
-            if (pages > 1 && UiKit.In(pp, InventoryArt.NextRect, 2)) { ClickPage(1); return; }
-            for (int s = 0; s < InventoryArt.PerPage; s++)
-                if (UiKit.In(pp, InventoryArt.SlotRect(s), 1)) { ClickSlot(s); return; }
-            if (UiKit.In(pp, ShopArt.AllRect, 2)) { ClickAll(); return; }
-            if (UiKit.In(pp, ShopArt.SellRect, 2)) ClickSell();
         }
 
         void ClickPage(int d)
@@ -223,18 +176,7 @@ namespace Beach.UI
             dirty = true;
         }
 
-        void ShowToast(string text, Color32 col)
-        {
-            if (view != null) { view.toast.Show(text, col); return; }
-            string key = text + col.r;
-            if (!toastCache.TryGetValue(key, out var s))
-            {
-                s = UiKit.TipSprite(new[] { text }, col);
-                toastCache[key] = s;
-            }
-            toast.sprite = s;
-            toastT = 0;
-        }
+        void ShowToast(string text, Color32 col) => view.toast.Show(text, col);
 
         bool HitBadge(Vector2 sp, Vector2 playerMap)
         {
@@ -245,62 +187,8 @@ namespace Beach.UI
         // =====================================================================
         void UpdateVisuals(Vector2 p)
         {
-            float time = Time.time;
-
-            if (npc != null)        // NPC vẽ bằng code (Đảo Băng); trong scene thì Animator của prefab lo
-            {
-                // ông Tư: thở + chớp mắt
-                bool blink = Mathf.Repeat(time, 3.3f) < 0.13f;
-                npc.sprite = blink ? npcFrames[2] : npcFrames[Mathf.FloorToInt(time / 0.7f) % 2];
-
-                // dấu $ nhảy lên xuống
-                int[] hop = { 0, 1, 2, 3, 3, 2, 1, 0 };
-                int h = hop[Mathf.FloorToInt(time * 8f) % hop.Length];
-                Vector2 dp = NpcPos + new Vector2(0, -25 - h);
-                dollar.transform.position = BeachLayout.ToWorld(dp);
-                dollarLight.transform.position = BeachLayout.ToWorld(dp + new Vector2(0, -6));
-                dollarLight.intensity = 0.65f + 0.2f * Mathf.Sin(time * 4f);
-            }
-
-            // icon trên đầu người chơi
-            bool useFallback = Near && !Beach.UI.HeadBadge.Show("shop");
-            if (useFallback) EnsureFallbackBadge();
-            if (badge != null) badge.enabled = useFallback;
-            if (useFallback)
-            {
-                int bob = Mathf.FloorToInt(time * 2.5f) % 2;
-                badge.sprite = Mathf.FloorToInt(time * 2f) % 2 == 0 ? badgeA : badgeB;
-                badge.transform.position = BeachLayout.ToWorld(p + new Vector2(0, -25 - bob));
-            }
-
-            if (view != null)       // bảng + thông báo nằm trên Canvas: chỉ cần cập nhật nội dung
-            {
-                if (IsOpen && (dirty || drawnVersion != Progress.Version)) Redraw();
-                return;
-            }
-
-            // bảng
-            dim.enabled = IsOpen;
-            panel.Sr.enabled = IsOpen;
-            if (IsOpen)
-            {
-                if (dirty || drawnVersion != Progress.Version) Redraw();
-                openT += Time.deltaTime;
-                float k = Mathf.Clamp01(openT / 0.12f);
-                panel.Place(0, PanelCy + Mathf.Round((1 - k) * (1 - k) * 10f));
-                dim.color = new Color(1, 1, 1, 0.6f * k);
-            }
-
-            // thông báo nổi phía trên bảng
-            toastT += Time.deltaTime;
-            toast.enabled = toastT < 1.6f;
-            if (toast.enabled)
-            {
-                float y = PanelCy - ShopArt.ShopH / 2f - 4;          // đứng yên (chữ nhích từng pixel trông nhoè trên điện thoại)
-                toast.transform.localPosition = new Vector3(0, BeachLayout.Snap(-y / BeachLayout.PPU), 10);
-                float a = toastT > 1.2f ? 1f - (toastT - 1.2f) / 0.4f : 1f;
-                toast.color = new Color(1, 1, 1, Mathf.Ceil(a * 4f) / 4f);
-            }
+            if (Near) Beach.UI.HeadBadge.Show("shop");      // icon trên đầu người chơi = HeadBadge trong prefab Player
+            if (IsOpen && (dirty || drawnVersion != Progress.Version)) Redraw();
         }
 
         void Redraw()
@@ -308,8 +196,7 @@ namespace Beach.UI
             var fish = Backpack.Fish;
             picked.RemoveWhere(i => i >= fish.Count);
             page = Mathf.Clamp(page, 0, InventoryArt.Pages(Mathf.Max(fish.Count, 1)) - 1);
-            if (view != null) view.Refresh(page, picked, fish, Backpack.Capacity);
-            else panel.Draw(ShopArt.SellPanel(page, picked, fish, Backpack.Capacity));
+            view.Refresh(page, picked, fish, Backpack.Capacity);
             drawnVersion = Progress.Version;
             dirty = false;
         }

@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb0db0166d235834eb07fb9b93274bbb, type: 3}
+  m_Name: PredatorDatabase
+  m_EditorClassIdentifier: BienDao::Beach.Data.PredatorDatabase
+  hitsToKill: 080000000b0000000e000000080000000e00000014000000
+  baseHarpoon: 12
+  restDamageMul: 2
+  iceChase:
+  - 66
+  - 48
+  - 70
+  iceDash:
+  - 110
+  - 0
+  - 135
+  iceBite:
+  - 40
+  - 60
+  - 120
+  iceKnock:
+  - 26
+  - 34
+  - 70
+  iceCalm: 010000000100000001000000
+  icePack: 020000000200000002000000
+  iceSpawnMin: 38
+  iceSpawnMax: 65
+  iceFirstMin: 14
+  iceFirstMax: 24
+  icePackRush: 1.4
+  predatorFromPort: 480
+  maxCount: 00000000010000000100000002000000
+  maxPack: 00000000030000000400000005000000
+  chaseSpeed:
+  - 0
+  - 55
+  - 64
+  - 76
+  biteDamage:
+  - 0
+  - 50
+  - 50
+  - 50
+  dashSpeed:
+  - 0
+  - 100
+  - 110
+  - 120
+  kindOdds:
+  - {x: 1, y: 0, z: 0}
+  - {x: 0.85, y: 0.15, z: 0}
+  - {x: 0.3, y: 0.6, z: 0.1}
+  - {x: 0, y: 0.35, z: 0.65}
+  spawnMin: 22
+  spawnMax: 40
+  firstSpawnMin: 5
+  firstSpawnMax: 9
+  packRush: 2.5
+  safeTime: 60
+  roamSpeed: 20
+  leaveSpeed: 42
+  curiousSpeed: 16
+  greenlandNotice: 50

@@ -46,14 +46,14 @@ namespace Beach
             return r;
         }
 
-        /// Hình tàu loại `type`: file gán ở ô Systems/Boat → Ship Art [type]; ô trống thì tạm vẽ bằng code.
+        /// Hình tàu loại `type`: file gán ở ô Systems/Boat → Ship Art [type]; ô trống thì báo lỗi và trả null.
         public static BeachArt.ShipSet Load(int type, int onlyDir = -1)
         {
             var arr = slot.Value;
             var a = arr != null && type >= 0 && type < arr.Length ? arr[type] : null;
             if (a != null) return a.ToSet();
-            Debug.LogWarning("[BienDao] Ô Systems/Boat → Ship Art [" + type + "] trống – kéo file Ship" + type + " vào (hoặc BienDao/Công cụ/Nối file dữ liệu + hình vào hệ thống). Tạm vẽ bằng code.");
-            return BeachArt.MotorBoatSet(type, onlyDir);
+            AssetLink.Missing("Systems/Boat → Ship Art [" + type + "] (kéo file Ship" + type + " vào, hoặc BienDao/Công cụ/Nối file dữ liệu + hình vào hệ thống)");
+            return null;
         }
     }
 }

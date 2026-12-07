@@ -7,7 +7,7 @@ namespace Beach
     ///  - Cách chuẩn: SpriteRenderer dùng ô trắng VignetteQuad.png + Material Vignette.mat (shader Beach/Vignette).
     ///    Chỉnh màu / độ tối / độ dày viền / số nấc dither ngay trên Material. Script này chỉ phóng ô cho phủ vừa màn hình
     ///    và báo cỡ vùng (px game) cho shader – tự chạy lại khi xoay máy / đổi cỡ cửa sổ.
-    ///  - Giàn giáo tạm (chưa chạy menu BienDao/Dựng lại (đã chạy)/Camera + ánh sáng + viền tối): vẽ ảnh viền bằng code như cũ.
+    ///  - Thiếu sprite hoặc Material Vignette → báo lỗi, không vẽ thay thế.
     /// </summary>
     [ExecuteAlways, RequireComponent(typeof(SpriteRenderer))]
     public class VignetteFit : MonoBehaviour
@@ -44,13 +44,8 @@ namespace Beach
                 block.SetVector(SizeId, new Vector4(w, h, 0, 0));
                 sr.SetPropertyBlock(block);
             }
-            else
-            {
-                // GIÀN GIÁO TẠM: vẽ lại ảnh viền theo bề ngang (như bản cũ)
-                if (!Application.isPlaying) return;
-                sr.sprite = BeachArt.Vignette(w, h);
-                transform.localScale = Vector3.one;
-            }
+            else if (Application.isPlaying)
+                Debug.LogError("[BienDao] Main Camera → Vignette: SpriteRenderer thiếu Sprite (VignetteQuad) hoặc Material Vignette.mat (shader Beach/Vignette).", this);
         }
 
 #if UNITY_EDITOR

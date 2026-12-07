@@ -18,7 +18,7 @@ static class FishingRigBuilder
     const float HudZ = 10f;        // z con của camera, y như code cũ đặt lúc chạy
 
     [MenuItem("BienDao/Đưa vào scene/Bộ câu cá")]
-    static void Build()
+    internal static void Build()
     {
         if (EditorApplication.isPlaying) { EditorUtility.DisplayDialog("Đang Play", "Hãy tắt Play trước.", "OK"); return; }
         var ctrl = Object.FindAnyObjectByType<FishingController>(FindObjectsInactive.Include);

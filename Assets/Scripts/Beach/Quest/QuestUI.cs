@@ -26,33 +26,21 @@ namespace Beach.UI
         [SerializeField] QuestDatabase questDatabase;
         public QuestDatabase QuestDb => questDatabase;
 
-        public const int CardW = 100, CardMaxH = 50, RowH = 11;
-        public const int DlgW = 172, DlgH = 56, DlgTextX = 40, DlgTextW = DlgW - DlgTextX - 6;
-        const int OrderCard = 3149, OrderArrow = 3153, OrderHand = 3430, OrderTip = 3431, OrderDim = 3436, OrderDialog = 3440;
+        public const int CardW = 100;
+        public const int DlgW = 172, DlgTextX = 40, DlgTextW = DlgW - DlgTextX - 6;
         const int ArrowSize = 11, ArrowDirs = 8;
 
 
-        static readonly Color32 Mint = C(120, 236, 150), MintDark = C(46, 150, 92), PlaceCol = C(140, 206, 236);
-        static readonly Color32 TipCol = C(255, 238, 150);
+        static readonly Color32 Mint = C(120, 236, 150), MintDark = C(46, 150, 92);     // chỉ cho ArrowCanvas (công cụ Editor nướng PNG mũi tên)
 
 
         PlayerController player;
         Camera cam;
-        UiKit.Surface card, dialog;
-        PixelCanvas cardC, dlgC;
-        SpriteRenderer arrow, hand, tip, dim;
-        Sprite[] arrowSprites;
-        Sprite handUp, handDown;
-        PixelCanvas[] icons;
-        QuestView view;            // thẻ / mũi tên / bàn tay / mẹo trên Canvas (UI/View/Quest); không có thì vẽ bằng code cũ
-        DialogView dlgView;        // hộp thoại trên Canvas (UI/View/Dialog); không có thì vẽ bằng code cũ
-        readonly Dictionary<string, Sprite> faceFallback = new Dictionary<string, Sprite>();
-        readonly Dictionary<string, PixelCanvas> faceCanvas = new Dictionary<string, PixelCanvas>();
-        readonly Dictionary<string, Sprite> textCache = new Dictionary<string, Sprite>();
+        QuestView view;            // thẻ / mũi tên / bàn tay / mẹo trên Canvas (UI/View/Quest)
+        DialogView dlgView;        // hộp thoại trên Canvas (UI/View/Dialog)
 
         // ---- thẻ ----
         long drawnKey = long.MinValue;
-        int cardH = 25;
         readonly Queue<QuestDef> doneQueue = new Queue<QuestDef>();
         QuestDef showingDone;
         float doneT, slideT = 1f, startT;
@@ -72,19 +60,8 @@ namespace Beach.UI
         /// Đang nói chuyện với ai (null = không) – NPC dùng để đổi khung hình "đang nói".
         public static string TalkingWith { get; private set; }
         string speaker = "Thuyền trưởng";
-        PixelCanvas talkA, talkB;
         string talkId;
         bool npcTalk;
-
-        /// Mở hộp thoại với một NPC bất kỳ (tên, các câu, chân dung thường / đang nói).
-        public static void Talk(string who, string[] text, PixelCanvas portraitIdle, PixelCanvas portraitTalk)
-        {
-            var q = instance;
-            if (q == null || q.dialogOpen) return;
-            q.OpenDialog(text, false);
-            q.speaker = who; q.talkA = portraitIdle; q.talkB = portraitTalk; q.talkId = null; q.npcTalk = true;
-            TalkingWith = who;
-        }
 
         /// Mở hộp thoại theo file hội thoại (người nói + chân dung + các câu nằm trong file).
         public static void Talk(DialogueAsset d)
@@ -97,9 +74,9 @@ namespace Beach.UI
         public static void Talk(string who, string[] text, string portraitId)
         {
             var q = instance;
-            if (q == null || q.dialogOpen) return;
+            if (q == null || q.dialogOpen || q.dlgView == null) return;
             q.OpenDialog(text, false);
-            q.speaker = who; q.talkA = q.talkB = null; q.talkId = portraitId; q.npcTalk = true;
+            q.speaker = who; q.talkId = portraitId; q.npcTalk = true;
             TalkingWith = who;
         }
         static QuestUI instance;
@@ -114,29 +91,13 @@ namespace Beach.UI
 
             view = QuestView.Instance;
             dlgView = DialogView.Instance;
-            if (dlgView != null) dlgView.Hide();
-            else
+            if (view == null || dlgView == null)
             {
-                dialog = new UiKit.Surface("CaptainDialog", DlgW, DlgH, cam.transform, unlit, OrderDialog);
-                dlgC = new PixelCanvas(DlgW, DlgH);
-                dim = UiKit.Dim(cam.transform, unlit, OrderDim);
+                Debug.LogError("[BienDao] Thiếu " + (view == null ? "QuestView (UI/View/Quest)" : "DialogView (UI/View/Dialog)") + ": kéo prefab Assets/Prefabs/Shared/UI.prefab vào scene. Nhiệm vụ / hội thoại bị tắt.");
+                enabled = false;
+                return;
             }
-            if (view == null)
-            {
-                // Canvas chưa dựng (menu BienDao/Dựng lại (đã chạy)/Giao diện/7): vẽ bằng code cũ
-                card = new UiKit.Surface("QuestCard", CardW, CardMaxH, cam.transform, unlit, OrderCard);
-                cardC = new PixelCanvas(CardW, CardMaxH);
-                arrow = UiKit.NewSr("QuestArrow", cam.transform, unlit, OrderArrow);
-                hand = UiKit.NewSr("TutorialHand", cam.transform, unlit, OrderHand);
-                tip = UiKit.NewSr("TutorialTip", cam.transform, unlit, OrderTip);
-
-                arrowSprites = new Sprite[ArrowDirs];
-                for (int d = 0; d < ArrowDirs; d++) arrowSprites[d] = ArrowCanvas(d).ToSprite(ArrowSize / 2, ArrowSize / 2);     // neo nguyên pixel
-                handUp = QuestArt.Hand(false).ToSprite(QuestArt.HandW / 2f, QuestArt.HandH / 2f);
-                handDown = QuestArt.Hand(true).ToSprite(QuestArt.HandW / 2f, QuestArt.HandH / 2f);
-                icons = new PixelCanvas[10];
-                for (int i = 0; i < icons.Length; i++) icons[i] = QuestArt.Icon((QuestIcon)i);
-            }
+            dlgView.Hide();
 
             Quests.Completed += OnCompleted;
         }
@@ -188,8 +149,7 @@ namespace Beach.UI
                 else if (calm && Quests.AllDone && !Quests.FarewellSaid && showingDone == null && doneQueue.Count == 0) OpenCaptain(questDatabase != null ? questDatabase.farewell : null, true);
                 if (!dialogOpen)
                 {
-                    if (dlgView != null) { if (dlgView.panel.Shown) dlgView.Hide(); }
-                    else { dialog.Sr.enabled = false; dim.enabled = false; }
+                    if (dlgView.panel.Shown) dlgView.Hide();
                     return;
                 }
             }
@@ -224,58 +184,22 @@ namespace Beach.UI
             bool talking = shown < total && Mathf.FloorToInt(revealT / 0.11f) % 2 == 0;
             bool more = shown >= total && Mathf.FloorToInt(Time.unscaledTime * 2.5f) % 2 == 0;
             int key = page * 100000 + shown * 4 + (talking ? 1 : 0) + (more ? 2 : 0);
-            if (dlgView != null)
-            {
-                if (key != dlgDrawn)
-                {
-                    dlgView.Draw(speaker, lines, shown, FaceSprite(talking), more);
-                    dlgDrawn = key;
-                }
-                if (!dlgView.panel.Shown) dlgView.Show();        // UiPanel lo phần trượt vào + lớp tối
-                return;
-            }
             if (key != dlgDrawn)
             {
-                DrawDialog(dlgC, lines, shown, talking, more, FaceCanvas(false), FaceCanvas(true), speaker);
-                dialog.Draw(dlgC);
+                dlgView.Draw(speaker, lines, shown, FaceSprite(talking), more);
                 dlgDrawn = key;
             }
-            float k = Mathf.Clamp01(dlgOpenT / 0.18f);
-            float halfH = UiKit.HalfH(cam);
-            dialog.Sr.enabled = true;
-            dialog.Place(0, halfH - 14 - DlgH / 2f + Mathf.Round((1 - k) * (1 - k) * 16f));
-            dim.enabled = true;
-            dim.color = new Color(1, 1, 1, 0.35f * k);
+            if (!dlgView.panel.Shown) dlgView.Show();        // UiPanel lo phần trượt vào + lớp tối
         }
 
         string FaceId => talkId ?? "captain";
 
-        /// Chân dung PNG (PortraitAsset); thiếu asset thì tạm dựng từ hình vẽ code cũ.
+        /// Chân dung PNG (PortraitAsset). Thiếu thì báo đỏ một lần (không vẽ thay bằng code).
         Sprite FaceSprite(bool talking)
         {
             var sp = PortraitAsset.Get(FaceId, talking);
-            if (sp != null) return sp;
-            string key = FaceId + (talking ? "+" : "-");
-            if (!faceFallback.TryGetValue(key, out sp))
-            {
-                var c = FaceCanvas(talking);
-                sp = c != null ? c.ToSprite(c.W / 2f, c.H / 2f) : null;
-                faceFallback[key] = sp;
-            }
+            if (sp == null) AssetLink.Missing("Resources/UI/Portraits.asset → chân dung \"" + FaceId + "\" (" + (talking ? "đang nói" : "thường") + ")");
             return sp;
-        }
-
-        /// Chân dung vẽ bằng code (đường cũ / dự phòng).
-        PixelCanvas FaceCanvas(bool talking)
-        {
-            if (npcTalk && talkA != null) return talking ? talkB : talkA;
-            string id = FaceId, key = id + (talking ? "+" : "-");
-            if (!faceCanvas.TryGetValue(key, out var c))
-            {
-                c = id == "khai" ? BeachArt.KhaiPortrait(talking) : QuestArt.CaptainPortrait(talking);
-                faceCanvas[key] = c;
-            }
-            return c;
         }
 
         /// Lời chào / lời kết của thuyền trưởng (file trong Quest Database). Ô trống → báo đỏ và bỏ qua đoạn thoại để chuỗi nhiệm vụ không kẹt.
@@ -319,8 +243,7 @@ namespace Beach.UI
             DialogOpen = false;
             ConfirmDialog.ExternalModal = false;
             player.Locked = wasLocked;
-            if (dlgView != null) dlgView.Hide();
-            else { dialog.Sr.enabled = false; dim.enabled = false; }
+            dlgView.Hide();
             TalkingWith = null;
             if (npcTalk) { npcTalk = false; slideT = 0f; return; }       // NPC khác: không đụng tới nhiệm vụ
             if (farewell) Quests.SayFarewell();
@@ -344,30 +267,6 @@ namespace Beach.UI
             return lines.ToArray();
         }
 
-        /// Vẽ hộp thoại (tĩnh – công cụ xem trước ngoài Unity cũng gọi được).
-        public static void DrawDialog(PixelCanvas c, string[] lines, int shown, bool talking, bool more, PixelCanvas portraitA, PixelCanvas portraitB,
-                                      string who = "Thuyền trưởng")
-        {
-            c.Clear();
-            InventoryArt.Window(c, C(200, 160, 70));
-            Blit(c, talking ? portraitB : portraitA, 6, (DlgH - QuestArt.PortraitSize) / 2);
-            PixelFont.DrawShadowed(c, who, DlgTextX, 3, InventoryArt.Gold, InventoryArt.Shadow);
-            int left = shown;
-            for (int i = 0; i < lines.Length; i++)
-            {
-                if (left <= 0) break;
-                string l = lines[i].Length <= left ? lines[i] : lines[i].Substring(0, left);
-                left -= lines[i].Length;
-                PixelFont.DrawShadowed(c, l, DlgTextX, 15 + i * 12, InventoryArt.TextMain, InventoryArt.Shadow);
-            }
-            if (more)
-            {
-                // tam giác nhỏ góc dưới phải: chạm để tiếp
-                int x = DlgW - 11, y = DlgH - 9;
-                for (int r = 0; r < 4; r++) c.Rect(x + r, y + r, 7 - r * 2, 1, InventoryArt.Gold);
-            }
-        }
-
         // =====================================================================
         //  THẺ NHIỆM VỤ
         // =====================================================================
@@ -378,54 +277,31 @@ namespace Beach.UI
             bool show = q != null && (showingDone != null || q.Kind != QuestKind.Welcome)
                         && !panels && !Islands.Travelling && !SeaHud.BannerShown && !TapMove.HomeLabelShown;
             cardVisible = show;
-            if (view != null) { if (!show) view.HideCard(); }
-            else card.Sr.enabled = show;
-            if (!show) return;
+            if (!show) { view.HideCard(); return; }
 
             if (showingDone != null)
             {
                 doneT += udt;
-                if (doneT >= 2.2f) { showingDone = null; slideT = 0f; if (view != null) view.HideCard(); else card.Sr.enabled = false; return; }
+                if (doneT >= 2.2f) { showingDone = null; slideT = 0f; view.HideCard(); return; }
             }
             slideT += udt;
 
             long key = CardKey(q);
             if (key != drawnKey)
             {
-                if (view != null)
-                {
-                    var rows = new List<Row>();
-                    CardInfo(q, showingDone != null, out var ic, out var title, out var place, rows);
-                    var data = new QuestView.Row[rows.Count];
-                    for (int i = 0; i < data.Length; i++) data[i] = new QuestView.Row { text = rows[i].Text, frac = rows[i].Frac, money = rows[i].Money };
-                    view.SetCard((int)ic, title, place, showingDone != null, data);
-                    cardH = 25 + rows.Count * RowH;
-                }
-                else
-                {
-                    cardH = DrawCard(cardC, q, showingDone != null, icons);
-                    card.Draw(cardC);
-                }
+                var rows = new List<Row>();
+                CardInfo(q, showingDone != null, out var ic, out var title, out var place, rows);
+                var data = new QuestView.Row[rows.Count];
+                for (int i = 0; i < data.Length; i++) data[i] = new QuestView.Row { text = rows[i].Text, frac = rows[i].Frac, money = rows[i].Money };
+                view.SetCard((int)ic, title, place, showingDone != null, data);
                 drawnKey = key;
             }
 
-            float top = UiKit.HudTop(cam) + InventoryArt.MoneyH + 3 + UiKit.DiamondRowH;     // thanh máu thuyền đã lên hàng trên: trên biển cũng sát như trên bờ
             float k = Mathf.Clamp01(slideT / 0.22f);
             float slide = Mathf.Round((1 - k) * (1 - k) * -(CardW + 8));
-            float cx = -BeachLayout.RefW / 2f + 4 + CardW / 2f + slide;
             // vừa xong: nháy sáng vài lần
             float a = showingDone != null && doneT < 0.5f && Mathf.FloorToInt(doneT * 10f) % 2 == 1 ? 0.6f : 1f;
-            if (view != null) { view.PlaceCard(slide, a); return; }       // thẻ Canvas chặn cú chạm tự động (Image bắt chạm)
-            card.Place(cx, top + CardMaxH / 2f);
-            card.Sr.color = new Color(1, 1, 1, a);
-
-            // chạm vào thẻ: nuốt cú chạm (không thành lệnh đi)
-            if (FishingController.PointerPressed(out Vector2 scr))
-            {
-                Vector2 sp = UiKit.ScreenPx(cam, scr);
-                float left = cx - CardW / 2f;
-                if (sp.x >= left && sp.x < left + CardW && sp.y >= top && sp.y < top + cardH) UiKit.Consume();
-            }
+            view.PlaceCard(slide, a);                       // thẻ Canvas chặn cú chạm tự động (Image bắt chạm)
         }
 
         long CardKey(QuestDef q)
@@ -440,16 +316,7 @@ namespace Beach.UI
 
         struct Row { public string Text; public float Frac; public bool Money; }
 
-        /// Vẽ thẻ nhiệm vụ, trả về chiều cao phần có nội dung (tĩnh – xem trước ngoài Unity).
-        public static int DrawCard(PixelCanvas c, QuestDef q, bool done, PixelCanvas[] icons)
-        {
-            c.Clear();
-            var rows = new List<Row>();
-            CardInfo(q, done, out var icon, out var title, out var place, rows);
-            return DrawCardArt(c, done, icons, icon, title, place, rows);
-        }
-
-        /// Nội dung thẻ (dùng chung cho thẻ Canvas và thẻ vẽ code).
+        /// Nội dung thẻ (đưa vào thẻ Canvas QuestView).
         static void CardInfo(QuestDef q, bool done, out QuestIcon icon, out string title, out string place, List<Row> rows)
         {
             if (done)
@@ -483,45 +350,6 @@ namespace Beach.UI
                         break;
                 }
             }
-        }
-
-        static int DrawCardArt(PixelCanvas c, bool done, PixelCanvas[] icons, QuestIcon icon, string title, string place, List<Row> rows)
-        {
-            int cardH = 25 + rows.Count * RowH;
-            Color32 border = done ? InventoryArt.Gold : InventoryArt.Frame;
-            c.Rect(1, 0, CardW - 2, cardH, border);
-            c.Rect(0, 1, CardW, cardH - 2, border);
-            c.Rect(1, 1, CardW - 2, cardH - 2, C(20, 24, 46, 238));
-            c.Rect(2, 1, CardW - 4, 1, Lerp(border, C(255, 255, 255), 0.25f));
-
-            Blit(c, icons[(int)icon], 3, 3);
-            PixelFont.DrawShadowed(c, title, 17, 1, done ? InventoryArt.Gold : InventoryArt.TextMain, InventoryArt.Shadow);
-            PixelFont.DrawShadowed(c, place, 4, 12, done ? InventoryArt.TextDim : PlaceCol, InventoryArt.Shadow);
-
-            for (int i = 0; i < rows.Count; i++)
-            {
-                var r = rows[i];
-                int top = 24 + i * RowH - 1;
-                int tw = PixelFont.Measure(r.Text);
-                Color32 tc = r.Money ? InventoryArt.Gold : r.Frac >= 1f ? Mint : InventoryArt.TextMain;
-                if (r.Frac < 0f)
-                {
-                    PixelFont.DrawShadowed(c, r.Text, 4, top, tc, InventoryArt.Shadow);
-                    continue;
-                }
-                PixelFont.DrawShadowed(c, r.Text, CardW - 5 - tw, top, tc, InventoryArt.Shadow);
-                int bx = 4, bw = CardW - 5 - tw - 4 - bx, by = top + 6;
-                if (bw < 6) continue;
-                c.Rect(bx, by, bw, 4, C(10, 12, 24));
-                int fw = Mathf.RoundToInt((bw - 2) * Mathf.Clamp01(r.Frac));
-                Color32 fill = r.Money ? InventoryArt.Gold : Mint;
-                if (fw > 0)
-                {
-                    c.Rect(bx + 1, by + 1, fw, 2, fill);
-                    c.Rect(bx + 1, by + 1, fw, 1, Lerp(fill, C(255, 255, 255), 0.4f));
-                }
-            }
-            return cardH;
         }
 
         static Row MoneyRow(int cost)
@@ -562,7 +390,6 @@ namespace Beach.UI
         // =====================================================================
         void UpdateArrow(bool panels)
         {
-            if (view == null) arrow.enabled = false;           // thẻ Canvas: QuestView tự ẩn khi khung hình này không đặt lại
             if (panels || Islands.Travelling || showingDone != null) return;
             if (!Target(out Vector2 map, out float lift, out float nearR, out bool edgeOnly)) return;
             Vector2 p = player.MapPos;
@@ -600,14 +427,7 @@ namespace Beach.UI
             ArrowAt(di, e.x + nd.x * push, e.y + nd.y * push);
         }
 
-        void ArrowAt(int dir, float x, float y)
-        {
-            if (view != null) { view.SetArrow(dir, x, y); return; }
-            arrow.sprite = arrowSprites[dir];
-            PlaceUi(arrow, x, y);
-            arrow.color = Color.white;
-            arrow.enabled = true;
-        }
+        void ArrowAt(int dir, float x, float y) => view.SetArrow(dir, x, y);
 
         /// Mục tiêu của nhiệm vụ đang làm (toạ độ map). lift: đặt mũi tên cao hơn mục tiêu bao nhiêu px;
         /// nearR: tới gần hơn thì ẩn mũi tên; edgeOnly: chỉ hiện mũi tên ở mép (mục tiêu là cả một vùng biển).
@@ -710,7 +530,6 @@ namespace Beach.UI
         // =====================================================================
         void UpdateGuide(bool panels)
         {
-            if (view == null) { hand.enabled = false; tip.enabled = false; }
             if (!GameSettings.Tutorial || dialogOpen || Islands.Travelling) return;
 
             float halfH = UiKit.HalfH(cam);
@@ -796,13 +615,7 @@ namespace Beach.UI
             HandAt(pressed, c.x, c.y);
         }
 
-        void HandAt(bool pressed, float x, float y)
-        {
-            if (view != null) { view.SetHand(pressed, x, y); return; }
-            hand.sprite = pressed ? handDown : handUp;
-            PlaceUi(hand, x, y);
-            hand.enabled = true;
-        }
+        void HandAt(bool pressed, float x, float y) => view.SetHand(pressed, x, y);
 
         void ShowHand(Vector2 target, string say, bool tipAbove, Vector2? tipAt = null, float period = 0.8f)
         {
@@ -832,41 +645,7 @@ namespace Beach.UI
             TipAt(line1, line2, 0, y);
         }
 
-        void TipAt(string line1, string line2, float x, float y)
-        {
-            if (view != null) { view.SetTip(line1, line2, x, y); return; }
-            tip.sprite = Panel(line1, line2);
-            PlaceUi(tip, x, y);
-            tip.enabled = true;
-        }
-
-        /// Ô chữ nền tối có khung (UiKit.TipPanel) – pivot giữa đáy, tạo một lần rồi dùng lại.
-        Sprite Panel(string line1, string line2)
-        {
-            string key = line2 == null ? line1 : line1 + "\n" + line2;
-            if (!textCache.TryGetValue(key, out var sp))
-            {
-                sp = UiKit.TipSprite(line2 == null ? new[] { line1 } : new[] { line1, line2 }, TipCol);
-                textCache[key] = sp;
-            }
-            return sp;
-        }
-
-        // =====================================================================
-        //  TIỆN ÍCH
-        // =====================================================================
-        static void PlaceUi(SpriteRenderer sr, float x, float y) =>
-            sr.transform.localPosition = new Vector3(BeachLayout.Snap(Mathf.Round(x) / BeachLayout.PPU), BeachLayout.Snap(-Mathf.Round(y) / BeachLayout.PPU), 10);
-
-        static void Blit(PixelCanvas dst, PixelCanvas src, int ox, int oy)
-        {
-            for (int y = 0; y < src.H; y++)
-                for (int x = 0; x < src.W; x++)
-                {
-                    var p = src.Get(x, y);
-                    if (p.a > 0) dst.Set(ox + x, oy + y, p);
-                }
-        }
+        void TipAt(string line1, string line2, float x, float y) => view.SetTip(line1, line2, x, y);
 
         static readonly string[] ArrowCard = { "##.....", "####...", "######.", "#######", "######.", "####...", "##....." };
         static readonly string[] ArrowDiag = { "......#", ".....##", "....###", "...####", "..#####", ".######", "#######" };

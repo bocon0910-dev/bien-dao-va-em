@@ -43,7 +43,8 @@ namespace Beach
         {
             instance = this;
             lit = litMat;
-            pool = new PrefabPool<SpriteRenderer>(chunkPrefab, transform, p => UiKit.NewSr("IceChunk", p, lit, 0), prewarm);
+            if (chunkPrefab != null) pool = new PrefabPool<SpriteRenderer>(chunkPrefab, transform, null, prewarm);
+            else Debug.LogError("[BienDao] Ô World/Sea/IceBergs → Chunk Prefab đang trống – kéo Assets/Prefabs/Sea/IceChunk.prefab vào. Tảng băng vỡ sẽ không có mảnh vụn.");
             int n = BeachLayout.SeaRocks.Length;
             srs = new SpriteRenderer[n];
             goneT = new float[n];
@@ -108,7 +109,7 @@ namespace Beach
 
         void Spawn(Vector2 p, Vector2 v, int k)
         {
-            if (chunks == null || chunks.Length == 0) return;
+            if (pool == null || chunks == null || chunks.Length == 0) return;
             var sr = pool.Get();
             sr.enabled = true;
             sr.sprite = chunks[(k + Random.Range(0, chunks.Length)) % chunks.Length];

@@ -139,57 +139,36 @@ namespace Beach
         {
             instance = this;
             cam = camera; lit = litMat; unlit = unlitMat;
-            rigPool = new PrefabPool<SharkRig>(sharkPrefab, transform, FallbackRig, prewarm);
-            arrowPool = new PrefabPool<SpriteRenderer>(arrowPrefab, cam.transform,
-                                                       p => UiKit.NewSr("SharkArrow", p, unlit, 3152), prewarm);
+            // thiếu prefab / hình → báo lỗi ghi rõ ô Inspector rồi tắt hệ thống (không vẽ thay thế)
+            bool ok = true;
+            if (sharkPrefab == null) { ok = false; Debug.LogError("[BienDao] Ô Systems/Sharks → Shark Prefab đang trống – kéo Assets/Prefabs/Sea/Shark.prefab vào. Thú dữ bị tắt."); }
+            if (arrowPrefab == null) { ok = false; Debug.LogError("[BienDao] Ô Systems/Sharks → Arrow Prefab đang trống – kéo prefab mũi tên cảnh báo vào. Thú dữ bị tắt."); }
+            var common = PredatorArtAsset.Common;           // ô trống / thiếu hình: Slot đã báo lỗi
+            if (common == null) ok = false;
             // mỗi đảo chỉ dựng hình loài sống ở đó (đỡ tốn atlas + thời gian tải)
             int k0 = Islands.IsIce ? Seal : 0, k1 = Islands.IsIce ? Kinds : Seal;
             for (int k = k0; k < k1; k++)
             {
-                Vector2 pw = BeachArt.PredPivot(k, BeachArt.PredSheetSwim), ps = BeachArt.PredPivot(k, BeachArt.PredSheetSurface), pb = BeachArt.PredPivot(k, BeachArt.PredSheetBite);
                 var art = PredatorArtAsset.Kind(k);
-                if (art != null)
-                {
-                    swimK[k] = art.Swim(); surfK[k] = art.Surf();
-                    biteK[k] = art.bite; biteLowK[k] = art.biteLow;
-                }
-                else
-                {
-                    swimK[k] = new Sprite[3, BeachArt.PredSwimFrames];
-                    surfK[k] = new Sprite[3, BeachArt.PredSurfaceFrames];
-                    for (int t = -1; t <= 1; t++)
-                    {
-                        for (int f = 0; f < BeachArt.PredSwimFrames; f++) swimK[k][t + 1, f] = BeachArt.PredSwimCanvas(k, f, t, SwimDepth).ToSprite(pw.x, pw.y);
-                        for (int f = 0; f < BeachArt.PredSurfaceFrames; f++) surfK[k][t + 1, f] = BeachArt.PredSurfaceCanvas(k, f, t).ToSprite(ps.x, ps.y);
-                    }
-                    biteK[k] = new Sprite[BeachArt.PredBiteFrames];
-                    biteLowK[k] = new Sprite[BeachArt.PredBiteFrames];
-                    for (int f = 0; f < BeachArt.PredBiteFrames; f++)
-                    {
-                        biteK[k][f] = BeachArt.PredBiteCanvas(k, f, 1f).ToSprite(pb.x, pb.y);
-                        biteLowK[k][f] = BeachArt.PredBiteCanvas(k, f, 0.6f).ToSprite(pb.x, pb.y);
-                    }
-                }
-                surfTop[k] = ps.y - 2f;
+                if (art == null) { ok = false; AssetLink.Missing("Systems/Sharks → Predator Art [" + k + "] (thiếu file hoặc thiếu hình)"); continue; }
+                swimK[k] = art.Swim(); surfK[k] = art.Surf();
+                biteK[k] = art.bite; biteLowK[k] = art.biteLow;
+                surfTop[k] = BeachArt.PredPivot(k, BeachArt.PredSheetSurface).y - 2f;
             }
             if (Islands.IsIce)
             {
-                Vector2 pr = BeachArt.PredPivot(Orca, BeachArt.PredSheetBreach);
                 var ba = PredatorArtAsset.Kind(Orca);
                 if (ba != null) breach = ba.breach;
-                else
-                {
-                    breach = new Sprite[BeachArt.PredBreachFrames];
-                    for (int f = 0; f < breach.Length; f++) breach[f] = BeachArt.PredBreachCanvas(f).ToSprite(pr.x, pr.y);
-                }
             }
-            var common = PredatorArtAsset.Common;
-            hpBar = common != null ? common.hpBar : BeachArt.SharkHpBar();
-            stuckSprites = common != null ? common.harpoonStuck : BeachArt.HarpoonStuck();
+            if (!ok) { instance = null; enabled = false; return; }
+            rigPool = new PrefabPool<SharkRig>(sharkPrefab, transform, null, prewarm);
+            arrowPool = new PrefabPool<SpriteRenderer>(arrowPrefab, cam.transform, null, prewarm);
+            hpBar = common.hpBar;
+            stuckSprites = common.harpoonStuck;
             arrowSprites = new Sprite[2, ArrowDirs];
             for (int c = 0; c < 2; c++)
                 for (int d = 0; d < ArrowDirs; d++)
-                    arrowSprites[c, d] = common != null ? common.arrows[c * ArrowDirs + d] : ArrowCanvas(d, c == 1).ToSprite(ArrowSize / 2, ArrowSize / 2);     // neo nguyên pixel
+                    arrowSprites[c, d] = common.arrows[c * ArrowDirs + d];
         }
 
         // mũi tên vẽ tay: hướng phải + hướng chéo xuống-phải (y hướng xuống); xoay 90° để ra 8 hướng
@@ -256,22 +235,6 @@ namespace Beach
             rigPool.Release(s.rig);
             arrowPool.Release(s.arrow);
             s.rig = null; s.arrow = null;
-        }
-
-        /// GIÀN GIÁO TẠM: chưa chạy menu tạo prefab thì dựng con thú bằng code y như prefab.
-        SharkRig FallbackRig(Transform parent)
-        {
-            var go = new GameObject("Shark");
-            go.transform.SetParent(parent, false);
-            var rig = go.AddComponent<SharkRig>();
-            rig.shadow = UiKit.NewSr("Shadow", go.transform, lit, BeachLayout.OrderWaterFx + 2);
-            rig.fin = UiKit.NewSr("Fin", go.transform, lit, 0);
-            rig.lunge = UiKit.NewSr("Lunge", go.transform, lit, 0);
-            rig.hp = UiKit.NewSr("Hp", go.transform, unlit, 2490);
-            rig.extra = UiKit.NewSr("Extra", go.transform, lit, 0);
-            rig.stuck = new SpriteRenderer[6];
-            for (int i = 0; i < rig.stuck.Length; i++) rig.stuck[i] = UiKit.NewSr("Harpoon" + i, go.transform, lit, 0);
-            return rig;
         }
 
         int CountKind(int kind) { int n = 0; foreach (var s in sharks) if (s.kind == kind) n++; return n; }

@@ -41,7 +41,7 @@ namespace Beach.UI
     }
 
     /// <summary>
-    /// Nút cài đặt (bánh răng) ở góc trên bên phải – ngang hàng, đối xứng với ô tiền bên trái.
+    /// Bảng cài đặt (SettingsView trên Canvas trong scene) + nút bánh răng. Các hàm *Art bên dưới chỉ để công cụ Editor nướng PNG.
     /// Bảng cài đặt: chọn cách di chuyển "Chạm để đi" (chỉ điểm) hoặc "Joystick", mỗi lựa chọn có hình minh hoạ.
     /// Chạy TRƯỚC các hệ thống khác (DefaultExecutionOrder) để cú chạm vào nút / bảng không lọt xuống thành lệnh đi.
     /// </summary>
@@ -52,7 +52,6 @@ namespace Beach.UI
 
         public const int BtnW = 16, BtnH = 16;
         public const int W = InventoryArt.PanelW, H = 214;
-        const int OrderHud = 3150, OrderDim = 3300, OrderPanel = 3310;
         public static readonly RectInt CardTap = new RectInt(8, 38, 58, 78), CardJoy = new RectInt(70, 38, 58, 78);
         /// Nút bật / tắt hướng dẫn (dòng cuối bảng).
         public static readonly RectInt TutRect = new RectInt(W - 8 - 36, 120, 36, 14);
@@ -68,14 +67,10 @@ namespace Beach.UI
 
         PlayerController player;
         Camera cam;
-        UiKit.Surface button, panel;
-        SpriteRenderer dim;
-        float openT;
-        int drawnMode = -1;
-        SettingsView view;         // bảng Canvas đặt trong scene (UI/View/Settings + UI/SafeArea/SettingsButton); không có thì vẽ bảng cũ
+        SettingsView view;         // bảng Canvas đặt trong scene (UI/View/Settings + UI/SafeArea/SettingsButton)
         static int openRequested = -100;
 
-        /// Nút bánh răng trên Canvas bấm → mở bảng ở khung hình này (vẫn qua cùng điều kiện như chạm nút cũ).
+        /// Nút bánh răng trên Canvas bấm → mở bảng ở khung hình này.
         public static void RequestOpen() => openRequested = Time.frameCount;
 
         public void Build(PlayerController p, Camera camera, Material unlit)
@@ -84,23 +79,16 @@ namespace Beach.UI
             player = p; cam = camera;
             IsOpen = false;
             view = SettingsView.Instance;
-            if (view != null)
+            if (view == null)
             {
-                view.onGear = RequestOpen; view.onClose = Close; view.onMode = SetMode;
-                view.onTutorial = () => GameSettings.SetTutorial(!GameSettings.Tutorial);
-                view.panel.Hide();
+                Debug.LogError("[BienDao] Thiếu SettingsView: kéo prefab Assets/Prefabs/Shared/UI.prefab (UI/View/Settings + UI/SafeArea/SettingsButton) vào scene. Cài đặt bị tắt.");
+                enabled = false;
                 return;
             }
-            button = new UiKit.Surface("SettingsButton", BtnW, BtnH, cam.transform, unlit, OrderHud);
-            button.Sr.enabled = true;
-            button.Draw(ButtonArt());
-            panel = new UiKit.Surface("SettingsPanel", W, H, cam.transform, unlit, OrderPanel);
-            dim = UiKit.Dim(cam.transform, unlit, OrderDim);
+            view.onGear = RequestOpen; view.onClose = Close; view.onMode = SetMode;
+            view.onTutorial = () => GameSettings.SetTutorial(!GameSettings.Tutorial);
+            view.panel.Hide();
         }
-
-        /// Đối xứng với ô tiền (InventoryUI đặt ô tiền ở -RefW/2 + 4 + MoneyW/2, cùng hàng HudTop).
-        Vector2 BtnCenter => new Vector2(BeachLayout.RefW / 2f - 4 - BtnW / 2f, UiKit.HudTop(cam) + InventoryArt.MoneyH / 2f);
-        const float PanelCy = -10f;
 
         static bool OthersOpen => InventoryUI.IsOpen || ShopUI.IsOpen || UpgradeUI.IsOpen || BoatShopUI.IsOpen || FerryUI.IsOpen
                                   || ConfirmDialog.IsOpen || AlbumUI.IsOpen;
@@ -109,42 +97,7 @@ namespace Beach.UI
         {
             if (cam == null) return;
             var kb = Keyboard.current;
-            if (view != null) { UpdateView(kb); return; }
-            bool pointer = FishingController.PointerPressed(out Vector2 scr);
-            Vector2 sp = pointer ? UiKit.ScreenPx(cam, scr) : Vector2.zero;
-            bool blocked = FishingController.Busy || OthersOpen || Islands.Travelling;
-
-            if (!IsOpen)
-            {
-                Vector2 bc = BtnCenter;
-                bool hit = pointer && Mathf.Abs(sp.x - bc.x) <= BtnW / 2f + 3 && Mathf.Abs(sp.y - bc.y) <= BtnH / 2f + 3;
-                if (hit) UiKit.Consume();                 // chạm trúng nút: không thành lệnh đi dù đang bận
-                if (hit && !blocked) Open();
-            }
-            else
-            {
-                UiKit.Consume();                          // bảng đang mở: mọi cú chạm thuộc về bảng
-                if (kb != null && kb.escapeKey.wasPressedThisFrame) Close();
-                else if (pointer) Tap(sp);
-            }
-
-            // ---- vẽ ----
-            Vector2 c = BtnCenter;
-            button.Place(c.x, c.y);
-            button.Sr.color = new Color(1, 1, 1, blocked && !IsOpen ? 0.45f : 1f);
-
-            panel.Sr.enabled = IsOpen;
-            dim.enabled = IsOpen;
-            if (!IsOpen) return;
-            // vẽ lại khi có gì đổi (kể cả thanh tiến độ bài nhạc nhích từng px)
-            int prog = Mathf.FloorToInt(GameAudio.Progress01 * SeekRect.width);
-            int mode = (GameSettings.UseJoystick ? 1 : 0) + (GameSettings.Tutorial ? 2 : 0) + GameAudio.MusicLevel * 4 + GameAudio.SfxLevel * 20
-                       + GameAudio.Track * 100 + (GameAudio.Paused ? 1000 : 0) + prog * 2000;
-            if (mode != drawnMode) { panel.Draw(PanelArt(GameSettings.UseJoystick, GameSettings.Tutorial)); drawnMode = mode; }
-            openT += Time.deltaTime;
-            float k = Mathf.Clamp01(openT / 0.12f);
-            panel.Place(0, PanelCy + Mathf.Round((1 - k) * (1 - k) * 10f));
-            dim.color = new Color(1, 1, 1, 0.6f * k);
+            UpdateView(kb);
         }
 
         /// Bản Canvas: nút bánh răng / thẻ / nút trong bảng là Button của Unity UI; ở đây chỉ còn điều kiện mở + phím Esc.
@@ -168,40 +121,8 @@ namespace Beach.UI
             }
         }
 
-        void Open() { IsOpen = true; openT = 0f; drawnMode = -1; if (view != null) { view.panel.Show(); view.Refresh(); } }
-        void Close() { IsOpen = false; if (view != null) view.panel.Hide(); }
-
-        void Tap(Vector2 sp)
-        {
-            Vector2 pp = sp - new Vector2(-W / 2f, PanelCy - H / 2f);
-            if (pp.x < 0 || pp.y < 0 || pp.x >= W || pp.y >= H) { Close(); return; }      // chạm ra ngoài bảng: đóng
-            if (UiKit.In(pp, InventoryArt.CloseRect, 2)) { Close(); return; }
-            if (UiKit.In(pp, CardTap, 1)) SetMode(false);
-            else if (UiKit.In(pp, CardJoy, 1)) SetMode(true);
-            else if (UiKit.In(pp, TutRect, 2)) GameSettings.SetTutorial(!GameSettings.Tutorial);
-            else if (TapAudio(pp)) GameAudio.Play(Sfx.UiClick);
-        }
-
-        /// Chạm vào phần âm thanh: trả về true nếu trúng nút nào.
-        static bool TapAudio(Vector2 pp)
-        {
-            if (UiKit.In(pp, PrevRect, 2)) { GameAudio.Prev(); return true; }
-            if (UiKit.In(pp, PlayRect, 2)) { GameAudio.TogglePause(); return true; }
-            if (UiKit.In(pp, NextRect, 2)) { GameAudio.Next(); return true; }
-            if (UiKit.In(pp, new RectInt(SeekRect.x, SeekRect.y - 4, SeekRect.width, SeekRect.height + 8), 0))
-            {
-                GameAudio.Seek((pp.x - SeekRect.x) / SeekRect.width);
-                return true;
-            }
-            if (UiKit.In(pp, MusicIcon, 3)) { GameAudio.ToggleMusicMute(); return true; }
-            if (UiKit.In(pp, SfxIcon, 3)) { GameAudio.ToggleSfxMute(); return true; }
-            for (int i = 0; i < GameAudio.Levels - 1; i++)
-            {
-                if (UiKit.In(pp, VolBar(0, i), 1)) { GameAudio.SetMusicLevel(i + 1); return true; }
-                if (UiKit.In(pp, VolBar(1, i), 1)) { GameAudio.SetSfxLevel(i + 1); return true; }
-            }
-            return false;
-        }
+        void Open() { IsOpen = true; view.panel.Show(); view.Refresh(); }
+        void Close() { IsOpen = false; view.panel.Hide(); }
 
         void SetMode(bool joystick)
         {
@@ -237,23 +158,6 @@ namespace Beach.UI
                     c.Set(x, y, d < 1.6f ? hole : (dx + dy > 1.5f ? gearSh : gear));
                 }
             c.Outline(InventoryArt.Ink);
-            return c;
-        }
-
-        /// Bảng cài đặt: tiêu đề + nút đóng, mục "Điều khiển" với 2 thẻ lựa chọn có hình minh hoạ.
-        public static PixelCanvas PanelArt(bool joystick, bool tutorial = true)
-        {
-            var c = new PixelCanvas(W, H);
-            InventoryArt.Window(c, InventoryArt.Frame);
-            InventoryArt.Header(c, "Cài đặt", null, false);
-            PixelFont.DrawShadowed(c, "Điều khiển", 8, 22, InventoryArt.TextMain, InventoryArt.Shadow);
-            Card(c, CardTap, !joystick, "Chỉ điểm", "chạm · giữ", false);
-            Card(c, CardJoy, joystick, "Joystick", "kéo cần", true);
-            // dòng cuối: bật / tắt hướng dẫn
-            PixelFont.DrawShadowed(c, "Hướng dẫn", 8, TutRect.y + 1, InventoryArt.TextMain, InventoryArt.Shadow);
-            InventoryArt.Button(c, TutRect, tutorial ? C(62, 150, 84) : C(70, 74, 92), tutorial ? "Bật" : "Tắt",
-                                tutorial ? InventoryArt.TextMain : C(170, 176, 196));
-            AudioArt(c);
             return c;
         }
 
@@ -313,37 +217,6 @@ namespace Beach.UI
             Color32 ink = C(40, 30, 10);
             c.Set(2, 5, ink); c.Set(3, 6, ink); c.Set(4, 7, ink); c.Set(5, 6, ink); c.Set(6, 5, ink); c.Set(7, 4, ink);
             return c;
-        }
-
-        static void AudioArt(PixelCanvas c)
-        {
-            // vạch ngăn mảnh
-            for (int x = 10; x < W - 10; x++) if (x % 2 == 0) c.Set(x, 137, InventoryArt.SlotEdge);
-
-            // đĩa nhạc: màu nhãn theo bài
-            DiscDraw(c, DiscRect.x, DiscRect.y, GameAudio.Track == 0 ? DiscLabel0 : DiscLabel1);
-
-            // thanh tiến độ
-            var sr = SeekRect;
-            SeekBarDraw(c, sr.x, sr.y, sr.width);
-            int fill = Mathf.RoundToInt(GameAudio.Progress01 * (sr.width - 2));
-            if (fill > 0) c.Rect(sr.x + 1, sr.y + 1, fill, sr.height - 2, MusicC);
-            int hx = sr.x + 1 + fill;
-            c.Rect(hx - 1, sr.y - 1, 3, sr.height + 2, IconC);                   // núm
-
-            // ⏮ ⏯ ⏭
-            IconButton(c, PrevRect); IconButton(c, PlayRect, true); IconButton(c, NextRect);
-            PrevGlyph(c, PrevRect); NextGlyph(c, NextRect);
-            if (GameAudio.Paused) PlayGlyph(c, PlayRect); else PauseGlyph(c, PlayRect);
-
-            // âm lượng
-            NoteIcon(c, MusicIcon, GameAudio.MusicLevel == 0);
-            SpeakerIcon(c, SfxIcon, GameAudio.SfxLevel == 0);
-            for (int i = 0; i < GameAudio.Levels - 1; i++)
-            {
-                VolumeBar(c, VolBar(0, i), i, GameAudio.MusicLevel > i, MusicC);
-                VolumeBar(c, VolBar(1, i), i, GameAudio.SfxLevel > i, SfxC);
-            }
         }
 
         public static void IconButton(PixelCanvas c, RectInt r, bool main = false)
@@ -446,25 +319,6 @@ namespace Beach.UI
                 for (int y = ill.y; y < ill.y + ill.height; y++)
                     if (((x * 7 + y * 3) % 23) == 0) c.Set(x, y, on ? C(52, 102, 134) : C(36, 54, 84));   // gợn nước lấm tấm
             if (joy) JoystickIllus(c, ill, on); else TapIllus(c, ill, on);
-        }
-
-        static void Card(PixelCanvas c, RectInt r, bool on, string title, string sub, bool joy)
-        {
-            CardBody(c, r, on, joy);
-            int tw = PixelFont.Measure(title);
-            PixelFont.DrawShadowed(c, title, r.x + (r.width - tw) / 2, r.y + 50, on ? InventoryArt.Gold : InventoryArt.TextMain, InventoryArt.Shadow);
-            int sw = PixelFont.Measure(sub);
-            PixelFont.DrawShadowed(c, sub, r.x + (r.width - sw) / 2, r.y + 62, InventoryArt.TextDim, InventoryArt.Shadow);
-            if (on)
-            {
-                // dấu tích góc trên phải
-                int bx = r.x + r.width - 9, by = r.y - 2;
-                c.Rect(bx, by, 9, 8, InventoryArt.Gold);
-                c.Rect(bx + 1, by - 1, 7, 10, InventoryArt.Gold);
-                Color32 ink = C(40, 30, 10);
-                c.Set(bx + 2, by + 4, ink); c.Set(bx + 3, by + 5, ink); c.Set(bx + 4, by + 6, ink);
-                c.Set(bx + 5, by + 5, ink); c.Set(bx + 6, by + 4, ink); c.Set(bx + 7, by + 3, ink);
-            }
         }
 
         /// Chỉ điểm: người nhỏ – hàng chấm – vòng đích.

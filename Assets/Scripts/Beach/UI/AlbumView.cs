@@ -89,7 +89,7 @@ namespace Beach.UI
             Hook(prevButton, () => { if (Live) PrevTapped?.Invoke(); });
             Hook(nextButton, () => { if (Live) NextTapped?.Invoke(); });
             for (int i = 0; islandTabs != null && i < islandTabs.Length; i++) { int k = i; Hook(islandTabs[i].button, () => { if (Live) IslandTapped?.Invoke(k); }); }
-            for (int i = 0; ribbons != null && i < ribbons.Length; i++) { int k = i; Hook(ribbons[i].button, () => { if (Live) RibbonTapped?.Invoke(k); }); }
+            // kẹp sách: KHÔNG dùng onClick – ảnh bìa (Book) nằm trên kẹp nên nuốt mất cú bấm. Xem Update bên dưới.
             for (int i = 0; cards != null && i < cards.Length; i++) { int k = i; Hook(cards[i].button, () => { if (Live) CardTapped?.Invoke(k); }); }
         }
 
@@ -104,6 +104,24 @@ namespace Beach.UI
         }
 
         bool Live => panel != null && panel.Shown && !panel.JustOpened();
+
+        /// Kẹp sách nằm SAU bìa (đúng hình: kẹp thò ra từ sau bìa), nên ảnh bìa chặn cú bấm của nút kẹp.
+        /// Vì vậy tự kiểm tra: chạm rơi vào khung nút kẹp nào thì mở trang đó (khung = RectTransform của nút, chỉnh trong prefab).
+        void CheckRibbonTap()
+        {
+            if (!Live || ribbons == null || RibbonTapped == null) return;
+            var pt = UnityEngine.InputSystem.Pointer.current;
+            if (pt == null || !pt.press.wasPressedThisFrame) return;
+            Vector2 sp = pt.position.ReadValue();
+            var cv = GetComponentInParent<Canvas>();
+            Camera evCam = cv != null && cv.rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay ? cv.rootCanvas.worldCamera : null;
+            for (int i = ribbons.Length - 1; i >= 0; i--)
+            {
+                var b = ribbons[i].button;
+                if (b == null || !b.gameObject.activeInHierarchy) continue;
+                if (RectTransformUtility.RectangleContainsScreenPoint((RectTransform)b.transform, sp, evCam)) { RibbonTapped(i); return; }
+            }
+        }
         static void Hook(Button b, UnityEngine.Events.UnityAction a) { if (b != null) b.onClick.AddListener(a); }
         static void Unhook(Button b) { if (b != null) b.onClick.RemoveAllListeners(); }
 
@@ -284,6 +302,7 @@ namespace Beach.UI
 
         void Update()
         {
+            CheckRibbonTap();
             if (clone == null) return;
             flipT += Time.deltaTime;
             if (flipT >= flipTime) { KillFlip(); return; }

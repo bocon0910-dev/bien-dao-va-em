@@ -24,21 +24,15 @@ namespace Beach.UI
     {
         // nút "Về bờ": ô vuông cùng cỡ nút album, ngay dưới album ở cột phải
         public const int HomeW = AlbumUI.BtnW, HomeH = AlbumUI.BtnH;
-        const int OrderHome = 3140, OrderLabel = 3158;
         internal const float RetargetEvery = 0.12f;       // giữ ngón tay: bao lâu đổi đích một lần
         const float HoldDelay = 0.18f;           // thuyền: giữ ngón tay lâu hơn chừng này → thành joystick vô hình (vuốt nhanh không tính)
 
         Camera cam;
         PlayerController player;
-        SpriteRenderer homeSr, markSr, labelSr;
-        readonly SpriteRenderer[] dotSr = new SpriteRenderer[3];
-        Sprite homeIdle, homeActive;
-        int labelW;
-        TapMarkerView view;                      // dấu chạm + nút Về bờ trên Canvas đặt trong scene; không có thì vẽ bản cũ
+        SpriteRenderer markSr, centerSr;
+        TapMarkerView view;                      // dấu chạm + nút Về bờ trên Canvas đặt trong scene (UI/TapMarkers)
         bool homeClicked;
         Sprite[] ringFrames;                     // vòng tròn nở ra rồi mờ dần ở đích
-        Sprite centerDot, pathDot;
-        SpriteRenderer centerSr;
         readonly SpriteRenderer[] dots = new SpriteRenderer[MaxDots];
         readonly List<Vector2> remain = new List<Vector2>();
         Vector2 shownAt;
@@ -65,8 +59,12 @@ namespace Beach.UI
         {
             cam = camera; player = p;
             view = TapMarkerView.Instance;
-            if (view != null) BuildFromView();
-            else BuildCode(unlit);
+            if (view == null || !BindView())
+            {
+                Debug.LogError("[BienDao] Thiếu TapMarkerView (hoặc thiếu ô ring/center/dots/ringFrames trên nó): kéo prefab Assets/Prefabs/Shared/TapMarkers.prefab vào scene và điền đủ ô. Chạm để đi bị tắt.");
+                enabled = false;
+                return;
+            }
 
             // NPC / rương / thuyền: chạm vào hình → đi tới vùng nói chuyện → tự mở
             // (NPC đặt trong scene: khung chạm / chỗ đứng lấy từ Interactable trên prefab – chỉnh trong Inspector)
@@ -90,44 +88,21 @@ namespace Beach.UI
             });
         }
 
-        /// Dùng đối tượng dựng sẵn trong scene (TapMarkerView): hình PNG, nút / chữ Canvas. Thiếu chấm thì tạo thêm cho đủ.
-        void BuildFromView()
+        /// Dùng đối tượng dựng sẵn trong scene (TapMarkerView): hình PNG, nút / chữ Canvas. Thiếu ô nào thì báo lỗi, không tự tạo.
+        bool BindView()
         {
-            ringFrames = view.ringFrames; centerDot = view.centerDot; pathDot = view.pathDot;
-            markSr = view.ring; centerSr = view.center;
+            if (view.ring == null || view.center == null || view.ringFrames == null || view.ringFrames.Length == 0) return false;
+            if (view.dots == null || view.dots.Length < dots.Length) return false;
             for (int i = 0; i < dots.Length; i++)
             {
-                if (view.dots != null && i < view.dots.Length && view.dots[i] != null) dots[i] = view.dots[i];
-                else { dots[i] = UiKit.NewSr("TapDot", view.transform, view.ring.sharedMaterial, 0); dots[i].sprite = pathDot; }
+                if (view.dots[i] == null) return false;
+                dots[i] = view.dots[i];
             }
+            ringFrames = view.ringFrames;
+            markSr = view.ring; centerSr = view.center;
             view.onHomeClick = () => homeClicked = true;
             view.HideAll();
-        }
-
-        void BuildCode(Material unlit)
-        {
-            homeIdle = HomeArt(false).ToSprite(HomeW / 2f, HomeH / 2f);
-            homeActive = HomeArt(true).ToSprite(HomeW / 2f, HomeH / 2f);
-            homeSr = UiKit.NewSr("HomeButton", cam.transform, unlit, OrderHome);
-            // dòng "Đang về bờ" + 3 chấm nhảy ở đầu màn hình (dưới thanh máu thuyền)
-            const string label = "Đang về bờ";
-            labelW = PixelFont.Measure(label) + 2;
-            labelSr = UiKit.NewSr("HomeLabel", cam.transform, unlit, OrderLabel);
-            labelSr.sprite = PixelFont.MakeSprite(label, C(255, 214, 80), InventoryArt.Ink);
-            var dot = new PixelCanvas(4, 4);
-            dot.Rect(1, 1, 2, 2, C(255, 214, 80));
-            dot.Outline(InventoryArt.Ink);
-            var dotSprite = dot.ToSprite(0f, 4f);
-            for (int i = 0; i < dotSr.Length; i++) { dotSr[i] = UiKit.NewSr("HomeDot", cam.transform, unlit, OrderLabel); dotSr[i].sprite = dotSprite; }
-            ringFrames = new Sprite[RingFrames];
-            for (int f = 0; f < RingFrames; f++) ringFrames[f] = RingArt(f).ToSprite(RingW / 2f, RingH / 2f);
-            centerDot = DotArt(true).ToSprite(1.5f, 1.5f);
-            pathDot = DotArt(false).ToSprite(1.5f, 1.5f);
-            // không nhuộm theo ánh sáng (ban đêm vẫn thấy); xếp lớp theo y như đồ vật → không bị bến / nhà bè / tuyết che
-            markSr = UiKit.NewSr("TapRing", transform, unlit, 0);
-            centerSr = UiKit.NewSr("TapCenter", transform, unlit, 0);
-            centerSr.sprite = centerDot;
-            for (int i = 0; i < dots.Length; i++) { dots[i] = UiKit.NewSr("TapDot", transform, unlit, 0); dots[i].sprite = pathDot; }
+            return true;
         }
 
         /// NPC: có Interactable trong scene thì dùng khung chạm / chỗ đứng của nó, không thì giá trị mặc định (Đảo Băng).
@@ -175,13 +150,9 @@ namespace Beach.UI
         bool CanMove => player != null && !GameSettings.UseJoystick && !AnyUiOpen && !Islands.Travelling
                         && (!FishingController.Busy || FishingController.Waiting);
 
-        Vector2 HomeCenter => HomePoint(cam);
         /// Tâm nút "Về bờ" (px so với tâm màn hình). Nút chỉ hiện khi đang lái thuyền (HomeShown).
         public static Vector2 HomePoint(Camera cam) => new Vector2(BeachLayout.RefW / 2f - 4 - InventoryArt.HudW / 2f,
                                           UiKit.SideColTop(cam) + InventoryArt.HudH + UiKit.AlbumGap + AlbumUI.BtnH + UiKit.AlbumGap + HomeH / 2f);
-
-        static void PlaceUi(SpriteRenderer sr, float x, float y) =>
-            sr.transform.localPosition = new Vector3(BeachLayout.Snap(Mathf.Round(x) / BeachLayout.PPU), BeachLayout.Snap(-Mathf.Round(y) / BeachLayout.PPU), 10);
 
         void Update()
         {
@@ -191,21 +162,12 @@ namespace Beach.UI
 
             // ---- nút "Về bờ" ----
             bool homeShow = boat != null && boat.Sailing && !AnyUiOpen && !FishingController.Busy && !Islands.Travelling;
-            if (view != null) view.SetHome(homeShow, homeShow && boat.AutoHome);
-            else homeSr.enabled = homeShow;
-            if (homeShow && view == null)
-            {
-                homeSr.sprite = boat.AutoHome ? homeActive : homeIdle;
-                Vector2 hc = HomeCenter;
-                homeSr.transform.localPosition = new Vector3(BeachLayout.Snap(hc.x / BeachLayout.PPU), BeachLayout.Snap(-hc.y / BeachLayout.PPU), 10);
-                homeSr.color = Color.white;
-            }
-            DrawHomeLabel(homeShow && boat.AutoHome);
+            view.SetHome(homeShow, homeShow && boat.AutoHome);
+            view.SetLabel(homeShow && boat.AutoHome, Time.time);
             HomeShown = homeShow;
             HomeLabelShown = homeShow && boat.AutoHome;
-            bool homeTappable = homeShow && view == null;      // bản Canvas: nút Về bờ là Button, bấm → homeClicked
 
-            // ---- bấm nút Về bờ trên Canvas ----
+            // ---- bấm nút Về bờ trên Canvas (Button, bấm → homeClicked) ----
             if (homeClicked)
             {
                 homeClicked = false;
@@ -224,15 +186,7 @@ namespace Beach.UI
             {
                 if (dirMode && boat != null) boat.StopAuto();
                 dirMode = false; pressT = 0f;
-                Vector2 sp = UiKit.ScreenPx(cam, scr);
-                Vector2 hc = HomeCenter;
-                if (homeTappable && Mathf.Abs(sp.x - hc.x) <= HomeW / 2f + 3 && Mathf.Abs(sp.y - hc.y) <= HomeH / 2f + 3)
-                {
-                    UiKit.Consume();
-                    if (boat.AutoHome) boat.StopAuto(); else boat.ReturnHome();
-                    holdId = NoHold;
-                }
-                else if (CanMove && !UiKit.Consumed)
+                if (CanMove && !UiKit.Consumed)
                 {
                     Vector2 m = ScreenToMap(scr);
                     if (boat != null && boat.Sailing && FishingController.Waiting) FishingController.RequestCancel();   // đang thả câu: thu câu rồi đi
@@ -388,24 +342,6 @@ namespace Beach.UI
         public static bool HomeShown { get; private set; }
         public static bool HomeLabelShown { get; private set; }
 
-        void DrawHomeLabel(bool on)
-        {
-            if (view != null) { view.SetLabel(on, Time.time); return; }
-            labelSr.enabled = on;
-            for (int i = 0; i < dotSr.Length; i++) dotSr[i].enabled = on;
-            if (!on) return;
-            float bottom = UiKit.HudTop(cam) + SeaHud.BarH + 14;        // đáy dòng chữ (pivot sprite chữ ở đáy)
-            float total = labelW + 2 + dotSr.Length * 4;
-            float left = -total / 2f;
-            PlaceUi(labelSr, left + labelW / 2f, bottom);
-            float t = Time.time;
-            for (int i = 0; i < dotSr.Length; i++)
-            {
-                float hop = Mathf.Round(Mathf.Max(0f, Mathf.Sin(t * 7f - i * 0.9f)) * 3f);
-                PlaceUi(dotSr[i], left + labelW + 1 + i * 4, bottom - 3 - hop);
-            }
-        }
-
         // ---------------------------------------------------------------------
         //  Dấu đích: cờ nhỏ cắm ở chỗ đang đi tới (trên biển: phao cắm cờ)
         // ---------------------------------------------------------------------
@@ -435,7 +371,7 @@ namespace Beach.UI
             int order = BeachLayout.Order(foot.y);
 
             // vòng nở ra rồi mờ dần (lặp lại), chấm nhỏ ở giữa đứng yên
-            float period = view != null ? view.ringPeriod : RingPeriod, gap = view != null ? view.dotGap : DotGap;
+            float period = view.ringPeriod, gap = view.dotGap;
             int f = Mathf.Min(ringFrames.Length - 1, Mathf.FloorToInt(Mathf.Repeat(markAge, period) / period * ringFrames.Length));
             markSr.sprite = ringFrames[f];
             markSr.transform.position = BeachLayout.ToWorld(foot);
@@ -472,7 +408,7 @@ namespace Beach.UI
         }
 
         // =====================================================================
-        //  PIXEL ART
+        //  PIXEL ART (chỉ để công cụ Editor / AquariumRoom dùng – lúc chơi TapMarkerView giữ hình đã nướng)
         // =====================================================================
         /// Vòng tròn (nhìn nghiêng 3/4 → bầu dục) nở từ nhỏ ra to, mờ dần; màu kem dịu + viền bóng tối mảnh để nổi trên cát / tuyết.
         public static PixelCanvas RingArt(int f)

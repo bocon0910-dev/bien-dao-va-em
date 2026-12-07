@@ -5,7 +5,7 @@ namespace Beach
     /// Hình thú dữ đã xuất ra PNG (menu BienDao/Dựng lại (đã chạy)/Xuất hình thú dữ). Hai loại file cùng kiểu này:
     ///  - Resources/Predators/Kind0..5 : mỗi loài MỘT tấm atlas PNG (Assets/Art/Predators/Kinds/KindN.png) – bơi, nổi, cắn, xác, (orca) nhảy vọt. Game tải theo loài khi cần.
     ///  - Resources/Predators/Common  : lao găm/bay, thanh máu, mũi tên chỉ hướng, dây kéo xác, phao tiêu, khuôn đèn phao.
-    /// Chưa xuất thì game tạm vẽ bằng code.
+    /// Chưa xuất / ô trống thì hệ thống tương ứng báo lỗi và tự tắt (không vẽ thay thế).
     public class PredatorArtAsset : ScriptableObject
     {
         [Header("Theo loài (Kind0..5)")]

@@ -16,7 +16,7 @@ static class IcebreakerSceneBuilder
     const string RootPath = "World/Icebreaker";
 
     [MenuItem("BienDao/Đưa vào scene/Tàu phá băng ở bến")]
-    static void Run()
+    internal static void Run()
     {
         if (EditorApplication.isPlaying) { EditorUtility.DisplayDialog("Đang Play", "Hãy tắt Play trước.", "OK"); return; }
         var ui = Object.FindAnyObjectByType<FerryUI>(FindObjectsInactive.Include);

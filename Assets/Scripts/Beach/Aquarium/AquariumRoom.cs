@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Beach.Pixel;
@@ -13,9 +12,9 @@ namespace Beach.UI
     /// Đồ đạc có vùng chặn: nhân vật tìm đường vòng (lưới 3 px). Đi sát chậu cây thì lá rung.
     /// Toạ độ "phòng" = canvas 180×400 của AquariumArt; đặt giữa màn hình (camera).
     ///
-    /// Hiệu năng: mọi hình trong phòng nằm chung MỘT tấm atlas (đã cắt viền trong suốt) → các lớp liền thứ tự vẽ được gộp
-    /// thành vài draw call, quad nhỏ nên ít tô đè. Art dựng từng phần theo ngân sách thời gian (BuildArt) – lúc màn hình
-    /// loading, không đơ khi bước vào. Mỗi khung hình chỉ đổi sprite / vị trí bong bóng, không cấp phát bộ nhớ.
+    /// Mọi lớp là SpriteRenderer đặt sẵn trong scene (Main Camera/AquariumRoom/…), hình lấy từ AquariumArt.asset (UseArt) –
+    /// code không vẽ gì. Thiếu lớp / thiếu hình → báo lỗi ghi rõ ô cần gán, phòng không hiện.
+    /// Mỗi khung hình chỉ đổi sprite / vị trí bong bóng, không cấp phát bộ nhớ.
     /// </summary>
     public class AquariumRoom
     {
@@ -30,7 +29,7 @@ namespace Beach.UI
         /// Mép dưới vùng nhìn thấy (toạ độ phòng) – màn hình thấp (9:16) không thấy hết sàn; không cho đi ra ngoài khung hình.
         public static float ViewBottom = AquariumArt.FloorBottomY;
 
-        /// Các lớp đặt sẵn trong scene (Hierarchy: Main Camera/AquariumRoom/…). Thiếu thì tự tạo như cũ.
+        /// Các lớp đặt sẵn trong scene (Hierarchy: Main Camera/AquariumRoom/…). Thiếu lớp nào → lỗi đỏ ghi rõ ô đó.
         [System.Serializable]
         public class SceneRefs
         {
@@ -39,15 +38,15 @@ namespace Beach.UI
         }
 
         SpriteRenderer back, glow, decor, kelpRear, kelp, light, glass, glare, caustic;
-        /// Lớp nào có Animator (clip lặp trong scene) thì code không đổi hình của lớp đó nữa.
+        /// Rong / tia sáng / vệt sáng sàn: Animator (clip lặp) đặt sẵn trên lớp – code chỉ bật / tắt theo SetVisible.
         Animator animKelp, animKelpRear, animLight, animCaustic;
         SpriteRenderer[] fixedLayers, props, bubbleSr;
-        Sprite[] kelpRearF, kelpF, lightF, glareF, causticF, bubbleS;
+        Sprite[] glareF, bubbleS;
         Sprite[][] propF;
         float[] rustleT;
-        RuntimeAtlas atlas;
+        bool ok;                             // đủ lớp trong scene (Build) – thiếu thì phòng tắt hẳn
 
-        /// Hình dùng ngoài lớp phòng nhưng nằm chung atlas (dấu đích, huy hiệu "ra ngoài") – có sau khi BuildArt xong.
+        /// Hình dùng ngoài lớp phòng (dấu đích, huy hiệu "ra ngoài") – lấy từ AquariumArt.asset, có sau UseArt.
         public Sprite[] RingFrames { get; private set; }
         public Sprite CenterDot { get; private set; }
         public Sprite PathDot { get; private set; }
@@ -61,40 +60,64 @@ namespace Beach.UI
 
         static Vector2 Center => new Vector2(AquariumArt.InW / 2f, AquariumArt.InH / 2f);
 
-        public void Build(Transform parent, Material unlit, SceneRefs refs = null)
+        const string Slot = "Systems/AquariumUI → Room Refs → ";
+
+        public void Build(Material unlit, SceneRefs refs)
         {
-            if (refs == null) refs = new SceneRefs();
-            back = Use(refs.back, parent, unlit, "RoomBack", OBack);
-            kelpRear = Use(refs.kelpRear, parent, unlit, "TankKelpRear", OKelpRear);
-            decor = Use(refs.decor, parent, unlit, "TankDecor", ODecor);
-            kelp = Use(refs.kelp, parent, unlit, "TankKelp", OKelp);
-            light = Use(refs.light, parent, unlit, "TankLight", OLight);
-            glass = Use(refs.glass, parent, unlit, "TankGlass", OGlass);
-            glare = Use(refs.glare, parent, unlit, "TankGlare", OGlare);
-            caustic = Use(refs.caustic, parent, unlit, "FloorCaustics", OCaustic);
-            glow = Use(refs.glow, parent, unlit, "TankGlow", OGlow);
+            ok = false;
+            if (refs == null) { AssetLink.Missing("Systems/AquariumUI → Room Refs (các lớp căn phòng trên Main Camera/AquariumRoom)"); return; }
+            // kiểm đủ ô trước: thiếu thì báo hết một lượt rồi tắt phòng, không dựng thay thế
+            bool all = true;
+            all &= Has(refs.back, "Back"); all &= Has(refs.kelpRear, "Kelp Rear"); all &= Has(refs.decor, "Decor"); all &= Has(refs.kelp, "Kelp");
+            all &= Has(refs.light, "Light"); all &= Has(refs.glass, "Glass"); all &= Has(refs.glare, "Glare"); all &= Has(refs.caustic, "Caustic");
+            all &= Has(refs.glow, "Glow");
+            if (refs.bubbles == null || refs.bubbles.Length < MaxBubbles) { AssetLink.Missing(Slot + "Bubbles (cần " + MaxBubbles + " SpriteRenderer)"); all = false; }
+            else for (int i = 0; i < MaxBubbles; i++) all &= Has(refs.bubbles[i], "Bubbles[" + i + "]");
+            if (refs.props == null || refs.props.Length < AquariumArt.PropCount) { AssetLink.Missing(Slot + "Props (cần " + AquariumArt.PropCount + " SpriteRenderer)"); all = false; }
+            else for (int i = 0; i < AquariumArt.PropCount; i++) all &= Has(refs.props[i], "Props[" + i + "]");
+            if (!all) return;
+
+            back = Use(refs.back, unlit, OBack);
+            kelpRear = Use(refs.kelpRear, unlit, OKelpRear);
+            decor = Use(refs.decor, unlit, ODecor);
+            kelp = Use(refs.kelp, unlit, OKelp);
+            light = Use(refs.light, unlit, OLight);
+            glass = Use(refs.glass, unlit, OGlass);
+            glare = Use(refs.glare, unlit, OGlare);
+            caustic = Use(refs.caustic, unlit, OCaustic);
+            glow = Use(refs.glow, unlit, OGlow);
             animKelp = kelp.GetComponent<Animator>(); animKelpRear = kelpRear.GetComponent<Animator>();
             animLight = light.GetComponent<Animator>(); animCaustic = caustic.GetComponent<Animator>();
+            if (animKelp == null) AssetLink.Missing("Main Camera/AquariumRoom/TankKelp → Animator (clip TankKelp)");
+            if (animKelpRear == null) AssetLink.Missing("Main Camera/AquariumRoom/TankKelpRear → Animator (clip TankKelpRear)");
+            if (animLight == null) AssetLink.Missing("Main Camera/AquariumRoom/TankLight → Animator (clip TankLight)");
+            if (animCaustic == null) AssetLink.Missing("Main Camera/AquariumRoom/FloorCaustics → Animator (clip FloorCaustics)");
             fixedLayers = new[] { back, kelpRear, decor, kelp, light, glass, caustic, glow };
             foreach (var sr in fixedLayers) Place(sr, Center);                       // con của camera: đặt một lần là xong
             Place(glare, new Vector2(AquariumArt.GlassRect.x, AquariumArt.GlassRect.y));
             bubbleSr = new SpriteRenderer[MaxBubbles];
             for (int i = 0; i < MaxBubbles; i++)
-                bubbleSr[i] = Use(refs.bubbles != null && i < refs.bubbles.Length ? refs.bubbles[i] : null, parent, unlit, "Bubble", OBubble);
+                bubbleSr[i] = Use(refs.bubbles[i], unlit, OBubble);
             props = new SpriteRenderer[AquariumArt.PropCount];
             rustleT = new float[AquariumArt.PropCount];
             for (int i = 0; i < props.Length; i++)
             {
                 var foot = AquariumArt.PropFoot[i];
-                props[i] = Use(refs.props != null && i < refs.props.Length ? refs.props[i] : null, parent, unlit, "Prop_" + AquariumArt.PropNames[i], DepthOrder(foot.y));
+                props[i] = Use(refs.props[i], unlit, DepthOrder(foot.y));
                 Place(props[i], new Vector2(foot.x, foot.y));
             }
+            ok = true;
         }
 
-        /// Dùng lớp đặt sẵn trong scene (đổi vật liệu + thứ tự vẽ cho khớp game); không có thì tạo mới.
-        static SpriteRenderer Use(SpriteRenderer scene, Transform parent, Material m, string n, int order)
+        static bool Has(SpriteRenderer sr, string slot)
         {
-            if (scene == null) return UiKit.NewSr(n, parent, m, order);
+            if (sr == null) AssetLink.Missing(Slot + slot);
+            return sr != null;
+        }
+
+        /// Lớp đặt sẵn trong scene: đổi vật liệu + thứ tự vẽ cho khớp game.
+        static SpriteRenderer Use(SpriteRenderer scene, Material m, int order)
+        {
             scene.sharedMaterial = m;
             scene.sortingOrder = order;
             scene.enabled = false;
@@ -106,99 +129,19 @@ namespace Beach.UI
         public static PixelCanvas DotCanvas(bool center) => TapMove.DotArt(center);
         public static int RingFrameCount => TapMove.RingFrames;
 
-        /// Dựng toàn bộ hình trong phòng, nhường khung hình mỗi khi đã chạy quá ~8 ms (gọi MoveNext() tới hết để dựng liền một mạch).
-        /// decorateBack: vẽ thêm lên nền phòng (tên đảo trên biển).
-        public IEnumerator BuildArt(System.Action<PixelCanvas> decorateBack, bool ice = false)
+        /// Gán hình căn phòng từ AquariumArt.asset (PNG đã xuất) vào các lớp đặt sẵn. Thiếu hình → lỗi đỏ, phòng không hiện.
+        public void UseArt(bool ice)
         {
             HasArt = false;
-            atlas?.Destroy();
-            atlas = null;
-            var asset = AquariumArtAsset.Instance;
-            if (asset != null && asset.RoomReady)
-            {
-                UseAsset(asset, ice);
-                yield break;
-            }
-            var a = new RuntimeAtlas("AquariumAtlas", 2048, 1024);
-            float cx = AquariumArt.InW / 2f, cy = AquariumArt.InH / 2f;
-            float t0 = Time.realtimeSinceStartup;
-            bool Over() => Time.realtimeSinceStartup - t0 > 0.008f;
-
-            var b = AquariumArt.RoomBack();
-            decorateBack?.Invoke(b);
-            int iBack = a.Add(b, cx, cy);
-            if (Over()) { yield return null; t0 = Time.realtimeSinceStartup; }
-            int iDecor = a.Add(AquariumArt.TankDecor(), cx, cy);
-            if (Over()) { yield return null; t0 = Time.realtimeSinceStartup; }
-            int iGlass = a.Add(AquariumArt.Glass(), cx, cy);
-            int iGlow = a.Add(AquariumArt.TankGlow(), cx, cy);
-            if (Over()) { yield return null; t0 = Time.realtimeSinceStartup; }
-
-            var iKelpRear = new int[AquariumArt.KelpFrames];
-            var iKelp = new int[AquariumArt.KelpFrames];
-            for (int i = 0; i < iKelp.Length; i++)
-            {
-                iKelpRear[i] = a.Add(AquariumArt.KelpRear(i), cx, cy);
-                iKelp[i] = a.Add(AquariumArt.Kelp(i), cx, cy);
-                if (Over()) { yield return null; t0 = Time.realtimeSinceStartup; }
-            }
-            var iLight = new int[AquariumArt.LightFrames];
-            for (int i = 0; i < iLight.Length; i++)
-            {
-                iLight[i] = a.Add(AquariumArt.TankLight(i), cx, cy);
-                if (Over()) { yield return null; t0 = Time.realtimeSinceStartup; }
-            }
-            var iCaustic = new int[AquariumArt.CausticFrames];
-            for (int i = 0; i < iCaustic.Length; i++) iCaustic[i] = a.Add(AquariumArt.FloorCaustics(i), cx, cy);
-            var iGlare = new int[AquariumArt.GlareFrames];
-            for (int i = 0; i < iGlare.Length; i++) iGlare[i] = a.Add(AquariumArt.Glare(i), 0, 0);   // góc trên trái = GlassRect
-            if (Over()) { yield return null; t0 = Time.realtimeSinceStartup; }
-            var iBubble = new int[5];
-            for (int s = 1; s <= 4; s++) { var bc = AquariumArt.Bubble(s); iBubble[s] = a.Add(bc, bc.W / 2, bc.H / 2); }
-            var iProp = new int[AquariumArt.PropCount][];
-            for (int i = 0; i < iProp.Length; i++)
-            {
-                iProp[i] = new int[Mathf.Max(1, AquariumArt.PropFrames[i])];
-                for (int f = 0; f < iProp[i].Length; f++)
-                {
-                    var c = AquariumArt.Prop(i, f);
-                    iProp[i][f] = a.Add(c, c.W / 2, c.H);                                     // giữa mép dưới = chân
-                    if (Over()) { yield return null; t0 = Time.realtimeSinceStartup; }
-                }
-            }
-            var iRing = new int[TapMove.RingFrames];
-            for (int f = 0; f < iRing.Length; f++) iRing[f] = a.Add(TapMove.RingArt(f), TapMove.RingW / 2f, TapMove.RingH / 2f);
-            int iCenter = a.Add(TapMove.DotArt(true), 1.5f, 1.5f), iDot = a.Add(TapMove.DotArt(false), 1.5f, 1.5f);
-            int iExitA = a.Add(AquariumArt.ExitBadge(false), AquariumArt.BadgeW / 2, AquariumArt.BadgeH - 1);
-            int iExitB = a.Add(AquariumArt.ExitBadge(true), AquariumArt.BadgeW / 2, AquariumArt.BadgeH - 1);
-
-            a.Build();
-            atlas = a;
-            back.sprite = a.Get(iBack);
-            decor.sprite = a.Get(iDecor);
-            glass.sprite = a.Get(iGlass);
-            glow.sprite = a.Get(iGlow);
-            kelpRearF = Map(a, iKelpRear); kelpF = Map(a, iKelp);
-            lightF = Map(a, iLight); causticF = Map(a, iCaustic); glareF = Map(a, iGlare);
-            bubbleS = Map(a, iBubble);
-            propF = new Sprite[iProp.Length][];
-            for (int i = 0; i < iProp.Length; i++) propF[i] = Map(a, iProp[i]);
-            RingFrames = Map(a, iRing);
-            CenterDot = a.Get(iCenter); PathDot = a.Get(iDot);
-            ExitBadgeA = a.Get(iExitA); ExitBadgeB = a.Get(iExitB);
-            for (int i = 0; i < bubs.Length; i++) bubs[i].on = false;
-            for (int i = 0; i < props.Length; i++) props[i].sprite = propF[i][0];
-            HasArt = true;
-        }
-
-        /// Căn phòng dựng từ PNG đã xuất (không vẽ lại bằng code, không dựng atlas).
-        void UseAsset(AquariumArtAsset a, bool ice)
-        {
+            if (!ok) return;                                    // Build đã báo lớp nào thiếu
+            var a = AquariumArtAsset.Instance;
+            if (a == null) return;                              // ô Aquarium Art trống (đã báo)
+            if (!a.RoomReady) { AssetLink.Missing("Systems/AquariumSite → Aquarium Art → hình căn phòng (nền, đồ đạc, rong, ánh sáng, bong bóng, dấu đích… – chạy BienDao/Dựng lại (đã chạy)/Giao diện/10. Thủy cung)"); return; }
             back.sprite = a.RoomBack(ice);
             decor.sprite = a.tankDecor;
             glass.sprite = a.glass;
             glow.sprite = a.tankGlow;
-            kelpF = a.kelp; kelpRearF = a.kelpRear; lightF = a.light; causticF = a.caustic; glareF = a.glare;
+            glareF = a.glare;
             bubbleS = new Sprite[5];
             for (int s = 1; s <= 4; s++) bubbleS[s] = a.bubbles[s - 1];
             propF = new Sprite[a.props.Length][];
@@ -206,28 +149,20 @@ namespace Beach.UI
             RingFrames = a.ringFrames;
             CenterDot = a.centerDot; PathDot = a.pathDot;
             ExitBadgeA = a.exitBadgeA; ExitBadgeB = a.exitBadgeB;
-            kelp.sprite = kelpF[0]; kelpRear.sprite = kelpRearF[0]; light.sprite = lightF[0]; caustic.sprite = causticF[0];
+            kelp.sprite = a.kelp[0]; kelpRear.sprite = a.kelpRear[0]; light.sprite = a.light[0]; caustic.sprite = a.caustic[0];
             for (int i = 0; i < bubs.Length; i++) bubs[i].on = false;
             for (int i = 0; i < props.Length; i++) props[i].sprite = propF[i][0];
             HasArt = true;
         }
 
-        static Sprite[] Map(RuntimeAtlas a, int[] idx)
-        {
-            var s = new Sprite[idx.Length];
-            for (int i = 0; i < idx.Length; i++) s[i] = a.Get(idx[i]);
-            return s;
-        }
-
         public void Destroy()
         {
-            atlas?.Destroy();
-            atlas = null;
             HasArt = false;
         }
 
         public void SetVisible(bool v)
         {
+            if (!ok) return;
             foreach (var sr in fixedLayers) if (sr.enabled != v) sr.enabled = v;
             if (!v && glare.enabled) glare.enabled = false;
             foreach (var p in props) if (p.enabled != v) p.enabled = v;
@@ -253,12 +188,8 @@ namespace Beach.UI
         {
             if (!HasArt) return;
             // rong đung đưa (2 lớp lệch nhịp) · tia sáng lung linh · vệt sáng gợn trên sàn
-            int kf = Mathf.FloorToInt(time * 5f);
-            if (animKelp == null) kelp.sprite = kelpF[kf % kelpF.Length];
-            if (animKelpRear == null) kelpRear.sprite = kelpRearF[(kf + 2) % kelpRearF.Length];
-            if (animLight == null) light.sprite = lightF[Mathf.FloorToInt(time * 4f) % lightF.Length];
+            //  (hình rong / tia sáng / vệt sáng sàn do Animator trong scene đổi – ở đây chỉ nhịp sáng / màu)
             light.color = new Color(1, 1, 1, 0.82f + 0.18f * Mathf.Sin(time * 1.3f));
-            if (animCaustic == null) caustic.sprite = causticF[Mathf.FloorToInt(time * 3.5f) % causticF.Length];
             // bể hắt sáng nhè nhẹ, sáng tối rất chậm theo nhịp nước
             float pulse = 0.5f + 0.25f * Mathf.Sin(time * 0.9f) + 0.25f * Mathf.Sin(time * 1.7f + 1.3f);
             glow.color = new Color(1, 1, 1, 0.72f + 0.28f * pulse);

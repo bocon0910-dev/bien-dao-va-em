@@ -94,7 +94,7 @@ namespace Beach
         [SerializeField] DialogueAsset khaiDialogue;
         public OffshoreArtAsset IsleArt => isleArt;
 
-        [Header("Vật trong scene (để trống = code tự dựng tạm)")]
+        [Header("Vật trong scene (bắt buộc – menu BienDao/Dựng lại (đã chạy)/Đảo hải đăng vào scene)")]
         [Tooltip("Nền đảo + bến.")] [SerializeField] SpriteRenderer groundSr;
         [Tooltip("Tháp hải đăng.")] [SerializeField] SpriteRenderer towerSr;
         [Tooltip("Lão Khải (code đổi khung nói / ngồi).")] [SerializeField] SpriteRenderer khaiSr;
@@ -108,8 +108,6 @@ namespace Beach
         PlayerController player;
         Camera cam;
         Material unlitMat;
-        SpriteRenderer badge;       // chỉ dùng khi Player chưa có HeadBadge kiểu "talk" (đường cũ)
-        Sprite badgeTalk;
 
         public static bool NearTalk { get; private set; }
 
@@ -128,9 +126,9 @@ namespace Beach
 
         public void Build(PlayerController p, Camera camera, Material lit, Material unlit)
         {
+            if (!CheckSlots(camera)) { enabled = false; return; }
             Instance = this; Active = true;
             player = p; cam = camera; unlitMat = unlit;
-            FallbackBuild(lit, unlit);
 
             // thuyền không lao lên đảo / bến: các dải chữ nhật phủ đảo (như tàu phá băng ở bến)
             // quét từng hàng 4 px theo đúng mép đảo đã vẽ (IsleEdge méo tới ±16%) + 3 px bãi cát ướt
@@ -150,74 +148,22 @@ namespace Beach
             BeachLayout.ExtraObstacles.Add(new Rect(PierX0 - 3f, PierY0, PierX1 - PierX0 + 6f, PierY1 - PierY0 + 4f));
         }
 
-        /// Giàn giáo tạm: chỉ dựng vật nào CHƯA được gán trong scene (như trước khi chạy menu). Vẽ y hệt bản scene.
-        void FallbackBuild(Material lit, Material unlit)
+        /// Kiểm tra mọi vật / hình đã gán trong Inspector; thiếu cái nào thì báo lỗi đúng ô đó và tắt đảo (không dựng thay thế).
+        bool CheckSlots(Camera camera)
         {
-            var art = OffshoreArtAsset.Isle;
-            if (groundSr == null)
-            {
-                groundSr = UiKit.NewSr("IsleGround", transform, lit, BeachLayout.OrderSeaRock);
-                groundSr.sprite = art != null ? art.isleGround : BeachArt.IsleGround().ToSprite(0f, 0f);
-                groundSr.transform.position = GroundWorld;
-                groundSr.enabled = true;
-            }
-            if (towerSr == null)
-            {
-                towerSr = UiKit.NewSr("Lighthouse", transform, lit, TowerOrder);
-                towerSr.sprite = art != null ? art.tower : BeachArt.Tower().ToSprite(BeachArt.TowerW / 2f, BeachArt.TowerH);
-                towerSr.transform.position = TowerWorld;
-                towerSr.enabled = true;
-            }
-            if (khaiFrames == null || khaiFrames.Length < 3)
-                khaiFrames = art != null ? art.khai : new[] { BeachArt.Khai(0).ToSprite(BeachArt.KhaiW / 2f, BeachArt.KhaiH), BeachArt.Khai(1).ToSprite(BeachArt.KhaiW / 2f, BeachArt.KhaiH),
-                                     BeachArt.Khai(2).ToSprite(BeachArt.KhaiW / 2f, BeachArt.KhaiH) };
-            if (khaiSr == null)
-            {
-                khaiSr = UiKit.NewSr("LaoKhai", transform, lit, KhaiOrder);
-                khaiSr.sprite = khaiFrames[0];
-                khaiSr.transform.position = KhaiWorld;
-                khaiSr.enabled = true;
-            }
-            if (fireSr == null)
-            {
-                var fireFrames = art != null ? art.campfire : new[] { BeachArt.Campfire(0).ToSprite(6f, 14f), BeachArt.Campfire(1).ToSprite(6f, 14f), BeachArt.Campfire(2).ToSprite(6f, 14f) };
-                fireSr = UiKit.NewSr("IsleFire", transform, unlit, FireOrder);
-                fireSr.transform.position = FireWorld;
-                fireSr.enabled = true;
-                var loop = fireSr.gameObject.AddComponent<FrameLoop>();
-                loop.frames = fireFrames; loop.fps = 8f; loop.pingPong = false;
-            }
-            if (fireLight == null)
-            {
-                var lgo = new GameObject("IsleFireLight");
-                lgo.transform.SetParent(transform, false);
-                lgo.transform.position = FireLightWorld;
-                fireLight = lgo.AddComponent<Light2D>();
-                fireLight.lightType = Light2D.LightType.Sprite;
-                fireLight.lightCookieSprite = art != null ? art.fireCookie : BeachArt.LightCookie(28);
-                fireLight.color = FireLightColor;
-                fireLight.intensity = FireLightIntensity;
-                lgo.AddComponent<SineFlicker>();
-            }
-            if (farFrames == null || farFrames.Length == 0)
-            {
-                if (art != null) farFrames = art.lighthouseIcon;
-                else
-                {
-                    farFrames = new Sprite[BeachArt.LighthouseIconFrames];
-                    for (int i = 0; i < farFrames.Length; i++)
-                        farFrames[i] = BeachArt.LighthouseIcon(i).ToSprite(BeachArt.LighthouseIconW / 2f, BeachArt.LighthouseIconH / 2f);
-                }
-            }
-            if (farIcon == null)
-            {
-                farIcon = UiKit.NewSr("LighthouseFar", cam.transform, unlit, FarIconOrder);
-                farIcon.sprite = farFrames[0];
-            }
+            bool ok = true;
+            void Need(Object o, string slot) { if (o == null) { ok = false; Debug.LogError("[BienDao] Ô Systems/Lighthouse → " + slot + " đang trống – gán lại (BienDao/Dựng lại (đã chạy)/Đảo hải đăng vào scene). Đảo hải đăng bị tắt."); } }
+            Need(groundSr, "Ground Sr"); Need(towerSr, "Tower Sr"); Need(khaiSr, "Khai Sr");
+            Need(fireSr, "Fire Sr"); Need(fireLight, "Fire Light"); Need(farIcon, "Far Icon");
+            Need(khaiDialogue, "Khai Dialogue");
+            var art = OffshoreArtAsset.Isle;                 // ô Isle Art trống / thiếu hình: Slot đã báo lỗi
+            if (khaiFrames == null || khaiFrames.Length < 3) { if (art != null) khaiFrames = art.khai; else ok = false; }
+            if (farFrames == null || farFrames.Length == 0) { if (art != null) farFrames = art.lighthouseIcon; else ok = false; }
+            return ok;
         }
 
         /// Hình nút nói chuyện (khung nút + dấu ✓). BadgeBuilder (Editor) nướng ra PNG cho HeadBadge "talk";
-        /// runtime chỉ vẽ lại khi Player chưa có kiểu "talk" (đường cũ).
+        /// lúc chơi chỉ dùng PNG đã nướng.
         public static PixelCanvas TalkBadgeCanvas()
         {
             var c = new PixelCanvas(21, 22);
@@ -249,20 +195,11 @@ namespace Beach
             // ---- nói chuyện ----
             NearTalk = !busy && !player.InBoat && TalkZone.Contains(pp);
 
-            // icon trên đầu người chơi: HeadBadge "talk" (prefab Player); chưa có thì vẽ icon cũ
-            bool headBadge = NearTalk && HeadBadge.Show("talk");
-            if (badge != null) badge.enabled = false;
+            // icon trên đầu người chơi: HeadBadge "talk" (prefab Player)
+            if (NearTalk) HeadBadge.Show("talk");
             if (NearTalk)
             {
                 Vector2 anchor = pp + new Vector2(0, -25);
-                if (!headBadge)
-                {
-                    if (badge == null) { badge = UiKit.NewSr("IsleBadge", transform, unlitMat, 2500); badgeTalk = TalkBadgeSprite(); }
-                    int bob = Mathf.FloorToInt(t * 2.5f) % 2;
-                    badge.enabled = true;
-                    badge.sprite = badgeTalk;
-                    badge.transform.position = BeachLayout.ToWorld(anchor + new Vector2(0, -bob));
-                }
                 Vector2 bc = UiKit.MapToScreenPx(cam, anchor + new Vector2(0, -10));
                 bool hit = pointer && Mathf.Abs(sp.x - bc.x) <= 13 && Mathf.Abs(sp.y - bc.y) <= 14;
                 if (action || hit)

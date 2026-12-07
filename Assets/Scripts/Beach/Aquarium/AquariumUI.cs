@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,6 +13,8 @@ namespace Beach.UI
     ///  - Bể kính lớn phía trên, cá trong bể bơi qua lại (cá khổng lồ thu nhỏ cho vừa bể). Chạm một con → thẻ thông tin.
     ///  - Nhân vật đứng trên sàn gỗ, chạm sàn để đi; đi tới cửa bên trái là ra ngoài.
     ///  - Chỗ nút "Về bờ" đổi thành nút chỉnh sửa (cờ lê + tua vít): bảng chuyển cá giữa bể (tối đa 12) và balo.
+    /// Mọi hình / nút / bảng là object đặt sẵn trong scene (Main Camera, UI/View/AquariumView) hoặc PNG trong AquariumArt.asset –
+    /// code không vẽ gì; thiếu ô nào thì báo lỗi ghi rõ ô đó và thủy cung không mở.
     /// HUD (xu, kim cương, balo, album, cúp, cài đặt) vẫn dùng được. Thế giới bên ngoài không nhận lệnh đi khi đang ở trong.
     /// </summary>
     [DefaultExecutionOrder(50)]         // SAU các nút HUD (balo, album, cúp, cài đặt) – chạm vào chúng không bị nuốt; trước TapMove
@@ -25,22 +26,22 @@ namespace Beach.UI
         static AquariumUI instance;
         public static void Enter() { if (instance != null) instance.DoEnter(); }
 
-        const int OrderBackdrop = 2899, OrderExitBadge = 3137, OrderButton = 3150;
+        const int OrderBackdrop = 2899, OrderExitBadge = 3137;
         const float DoorReach = 20f;        // đứng trong tầm này quanh chỗ trước cửa thì hiện huy hiệu "ra ngoài"
-        const int OrderDim = 3300, OrderPanel = 3310, OrderToast = 3330, OrderCard = 3200;
         const int MaxFishLen = 48;          // cá dài quá thì thu nhỏ cho vừa bể (px)
         const float WalkSpeed = 52f;
 
-        [Header("Hình đặt sẵn trong scene (BienDao/Dựng lại (đã chạy)/Giao diện/10. Thủy cung) – thiếu thì tự tạo")]
+        [Header("Hình đặt sẵn trong scene (BienDao/Dựng lại (đã chạy)/Giao diện/10. Thủy cung) – bắt buộc, thiếu thì báo lỗi")]
         public AquariumRoom.SceneRefs roomRefs;
         public SpriteRenderer sceneBackdrop, sceneAvatar, sceneExitBadge, sceneRing, sceneCenter;
         public SpriteRenderer[] sceneDots, sceneFish;
 
         PlayerController player;
-        AquariumView view;                  // bảng + nút + chữ nhắc trên Canvas (UI/View/AquariumEditPanel); không có thì vẽ bản cũ
+        AquariumView view;                  // bảng + nút + chữ nhắc trên Canvas (UI/View/AquariumEditPanel) – bắt buộc
+        bool ready;                         // Build đủ mọi ô – thiếu thì thủy cung không mở
         Camera cam;
         Material unlit;
-        SpriteRenderer avatar, backdrop, card, toast, dim, exitBadge;
+        SpriteRenderer avatar, backdrop, exitBadge;
         float doorPushT;
 
         // ---- hiệu năng ----
@@ -49,7 +50,6 @@ namespace Beach.UI
         const int HudLayer = 6;
         int savedMask;
         bool worldCulled;
-        IEnumerator artIt;                  // đang dựng art (chia nhiều khung hình)
 
         // ---- giữ ngón tay để bám theo + dấu đích (vòng nở + chấm giữa + chấm dọc đường) – giống ngoài đảo (TapMove) ----
         int holdId = TapMove.NoHold;
@@ -62,11 +62,9 @@ namespace Beach.UI
         readonly List<Vector2> path = new List<Vector2>();
         int pathIdx;
         readonly List<Vector2> fishPts = new List<Vector2>();
-        UiKit.Surface editBtn, panel;
         Sprite[,] chars;
         readonly SpriteRenderer[] fishSr = new SpriteRenderer[Progress.TankCapacity];
         readonly Dictionary<long, Sprite> fishSprites = new Dictionary<long, Sprite>();
-        readonly Dictionary<string, Sprite> toastCache = new Dictionary<string, Sprite>();
         IslandId builtFor = (IslandId)(-1);
 
         // ---- nhân vật trong thủy cung (toạ độ canvas bên trong, chân) ----
@@ -80,9 +78,8 @@ namespace Beach.UI
         readonly List<Swim> swims = new List<Swim>();
         int swimsFor = -1;
 
-        // ---- thẻ cá / thông báo / bảng chỉnh sửa ----
-        float cardT = 99f, toastT = 99f, panelT;
-        Sprite cardSprite;
+        // ---- thẻ cá / bảng chỉnh sửa ----
+        float cardT = 99f;
         int page, drawnPanel = -1;
 
         static Vector2 DoorStand => new Vector2(AquariumArt.DoorRect.x + AquariumArt.DoorRect.width + 6, AquariumArt.FloorTopY + 10);
@@ -94,50 +91,43 @@ namespace Beach.UI
             player = p; cam = camera; unlit = unlitMat;
             Inside = false; EditOpen = false;
 
+            ready = false;
+            bool all = true;
             view = AquariumView.Instance;
-            var art = AquariumArtAsset.Instance;
-            backdrop = Sr("AquariumBackdrop", OrderBackdrop, sceneBackdrop);
-            if (art != null && art.backdrop != null) backdrop.sprite = art.backdrop;
+            if (view == null) { AssetLink.Missing("UI/View/AquariumView (bảng + nút chỉnh sửa thủy cung trong UI.prefab)"); all = false; }
+            var art = AquariumArtAsset.Instance;          // ô trống: đã báo lỗi
+            if (art == null) all = false;
             else
             {
-                var bd = new PixelCanvas(4, 4);
-                bd.Rect(0, 0, 4, 4, C(10, 8, 14));
-                backdrop.sprite = bd.ToSpriteOwn(2, 2);
+                if (art.backdrop == null) { AssetLink.Missing("Systems/AquariumSite → Aquarium Art → Backdrop"); all = false; }
+                if (!art.AvatarReady) { AssetLink.Missing("Systems/AquariumSite → Aquarium Art → Avatar Frames (đủ 4 hướng × 6 khung)"); all = false; }
             }
-            backdrop.transform.localScale = new Vector3(BeachLayout.MaxViewW / 4f + 4, 180, 1);
-            room.Build(cam.transform, unlit, roomRefs);
-            avatar = Sr("AquariumAvatar", AquariumRoom.DepthOrder(DoorStand.y), sceneAvatar);
+            backdrop = Sr("Scene Backdrop", OrderBackdrop, sceneBackdrop, ref all);
+            avatar = Sr("Scene Avatar", AquariumRoom.DepthOrder(DoorStand.y), sceneAvatar, ref all);
             for (int i = 0; i < fishSr.Length; i++)
-                fishSr[i] = Sr("TankFish", AquariumRoom.FishOrder0 + i, sceneFish != null && i < sceneFish.Length ? sceneFish[i] : null);
-            // dấu đích + huy hiệu: hình lấy từ asset PNG (hoặc atlas của phòng) – gán khi dựng art xong
-            ringSr = Sr("AquariumTapRing", AquariumRoom.FloorDecalOrder, sceneRing);
-            centerSr = Sr("AquariumTapCenter", AquariumRoom.FloorDecalOrder, sceneCenter);
+                fishSr[i] = Sr("Scene Fish[" + i + "]", AquariumRoom.FishOrder0 + i, sceneFish != null && i < sceneFish.Length ? sceneFish[i] : null, ref all);
+            // dấu đích + huy hiệu: hình lấy từ AquariumArt.asset – gán khi UseArt
+            ringSr = Sr("Scene Ring", AquariumRoom.FloorDecalOrder, sceneRing, ref all);
+            centerSr = Sr("Scene Center", AquariumRoom.FloorDecalOrder, sceneCenter, ref all);
             for (int i = 0; i < dotSr.Length; i++)
-                dotSr[i] = Sr("AquariumTapDot", AquariumRoom.FloorDecalOrder, sceneDots != null && i < sceneDots.Length ? sceneDots[i] : null);
-            exitBadge = Sr("AquariumExitBadge", OrderExitBadge, sceneExitBadge);
-            card = Sr("AquariumCard", OrderCard);
+                dotSr[i] = Sr("Scene Dots[" + i + "]", AquariumRoom.FloorDecalOrder, sceneDots != null && i < sceneDots.Length ? sceneDots[i] : null, ref all);
+            exitBadge = Sr("Scene Exit Badge", OrderExitBadge, sceneExitBadge, ref all);
+            room.Build(unlit, roomRefs);
+            if (!all) return;                              // đã báo ô nào thiếu – không mở được thủy cung
 
-            chars = art != null && art.AvatarReady ? art.AvatarGrid() : BeachArt.Character();   // PNG nhân vật; thiếu thì vẽ như cũ
-            if (view != null)
-            {
-                view.OnEdit = OnEditClicked; view.OnClose = CloseEdit;
-                view.OnTank = TankTap; view.OnBag = BagTap; view.OnPage = PageStep;
-                view.HideAll();
-            }
-            else
-            {
-                toast = Sr("AquariumToast", OrderToast);
-                dim = UiKit.Dim(cam.transform, unlit, OrderDim);
-                editBtn = new UiKit.Surface("AquariumEditButton", AquariumArt.ButtonW, AquariumArt.ButtonH, cam.transform, unlit, OrderButton);
-                if (art != null && art.editButton != null) editBtn.Sr.sprite = art.editButton;
-                else editBtn.Draw(AquariumArt.EditButton());
-                panel = new UiKit.Surface("AquariumEditPanel", PanelW, PanelH, cam.transform, unlit, OrderPanel);
-            }
+            backdrop.sprite = art.backdrop;
+            backdrop.transform.localScale = new Vector3(BeachLayout.MaxViewW / 4f + 4, 180, 1);
+            chars = art.AvatarGrid();
+            view.OnEdit = OnEditClicked; view.OnClose = CloseEdit;
+            view.OnTank = TankTap; view.OnBag = BagTap; view.OnPage = PageStep;
+            view.HideAll();
+            ready = true;
         }
 
-        SpriteRenderer Sr(string n, int order, SpriteRenderer scene = null)
+        /// Lớp đặt sẵn trong scene (đổi vật liệu + thứ tự vẽ cho khớp game). Thiếu → lỗi đỏ ghi rõ ô, ok = false.
+        SpriteRenderer Sr(string slot, int order, SpriteRenderer scene, ref bool all)
         {
-            if (scene == null) return UiKit.NewSr(n, cam.transform, unlit, order);
+            if (scene == null) { AssetLink.Missing("Systems/AquariumUI → " + slot); all = false; return null; }
             scene.sharedMaterial = unlit;
             scene.sortingOrder = order;
             scene.enabled = false;
@@ -154,41 +144,17 @@ namespace Beach.UI
             if (view != null) { view.OnEdit = view.OnClose = null; view.OnTank = view.OnBag = view.OnPage = null; }
         }
 
-        /// Dựng sẵn hình bên trong (gọi lúc màn hình loading, chia nhỏ theo khung hình) – bước vào thủy cung không bị khựng.
-        public IEnumerator PrebuildArt()
-        {
-            if (artIt == null && builtFor != Progress.CurrentIsland) artIt = ArtSteps();
-            while (artIt != null && artIt.MoveNext()) yield return null;
-            artIt = null;
-        }
+        /// Gán hình bên trong (AquariumArt.asset) vào các lớp đặt sẵn cho đảo hiện tại – gọi lúc loading; chỉ gán hình, không vẽ.
+        public void PrebuildArt() => EnsureArt();
 
-        /// Dựng hình bên trong cho đảo hiện tại ngay lập tức (nếu chưa dựng sẵn xong).
         void EnsureArt()
         {
-            if (builtFor == Progress.CurrentIsland && artIt == null) return;
-            if (artIt == null) artIt = ArtSteps();
-            while (artIt.MoveNext()) { }
-            artIt = null;
-        }
-
-        IEnumerator ArtSteps()
-        {
+            if (!ready || builtFor == Progress.CurrentIsland) return;
             var id = Progress.CurrentIsland;
-            string name = "Thủy cung " + Islands.Name(id);
-            var room = this.room;
-            var it = room.BuildArt(b =>
-            {
-                var pr = AquariumArt.PlaqueRect;
-                string n = name;
-                int tw = PixelFont.Measure(n);
-                if (tw > pr.width - 4) n = "Thủy cung";
-                tw = PixelFont.Measure(n);
-                PixelFont.DrawShadowed(b, n, pr.x + (pr.width - tw) / 2, pr.y + (pr.height - 7) / 2 - PixelFont.Above, C(70, 44, 16), C(255, 236, 170));
-            }, id == IslandId.Ice);
-            while (it.MoveNext()) yield return null;
+            room.UseArt(id == IslandId.Ice);
             centerSr.sprite = room.CenterDot;
             foreach (var d in dotSr) d.sprite = room.PathDot;
-            builtFor = id;
+            builtFor = id;                                  // lỡ thiếu hình: đã báo lỗi một lần, không thử lại mỗi khung hình
         }
 
         /// Ở trong: camera chỉ vẽ HUD + thủy cung. Gắn lớp HudLayer cho sprite con của Main Camera / AquariumUI có thứ tự vẽ ≥ nền thủy cung
@@ -215,7 +181,9 @@ namespace Beach.UI
 
         void DoEnter()
         {
+            if (!ready) return;
             EnsureArt();
+            if (!room.HasArt) return;                       // thiếu hình căn phòng: đã báo lỗi, không vào
             Inside = true;
             EditOpen = false;
             player.Locked = true;
@@ -225,7 +193,7 @@ namespace Beach.UI
             holdId = TapMove.NoHold;
             walking = false; exitOnArrive = false;
             avDir = 2;
-            cardT = 99f; toastT = 99f;
+            cardT = 99f;
             swimsFor = -1;
             CullWorld(true);
             UiKit.Consume();
@@ -246,7 +214,7 @@ namespace Beach.UI
         // =====================================================================
         void Update()
         {
-            if (cam == null) return;
+            if (cam == null || !ready) return;
             bool show = Inside;
             float halfH = UiKit.HalfH(cam);
             // nền tối chỉ cần khi màn hình cao hơn cả căn phòng (400 px) – còn lại phòng đã phủ kín, khỏi tô thêm một lớp
@@ -254,20 +222,16 @@ namespace Beach.UI
             if (backdrop.enabled != needBackdrop) backdrop.enabled = needBackdrop;
             if (avatar.enabled != show) avatar.enabled = show;
             room.SetVisible(show);
-            if (editBtn != null && editBtn.Sr.enabled != show) editBtn.Sr.enabled = show;
             if (!show)
             {
                 if (worldCulled) CullWorld(false);
                 foreach (var f in fishSr) if (f.enabled) f.enabled = false;
-                card.enabled = exitBadge.enabled = false;
+                exitBadge.enabled = false;
                 HideViewCard();
-                if (toast != null) toast.enabled = false;
-                if (dim != null) dim.enabled = false;
-                if (panel != null) panel.Sr.enabled = false;
-                if (view != null) view.HideAll();
+                view.HideAll();
                 HideMark();
-                // thủy cung vừa xây xong trong lúc chơi: dựng sẵn hình bên trong từ từ (vài khung hình) trước khi bước vào
-                if (artIt == null && builtFor != Progress.CurrentIsland && Progress.AquariumBuilt(Progress.CurrentIsland)) StartCoroutine(PrebuildArt());
+                // thủy cung vừa xây xong trong lúc chơi: gán sẵn hình bên trong trước khi bước vào
+                if (builtFor != Progress.CurrentIsland && Progress.AquariumBuilt(Progress.CurrentIsland)) EnsureArt();
                 return;
             }
             float dt = Time.deltaTime;
@@ -297,7 +261,6 @@ namespace Beach.UI
             {
                 UiKit.Consume();
                 if (kb != null && kb.escapeKey.wasPressedThisFrame) CloseEdit();
-                else if (pointer && view == null) TapPanel(sp);
                 return;
             }
             // HUD khác (balo, album, cúp, cài đặt) đang mở thì để chúng xử lý
@@ -315,14 +278,7 @@ namespace Beach.UI
                 if (Mathf.Abs(sp.x - bc.x) <= 13 && Mathf.Abs(sp.y - bc.y) <= 14) { Exit(); return; }
             }
 
-            // nút chỉnh sửa (chỗ nút "Về bờ")
-            Vector2 hc = TapMove.HomePoint(cam);
-            if (view == null && Mathf.Abs(sp.x - hc.x) <= AquariumArt.ButtonW / 2f + 3 && Mathf.Abs(sp.y - hc.y) <= AquariumArt.ButtonH / 2f + 3)
-            {
-                UiKit.Consume();
-                OpenEdit();
-                return;
-            }
+            // (nút chỉnh sửa là nút Canvas của AquariumView → OnEditClicked)
             UiKit.Consume();
             if (cardT < 3f) { cardT = 99f; return; }          // chạm để đóng thẻ cá
 
@@ -608,13 +564,12 @@ namespace Beach.UI
         // =====================================================================
         void ShowCard(Catch c)
         {
-            cardT = 0f;
-            // thẻ cá dùng chung màn CatchCardView với lúc câu (Canvas); chưa dựng thì vẽ như cũ
+            // thẻ cá dùng chung màn CatchCardView với lúc câu (Canvas)
             var cv = CatchCardView.Instance;
-            if (cv != null) { card.sprite = null; cv.ShowCard(c); cardOnView = true; return; }
-            if (cardSprite != null) { Destroy(cardSprite.texture); Destroy(cardSprite); }
-            cardSprite = FishArt.CatchCard(c);
-            card.sprite = cardSprite;
+            if (cv == null) { AssetLink.Missing("UI/View/CatchCardView (thẻ cá trong UI.prefab)"); return; }
+            cardT = 0f;
+            cv.ShowCard(c);
+            cardOnView = true;
         }
 
         /// Thẻ cá đang hiện trên CatchCardView (Canvas) – phải tự ẩn khi hết giờ / chạm / rời phòng.
@@ -626,14 +581,7 @@ namespace Beach.UI
             cardOnView = false;
         }
 
-        void ShowToast(string text, Color32 col)
-        {
-            if (view != null) { view.ShowToast(text, col); return; }
-            string k = text + col.r;
-            if (!toastCache.TryGetValue(k, out var s)) { s = UiKit.TipSprite(new[] { text }, col); toastCache[k] = s; }
-            toast.sprite = s;
-            toastT = 0f;
-        }
+        void ShowToast(string text, Color32 col) => view.ShowToast(text, col);
 
         void UpdateOverlay(float dt)
         {
@@ -645,38 +593,11 @@ namespace Beach.UI
                 else if (cardT < 3f) cv.PlaceCard(cardT);
                 else HideViewCard();
             }
-            card.enabled = cardT < 3f && card.sprite != null;
-            if (card.enabled) Place(card, 0, UiKit.HalfH(cam) - 40);
 
-            if (view != null) { UpdateOverlayView(); return; }
-
-            toastT += Time.unscaledDeltaTime;
-            toast.enabled = toastT < 1.6f;
-            if (toast.enabled)
-            {
-                float y = EditOpen ? PanelCy - PanelH / 2f - 4 : UiKit.HalfH(cam) - 20;
-                Place(toast, 0, y);
-                float a = toastT > 1.2f ? 1f - (toastT - 1.2f) / 0.4f : 1f;
-                toast.color = new Color(1, 1, 1, Mathf.Ceil(a * 4f) / 4f);
-            }
-
-            Vector2 hc = TapMove.HomePoint(cam);
-            editBtn.Place(hc.x, hc.y);
-            editBtn.Sr.color = new Color(1, 1, 1, EditOpen ? 0.45f : 1f);
-
-            panel.Sr.enabled = dim.enabled = EditOpen;
-            if (EditOpen)
-            {
-                int key = Progress.Version * 16 + page;
-                if (key != drawnPanel) { panel.Draw(PanelArt()); drawnPanel = key; }
-                panelT += Time.unscaledDeltaTime;
-                float k = Mathf.Clamp01(panelT / 0.12f);
-                panel.Place(0, PanelCy + Mathf.Round((1 - k) * (1 - k) * 10f));
-                dim.color = new Color(1, 1, 1, 0.6f * k);
-            }
+            UpdateOverlayView();
         }
 
-        /// Bản Canvas: bảng / nút / chữ nhắc do AquariumView lo; ở đây chỉ đẩy dữ liệu khi đổi.
+        /// Bảng / nút / chữ nhắc do AquariumView (Canvas) lo; ở đây chỉ đẩy dữ liệu khi đổi.
         void UpdateOverlayView()
         {
             view.SetEditButton(true, EditOpen, TapMove.HomePoint(cam));
@@ -694,28 +615,25 @@ namespace Beach.UI
         // =====================================================================
         //  BẢNG CHỈNH SỬA BỂ
         // =====================================================================
-        const int PanelW = InventoryArt.PanelW, PanelH = 228, SlotW = 30, SlotH = 24, Cols = 4;
+        const int PanelH = 228, PerPage = 12;
         const float PanelCy = -4f;
-        const int TankTop = 34, BagTop = 128, PerPage = 12;
-        static RectInt SlotRect(int top, int i) => new RectInt(6 + (i % Cols) * (SlotW + 2), top + (i / Cols) * (SlotH + 2), SlotW, SlotH);
-        static readonly RectInt PrevRect = new RectInt(6, PanelH - 20, 22, 14), NextRect = new RectInt(PanelW - 28, PanelH - 20, 22, 14);
 
         void OpenEdit()
         {
             EditOpen = true;
-            panelT = 0f; page = 0; drawnPanel = -1;
+            page = 0; drawnPanel = -1;
             ConfirmDialog.ExternalModal = true;
-            if (view != null) view.ShowPanel();
+            view.ShowPanel();
         }
 
         void CloseEdit()
         {
             EditOpen = false;
             ConfirmDialog.ExternalModal = false;
-            if (view != null) view.HidePanel();
+            view.HidePanel();
         }
 
-        /// Nút chỉnh sửa trên Canvas được bấm (cùng điều kiện như khi chạm nút cũ).
+        /// Nút chỉnh sửa trên Canvas được bấm.
         void OnEditClicked()
         {
             if (!Inside || EditOpen || InventoryUI.IsOpen || AlbumUI.IsOpen || SettingsUI.IsOpen || AchievementUI.IsOpen || ConfirmDialog.IsOpen) return;
@@ -726,25 +644,12 @@ namespace Beach.UI
         /// Xem thử bảng chỉnh sửa (ContextMenu của AquariumView lúc đang Play).
         public static void PreviewEdit()
         {
-            if (instance == null) return;
+            if (instance == null || !instance.ready) return;
             if (!Inside) instance.DoEnter();
             if (!EditOpen) instance.OpenEdit();
         }
 
         int BagPages => Mathf.Max(1, (Backpack.Fish.Count + PerPage - 1) / PerPage);
-
-        void TapPanel(Vector2 sp)
-        {
-            Vector2 pp = sp - new Vector2(-PanelW / 2f, PanelCy - PanelH / 2f);
-            if (!UiKit.In(pp, new RectInt(0, 0, PanelW, PanelH))) { CloseEdit(); return; }
-            if (UiKit.In(pp, InventoryArt.CloseRect, 3)) { CloseEdit(); return; }
-            for (int i = 0; i < Progress.TankCapacity; i++)
-                if (UiKit.In(pp, SlotRect(TankTop, i), 1)) { TankTap(i); return; }
-            for (int s = 0; s < PerPage; s++)
-                if (UiKit.In(pp, SlotRect(BagTop, s), 1)) { BagTap(s); return; }
-            if (BagPages > 1 && UiKit.In(pp, PrevRect, 2)) PageStep(-1);
-            else if (BagPages > 1 && UiKit.In(pp, NextRect, 2)) PageStep(1);
-        }
 
         /// Chạm ô thứ i trong bể → vớt vào balo.
         void TankTap(int i)
@@ -779,50 +684,5 @@ namespace Beach.UI
             page = (page + BagPages + d) % BagPages;
         }
 
-        PixelCanvas PanelArt()
-        {
-            var c = new PixelCanvas(PanelW, PanelH);
-            InventoryArt.Window(c, InventoryArt.Frame);
-            InventoryArt.Header(c, "Chỉnh sửa bể", null, false);
-            var id = Progress.CurrentIsland;
-            var tank = Progress.Tank(id);
-            PixelFont.DrawShadowed(c, "Trong bể " + tank.Count + "/" + Progress.TankCapacity, 6, TankTop - 13, InventoryArt.Gold, InventoryArt.Shadow);
-            for (int i = 0; i < Progress.TankCapacity; i++) Slot(c, SlotRect(TankTop, i), i < tank.Count ? tank[i] : (Catch?)null, C(40, 70, 96));
-            var fish = Backpack.Fish;
-            PixelFont.DrawShadowed(c, "Balo " + fish.Count + "/" + Backpack.Capacity, 6, BagTop - 13, InventoryArt.Gold, InventoryArt.Shadow);
-            for (int s = 0; s < PerPage; s++)
-            {
-                int i = page * PerPage + s;
-                Slot(c, SlotRect(BagTop, s), i < fish.Count ? fish[i] : (Catch?)null, InventoryArt.SlotBg);
-            }
-            const string hint = "Chạm cá để chuyển";
-            if (BagPages > 1)
-            {
-                InventoryArt.Button(c, PrevRect, C(70, 74, 92), "<", InventoryArt.TextMain);
-                InventoryArt.Button(c, NextRect, C(70, 74, 92), ">", InventoryArt.TextMain);
-                string pg = (page + 1) + "/" + BagPages;
-                PixelFont.DrawShadowed(c, pg, (PanelW - PixelFont.Measure(pg)) / 2, PanelH - 19, InventoryArt.TextDim, InventoryArt.Shadow);
-            }
-            else PixelFont.DrawShadowed(c, hint, (PanelW - PixelFont.Measure(hint)) / 2, PanelH - 19, InventoryArt.TextDim, InventoryArt.Shadow);
-            return c;
-        }
-
-        static void Slot(PixelCanvas c, RectInt r, Catch? f, Color32 bg)
-        {
-            Color32 edge = f.HasValue ? FishData.RarityColor(f.Value.Species.Rarity) : InventoryArt.SlotEdge;
-            c.Rect(r.x + 1, r.y, r.width - 2, r.height, Mul(edge, f.HasValue ? 0.8f : 1f));
-            c.Rect(r.x, r.y + 1, r.width, r.height - 2, Mul(edge, f.HasValue ? 0.8f : 1f));
-            c.Rect(r.x + 1, r.y + 1, r.width - 2, r.height - 2, bg);
-            if (!f.HasValue) return;
-            var sp = f.Value.Species;
-            var icon = FishData.Icon(sp, r.width - 4, r.height - 4);
-            int ox = r.x + (r.width - icon.W) / 2, oy = r.y + (r.height - icon.H) / 2;
-            for (int y = 0; y < icon.H; y++)
-                for (int x = 0; x < icon.W; x++)
-                {
-                    var p = icon.Get(x, y);
-                    if (p.a > 0) c.Set(ox + x, oy + y, sp.Hunted ? Mul(p, 0.45f) : p);
-                }
-        }
     }
 }

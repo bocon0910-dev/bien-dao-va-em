@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Beach.Fishing
 {
     /// Hình câu cá đã xuất ra PNG (menu BienDao/Dựng lại (đã chạy)/Xuất hình câu cá) – Assets/Art/Fishing. Sửa tay PNG thoải mái,
-    /// bấm xuất lại sẽ GHI ĐÈ. Chưa xuất thì game tạm vẽ bằng code.
+    /// bấm xuất lại sẽ GHI ĐÈ. Thiếu file / thiếu tư thế → báo lỗi, không vẽ thay thế.
     public class FishingArtAsset : ScriptableObject
     {
         [Tooltip("Tư thế câu: [hướng * 6 + tư thế]. Hướng: Xuống, Lên, Phải, Trái. Tư thế: Hold, Windup, Pull1, Pull2, Lift1, Lift2 (theo BeachArt.Pose).")]
@@ -29,7 +29,13 @@ namespace Beach.Fishing
             return r;
         }
 
-        /// Tư thế câu: file đã xuất nếu có, không thì vẽ bằng code.
-        public static Sprite[,] LoadPoses() => Get != null && Get.poses != null && Get.poses.Length == 24 ? Get.Poses() : BeachArt.FishingPoses();
+        /// Tư thế câu từ file đã xuất; thiếu → lỗi đỏ ghi rõ ô cần gán, trả null.
+        public static Sprite[,] LoadPoses()
+        {
+            var g = Get;
+            if (g == null) return null;                                   // Get đã báo ô trống
+            if (g.poses == null || g.poses.Length != 24) { AssetLink.Missing("Systems/Fishing → Fishing Art → Poses (cần đủ 24 hình: 4 hướng × 6 tư thế)"); return null; }
+            return g.Poses();
+        }
     }
 }

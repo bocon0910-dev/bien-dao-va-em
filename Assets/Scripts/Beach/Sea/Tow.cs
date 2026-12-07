@@ -75,42 +75,29 @@ namespace Beach
         {
             instance = this;
             lit = litMat;
+            // thiếu prefab / hình → báo lỗi ghi rõ ô Inspector rồi tắt hệ thống (không vẽ thay thế)
+            bool ok = true;
+            if (carcassPrefab == null) { ok = false; Debug.LogError("[BienDao] Ô Systems/Tow → Carcass Prefab đang trống – kéo prefab xác cá mập vào. Kéo xác bị tắt."); }
+            if (ropePrefab == null) { ok = false; Debug.LogError("[BienDao] Ô Systems/Tow → Rope Prefab đang trống – kéo prefab chấm dây vào. Kéo xác bị tắt."); }
+            var common = PredatorArtAsset.Common;           // ô trống / thiếu hình: Slot đã báo lỗi
+            if (common == null) ok = false;
             int k0 = Islands.IsIce ? Sharks.Seal : 0, k1 = Islands.IsIce ? Sharks.Kinds : Sharks.Seal;
             for (int k = k0; k < k1; k++)
             {
                 // xác nổi ngửa bụng nhìn nghiêng 3/4: [tilt+1], quay phải (lật X khi quay trái)
-                Vector2 pv = BeachArt.PredPivot(k, BeachArt.PredSheetCarcass);
                 var art = PredatorArtAsset.Kind(k);
-                if (art != null) { carcassSprites[k] = art.carcass; continue; }
-                carcassSprites[k] = new Sprite[3];
-                for (int t = -1; t <= 1; t++) carcassSprites[k][t + 1] = BeachArt.PredCarcassCanvas(k, t).ToSprite(pv.x, pv.y);
+                if (art == null) { ok = false; AssetLink.Missing("Systems/Sharks → Predator Art [" + k + "] (thiếu file hoặc thiếu hình)"); continue; }
+                carcassSprites[k] = art.carcass;
             }
-            var common = PredatorArtAsset.Common;
-            stuckSprites = common != null ? common.harpoonStuck : BeachArt.HarpoonStuck();
-            ropeDot = common != null ? common.ropeDot : RopeDotCanvas().ToSprite(1, 1);
-            carcassPool = new PrefabPool<CarcassRig>(carcassPrefab, transform, FallbackCarcass, prewarm);
+            if (!ok) { instance = null; enabled = false; return; }
+            stuckSprites = common.harpoonStuck;
+            ropeDot = common.ropeDot;
+            carcassPool = new PrefabPool<CarcassRig>(carcassPrefab, transform, null, prewarm);
             for (int i = 0; i < rope.Length; i++)
             {
-                if (ropePrefab != null)
-                {
-                    rope[i] = Instantiate(ropePrefab, transform, false);
-                    rope[i].name = "TowRope"; rope[i].gameObject.SetActive(true); rope[i].enabled = false;
-                }
-                else rope[i] = UiKit.NewSr("TowRope", transform, lit, 0);
+                rope[i] = Instantiate(ropePrefab, transform, false);
+                rope[i].name = "TowRope"; rope[i].gameObject.SetActive(true); rope[i].enabled = false;
             }
-        }
-
-        /// Giàn giáo tạm khi chưa gán prefab: dựng y như CarcassRig mặc định.
-        CarcassRig FallbackCarcass(Transform parent)
-        {
-            var go = new GameObject("SharkCarcass");
-            go.transform.SetParent(parent, false);
-            var r = go.AddComponent<CarcassRig>();
-            r.body = UiKit.NewSr("Body", go.transform, lit, 0);
-            r.body.enabled = true;
-            r.stuck = new SpriteRenderer[6];
-            for (int i = 0; i < r.stuck.Length; i++) r.stuck[i] = UiKit.NewSr("Harpoon" + i, go.transform, lit, 0);
-            return r;
         }
 
         // =====================================================================

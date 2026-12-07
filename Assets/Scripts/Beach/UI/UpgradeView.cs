@@ -157,6 +157,9 @@ namespace Beach.UI
                 bool on = i == tab;
                 t.root.anchoredPosition = new Vector2(r.x, -r.y);
                 t.root.sizeDelta = new Vector2(r.width, r.height);
+                // nền + vạch sáng theo bề rộng tab (tab đang chọn rộng ra đủ chứa biểu tượng + chữ)
+                t.bg.rectTransform.sizeDelta = new Vector2(r.width, t.bg.rectTransform.sizeDelta.y);
+                t.hi.rectTransform.sizeDelta = new Vector2(r.width - 2, t.hi.rectTransform.sizeDelta.y);
                 t.bg.color = on ? tabOnColor : tabOffColor;
                 t.hi.gameObject.SetActive(on);
                 t.icon.sprite = on ? t.iconOn : t.iconOff;

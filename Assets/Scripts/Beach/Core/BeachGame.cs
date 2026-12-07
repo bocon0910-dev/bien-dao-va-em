@@ -133,7 +133,6 @@ namespace Beach
 
         Material lit, unlit;
         Light2D globalLight;
-        Transform world;
 
         /// Người chơi đã bấm "Bấm để tiếp tục" ở màn hình loading (bản web: của trang web; Unity / app: LoadingScreen).
         /// Tắt màn hình loading (showLoading) thì luôn true.
@@ -198,8 +197,6 @@ namespace Beach
             if (map.lit == null || map.unlit == null) { AssetLink.Missing("World → IslandMap → Lit / Unlit (material)"); yield break; }
             lit = map.lit;
             unlit = map.unlit;
-            world = new GameObject("WorldRuntime").transform;     // chỗ chứa vật sinh ra lúc chơi (cá mập, lao, xác…)
-            var mb = new MapBuild { root = world, lit = lit, unlit = unlit };
 
             // gộp mọi sprite dựng trong lúc khởi tạo vào vài tấm atlas → ít draw call
             Beach.Pixel.SpriteAtlas.Begin();
@@ -224,12 +221,11 @@ namespace Beach
                 if (bergs == null) AssetLink.Missing("World → IslandMap → Bergs (World/Sea/IceBergs)");
                 else
                 {
-                    bool placed = bergs.HasPlaced;
+                    if (!bergs.HasPlaced) AssetLink.Missing("World → Sea → IceBergs → Placed (tảng băng đặt sẵn – chạy BienDao/Đưa vào scene/Vùng biển)");
                     bergs.Build(lit);
-                    if (!placed) mb.SeaRocks(bergs);
                 }
             }
-            else if (!map.HasSeaRocks) mb.SeaRocks(null);    // scene cũ chưa đặt đá ngầm: tạm dựng bằng code (bước 6 bỏ)
+            else if (!map.HasSeaRocks) AssetLink.Missing("World → Sea → các object SeaRock (đá ngầm đặt sẵn trong scene – chạy BienDao/Đưa vào scene/Vùng biển)");
             Step(loading, ++step); if (slice) yield return null;
             Step(loading, ++step); if (slice) yield return null;
             Step(loading, ++step); if (slice) yield return null;
@@ -312,12 +308,8 @@ namespace Beach
             // bên trong thủy cung (bể cá, sàn gỗ, nút chỉnh sửa ở chỗ nút "Về bờ")
             Sys(aquariumUi);
             aquariumUi.Build(player, cam, unlit);
-            // thủy cung đã xây: dựng sẵn hình bên trong ngay lúc loading (chia nhỏ theo khung hình) – bước vào không bị khựng
-            if (Progress.AquariumBuilt(Progress.CurrentIsland))
-            {
-                var art = aquariumUi.PrebuildArt();
-                while (art.MoveNext()) if (slice) yield return null;
-            }
+            // thủy cung đã xây: gán sẵn hình bên trong (từ AquariumArt.asset) ngay lúc loading
+            if (Progress.AquariumBuilt(Progress.CurrentIsland)) aquariumUi.PrebuildArt();
 
             // CameraFollow đặt sẵn trên Main Camera (chỉnh độ mượt trong Inspector)
             var follow = cam.GetComponent<CameraFollow>();

@@ -8,7 +8,7 @@ namespace Beach
 {
     /// <summary>
     /// Kỳ quan + sự kiện ngoài khơi Đảo Dừa:
-    ///  - Bộ xương Mosasaurus khổng lồ (cố định, chỉ để ngắm): MosaArt vẽ, cắt ô 256×256 (bỏ ô trống) – sprite gộp atlas lúc tải,
+    ///  - Bộ xương Mosasaurus khổng lồ (cố định, chỉ để ngắm): các mảnh SpriteRenderer đặt sẵn trong scene (World/MosaSkeleton),
     ///    Unity tự bỏ vẽ ô ngoài màn hình → chỉ vài draw call khi đi qua.
     ///  - Sự kiện ngẫu nhiên (mỗi lúc tối đa 1 cái, 2–4 phút một lần, tồn tại 60–90 giây, từ Biển khơi trở ra, hiện trong tầm 1–2
     ///    màn hình trước mũi thuyền):
@@ -26,7 +26,7 @@ namespace Beach
         public OffshoreArtAsset WondersArt => wondersArt;
 
         [Header("Prefab (Assets/Prefabs/Sea) – tạo bằng menu BienDao/Dựng lại (đã chạy)/Prefab vật ngoài biển")]
-        [Tooltip("Một mảnh bộ xương Mosasaurus (1 SpriteRenderer, vật liệu Lit). Dựng 1 lần cho mỗi mảnh.")]
+        [Tooltip("Một mảnh bộ xương Mosasaurus (1 SpriteRenderer, vật liệu Lit). Chỉ công cụ Editor dùng để đặt các mảnh vào scene; lúc chơi không dùng.")]
         [SerializeField] SpriteRenderer bonePrefab;
         [Tooltip("Xác tàu đắm: thân tàu + rương + vòng vàng. Chỉ có 1 cái tại một thời điểm nên dựng 1 lần rồi bật/tắt.")]
         [SerializeField] WreckRig wreckPrefab;
@@ -36,65 +36,22 @@ namespace Beach
         [SerializeField] SpriteRenderer chestFarPrefab;
 
         [Header("Hình đặt sẵn trong scene (menu BienDao/Đưa vào scene/Bộ xương Mosa)")]
-        [Tooltip("Gốc World/MosaSkeleton chứa các mảnh xương (kéo / sửa từng mảnh được). Để trống = dựng lúc chạy từ OffshoreArtAsset.")]
+        [Tooltip("Gốc World/MosaSkeleton chứa các mảnh xương (kéo / sửa từng mảnh được). Bắt buộc có (trống = báo lỗi, không có bộ xương).")]
         [SerializeField] Transform skeleton;
 
         Camera cam;
         Material lit, unlit;
 
         // ---------------- bộ xương ----------------
-        const int Tile = 256;
-
         public IEnumerator BuildSkeleton(Material litMat)
         {
-            // đường chính: bộ xương đã đặt sẵn trong scene → không dựng gì
-            if (skeleton != null && skeleton.childCount > 0)
+            // bộ xương đã đặt sẵn trong scene (World/MosaSkeleton) → chỉ bật lên, không dựng gì
+            if (skeleton == null || skeleton.childCount == 0)
             {
-                skeleton.gameObject.SetActive(true);
+                Debug.LogError("[BienDao] Ô Systems/SeaWonders → Skeleton trống hoặc không có mảnh nào – chạy menu BienDao/Đưa vào scene/Bộ xương Mosa rồi kéo World/MosaSkeleton vào ô. Không có bộ xương Mosasaurus.");
                 yield break;
             }
-            // GIÀN GIÁO TẠM (chưa chạy menu): dựng từ PNG, rồi mới tới vẽ code nếu cả PNG cũng chưa có
-            var art = OffshoreArtAsset.Wonders;
-            if (art != null)
-            {
-                var r0 = new GameObject("MosaSkeleton").transform;
-                r0.SetParent(transform, false);
-                for (int i = 0; i < art.boneTiles.Length; i++)
-                {
-                    var sr0 = NewBone(r0, litMat);
-                    sr0.sprite = art.boneTiles[i];
-                    sr0.transform.position = BeachLayout.ToWorld(art.bonePos[i].x, art.bonePos[i].y);
-                    sr0.enabled = true;
-                    if ((i & 3) == 3) yield return null;
-                }
-                yield break;
-            }
-            var b = MosaArt.Bounds;
-            int nx = Mathf.CeilToInt(b.width / (float)Tile), ny = Mathf.CeilToInt(b.height / (float)Tile);
-            var root = new GameObject("MosaSkeleton").transform;
-            root.SetParent(transform, false);
-            for (int ty = 0; ty < ny; ty++)
-                for (int tx = 0; tx < nx; tx++)
-                {
-                    int ox = b.x + tx * Tile, oy = b.y + ty * Tile;
-                    var c = new PixelCanvas(Tile, Tile);
-                    MosaArt.Render(c, ox, oy);
-                    if (!Crop(c, out var crop, out int cx, out int cy)) { yield return null; continue; }   // ô trống: bỏ
-                    var sr = NewBone(root, litMat);
-                    sr.sprite = crop.ToSprite(0f, 0f);
-                    sr.transform.position = BeachLayout.ToWorld(ox + cx, oy + cy);
-                    sr.enabled = true;
-                    yield return null;
-                }
-        }
-
-        /// Mảnh xương từ prefab; chưa có prefab thì dựng tạm bằng code (giàn giáo).
-        SpriteRenderer NewBone(Transform parent, Material litMat)
-        {
-            if (bonePrefab == null) return UiKit.NewSr("Bone", parent, litMat, BeachLayout.OrderSeaRock);
-            var b = Instantiate(bonePrefab, parent, false);
-            b.name = "Bone";
-            return b;
+            skeleton.gameObject.SetActive(true);
         }
 
         /// Cắt bỏ viền trong suốt (ô chỉ chứa phần có hình) – false nếu ô trống.
@@ -141,58 +98,25 @@ namespace Beach
 
         public void Build(Camera camera, Material litMat, Material unlitMat)
         {
+            var art = OffshoreArtAsset.Wonders;             // ô trống / thiếu hình: Slot đã báo lỗi
+            if (wreckPrefab == null) Debug.LogError("[BienDao] Ô Systems/SeaWonders → Wreck Prefab đang trống. Kỳ quan biển bị tắt.");
+            if (whirlPrefab == null) Debug.LogError("[BienDao] Ô Systems/SeaWonders → Whirl Prefab đang trống. Kỳ quan biển bị tắt.");
+            if (chestFarPrefab == null) Debug.LogError("[BienDao] Ô Systems/SeaWonders → Chest Far Prefab đang trống. Kỳ quan biển bị tắt.");
+            if (art == null || wreckPrefab == null || whirlPrefab == null || chestFarPrefab == null) { enabled = false; return; }
             Instance = this;
             cam = camera; lit = litMat; unlit = unlitMat;
             nextT = DevWreckTest ? 1f : Random.Range(SpawnMin * 0.5f, SpawnMax * 0.5f);         // lần đầu sớm hơn chút
-            var art = OffshoreArtAsset.Wonders;
-            if (art != null)
-            {
-                wreckSprite = art.wreck; chestClosedA = art.chestClosedA; chestClosedB = art.chestClosedB; chestOpen = art.chestOpen;
-                whirlFrames = art.whirl; warnFrames = art.whirlWarn;
-            }
-            else
-            {
-            wreckSprite = BeachArt.Wreck().ToSprite(BeachArt.WreckW / 2f, BeachArt.WreckH / 2f);
-            chestClosedA = BeachArt.WreckChest(false, 0).ToSprite(7f, 13f);
-            chestClosedB = BeachArt.WreckChest(false, 1).ToSprite(7f, 13f);
-            chestOpen = BeachArt.WreckChest(true, 0).ToSprite(7f, 13f);
-            whirlFrames = new Sprite[WhirlFrames];
-            for (int i = 0; i < WhirlFrames; i++) whirlFrames[i] = BeachArt.Whirlpool(i, WhirlFrames, 1f).ToSprite(BeachArt.WhirlR + 2f, BeachArt.WhirlR / 2f + 2f);
-            warnFrames = new Sprite[6];
-            for (int i = 0; i < warnFrames.Length; i++) warnFrames[i] = BeachArt.WhirlWarn(i / (float)warnFrames.Length).ToSprite(BeachArt.WhirlR + 2f, BeachArt.WhirlR / 2f + 2f);
-            }
-            if (wreckPrefab != null)
-            {
-                var rig = Instantiate(wreckPrefab, transform, false);
-                rig.name = "Wreck";
-                rig.OnSpawn();                         // đưa mọi lớp về trạng thái thiết kế trong prefab (tắt hết)
-                wreckSr = rig.wreck; chestSr = rig.chest; ringSr = rig.ring;
-            }
-            else
-            {
-                wreckSr = UiKit.NewSr("Wreck", transform, lit, BeachLayout.OrderSeaRock);
-                chestSr = UiKit.NewSr("WreckChest", transform, lit, BeachLayout.OrderSeaRock + 1);
-                ringSr = UiKit.NewSr("TreasureRing", transform, unlit, BeachLayout.OrderSeaRock + 2);   // unlit: sáng rõ cả lúc tối trời
-            }
-            if (whirlPrefab != null) { whirlSr = Instantiate(whirlPrefab, transform, false); whirlSr.name = "Whirlpool"; }
-            else whirlSr = UiKit.NewSr("Whirlpool", transform, lit, BeachLayout.OrderSeaRock);
+            wreckSprite = art.wreck; chestClosedA = art.chestClosedA; chestClosedB = art.chestClosedB; chestOpen = art.chestOpen;
+            whirlFrames = art.whirl; warnFrames = art.whirlWarn;
+            ringFrames = art.treasureRing;
+            chestIconFrames = art.chestIcon;
+            var rig = Instantiate(wreckPrefab, transform, false);
+            rig.name = "Wreck";
+            rig.OnSpawn();                         // đưa mọi lớp về trạng thái thiết kế trong prefab (tắt hết)
+            wreckSr = rig.wreck; chestSr = rig.chest; ringSr = rig.ring;
+            whirlSr = Instantiate(whirlPrefab, transform, false); whirlSr.name = "Whirlpool";
             wreckSr.enabled = chestSr.enabled = whirlSr.enabled = ringSr.enabled = false;
-            if (art != null) ringFrames = art.treasureRing;
-            else
-            {
-            ringFrames = new Sprite[8];
-            for (int i = 0; i < ringFrames.Length; i++)
-                ringFrames[i] = BeachArt.TreasureRing(i, ringFrames.Length, 0.5f + 0.5f * Mathf.Sin(i * Mathf.PI * 2f / ringFrames.Length))
-                                .ToSprite(BeachArt.TreasureRX + 4f, BeachArt.TreasureRY + 4f);
-            }
-            if (art != null) chestIconFrames = art.chestIcon;
-            else
-            {
-            chestIconFrames = new Sprite[BeachArt.IconFrames];
-            for (int i = 0; i < chestIconFrames.Length; i++) chestIconFrames[i] = BeachArt.ChestIcon(i).ToSprite(BeachArt.ChestIconW / 2f, BeachArt.ChestIconH / 2f);
-            }
-            if (chestFarPrefab != null) { chestFar = Instantiate(chestFarPrefab, cam.transform, false); chestFar.name = "WreckChestFar"; }
-            else chestFar = UiKit.NewSr("WreckChestFar", cam.transform, unlit, 3141);
+            chestFar = Instantiate(chestFarPrefab, cam.transform, false); chestFar.name = "WreckChestFar";
             chestFar.enabled = false;
         }
 

@@ -31,7 +31,7 @@ namespace Beach
         static GameAudio inst;
         public static GameAudio Instance => inst;
 
-        [Tooltip("Thư viện âm thanh. Để trống = tải Resources/Audio/AudioLibrary.")]
+        [Tooltip("Thư viện âm thanh (AudioLibrary.asset). Bắt buộc – trống thì không có tiếng và báo lỗi.")]
         [SerializeField] AudioLibrary library;
 
         // ---------------- cài đặt người chơi ----------------
@@ -89,6 +89,7 @@ namespace Beach
             if (inst != null) return inst;
             GameAudio a;
             if (prefab == null) { AssetLink.Missing("BeachGame → Audio Prefab (Assets/Prefabs/Audio/GameAudio) – không có tiếng"); return null; }
+            if (prefab.library == null) { AssetLink.Missing("GameAudio (prefab Assets/Prefabs/Audio/GameAudio) → Library – không có tiếng"); return null; }
             a = Instantiate(prefab); a.name = prefab.name;
             DontDestroyOnLoad(a.gameObject);
             inst = a;
@@ -103,12 +104,7 @@ namespace Beach
             Track = SaveStore.GetInt(KeyTrack, 0);
             Paused = SaveStore.GetInt(KeyPaused, 0) == 1;
 
-            lib = library;
-            if (lib == null)
-            {
-                AssetLink.Missing("GameAudio (prefab Assets/Prefabs/Audio/GameAudio) → Library – tạm thời không có tiếng");
-                lib = ScriptableObject.CreateInstance<AudioLibrary>();
-            }
+            lib = library;                  // Ensure đã kiểm tra: không null
             pool = new AudioSource[Mathf.Max(1, lib.voices)];
             for (int i = 0; i < pool.Length; i++) pool[i] = NewSource(false);
             musicA = NewSource(false); musicB = NewSource(false);

@@ -25,7 +25,6 @@ namespace Beach.UI
         public const int Cols = 3, Rows = 4, SlotW = 40, SlotH = 28;
         // khung sách (toạ độ trong ảnh)
         public const int CoverY = 10, PageX = 7, PageY = 15, PageW = 134, PageH = 265;
-        const int OrderHud = 3150, OrderDim = 3300, OrderPanel = 3310, OrderFlip = 3312;
 
         public static readonly RectInt BeachTab = new RectInt(10, 0, 24, 14), IceTab = new RectInt(36, 0, 24, 14), CloseTab = new RectInt(128, 0, 14, 14);
         public static readonly RectInt PrevRect = new RectInt(10, 262, 18, 14), NextRect = new RectInt(120, 262, 18, 14);
@@ -42,15 +41,11 @@ namespace Beach.UI
 
         PlayerController player;
         Camera cam;
-        AlbumView view;            // bảng + nút Canvas đặt trong scene (UI/View/Album…); không có thì vẽ bằng code như cũ
+        AlbumView view;            // bảng + nút Canvas đặt trong scene (UI/View/Album…)
         int openReq = -10;
-        UiKit.Surface button, panel, flip;
-        SpriteRenderer dim;
-        int island, page, selected = -1, drawnVersion = -1, btnState = -1;
+        int island, page, selected = -1, drawnVersion = -1;
         bool dirty;
-        float openT, flipT = 99f, wheelCool;
-        int flipDir;
-        PixelCanvas lastArt;
+        float wheelCool;
         Vector2 pressPos;
         bool pressing;
 
@@ -59,43 +54,33 @@ namespace Beach.UI
             player = p; cam = camera;
             IsOpen = false;
             view = AlbumView.Instance;
-            if (view != null)
+            if (view == null)
             {
-                view.Closed = () => { if (IsOpen) Close(); };
-                view.OpenTapped = () => openReq = Time.frameCount;
-                view.IslandTapped = i => { if (IsOpen) GoTo(i, 0, i == 0 ? -1 : 1); };
-                view.PrevTapped = () => { if (IsOpen) Turn(-1); };
-                view.NextTapped = () => { if (IsOpen) Turn(1); };
-                view.RibbonTapped = i => { if (IsOpen && !IceLocked) GoTo(island, i, i > page ? 1 : -1); };
-                view.CardTapped = i => { if (IsOpen && !IceLocked) { selected = selected == i ? -1 : i; dirty = true; } };
-                view.Hide();
+                Debug.LogError("[BienDao] Thiếu AlbumView: kéo prefab Assets/Prefabs/Shared/UI.prefab (UI/View/Album + nút album) vào scene. Album bị tắt.");
+                enabled = false;
                 return;
             }
-            button = new UiKit.Surface("AlbumButton", BtnW, BtnH, cam.transform, unlit, OrderHud);
-            button.Sr.enabled = true;
-            panel = new UiKit.Surface("AlbumBook", W, H, cam.transform, unlit, OrderPanel);
-            flip = new UiKit.Surface("AlbumFlip", PageW, PageH, cam.transform, unlit, OrderFlip);
-            dim = UiKit.Dim(cam.transform, unlit, OrderDim);
+            view.Closed = () => { if (IsOpen) Close(); };
+            view.OpenTapped = () => openReq = Time.frameCount;
+            view.IslandTapped = i => { if (IsOpen) GoTo(i, 0, i == 0 ? -1 : 1); };
+            view.PrevTapped = () => { if (IsOpen) Turn(-1); };
+            view.NextTapped = () => { if (IsOpen) Turn(1); };
+            view.RibbonTapped = i => { if (IsOpen && !IceLocked) GoTo(island, i, i > page ? 1 : -1); };
+            view.CardTapped = i => { if (IsOpen && !IceLocked) { selected = selected == i ? -1 : i; dirty = true; } };
+            view.Hide();
         }
-
-        // =====================================================================
-        Vector2 ButtonCenter => new Vector2(BeachLayout.RefW / 2f - 4 - InventoryArt.HudW / 2f,
-                                            UiKit.SideColTop(cam) + InventoryArt.HudH + UiKit.AlbumGap + BtnH / 2f);
 
         void Update()
         {
             if (player == null) return;
             var kb = Keyboard.current;
-            bool pointer = FishingController.PointerPressed(out Vector2 scr);
-            Vector2 sp = pointer ? UiKit.ScreenPx(cam, scr) : Vector2.zero;
             bool toggle = kb != null && kb.jKey.wasPressedThisFrame;
             bool esc = kb != null && kb.escapeKey.wasPressedThisFrame;
             bool blocked = FishingController.Busy || InventoryUI.IsOpen || ShopUI.IsOpen || UpgradeUI.IsOpen || BoatShopUI.IsOpen || FerryUI.IsOpen || ConfirmDialog.IsOpen || UiKit.Consumed;
 
             if (!IsOpen)
             {
-                bool hit = view == null && pointer && Mathf.Abs(sp.x - ButtonCenter.x) <= BtnW / 2f + 2 && Mathf.Abs(sp.y - ButtonCenter.y) <= BtnH / 2f + 2;
-                if ((toggle || hit || openReq >= Time.frameCount - 1) && !blocked) { openReq = -10; Open(); }
+                if ((toggle || openReq >= Time.frameCount - 1) && !blocked) { openReq = -10; Open(); }
             }
             else
             {
@@ -103,8 +88,8 @@ namespace Beach.UI
                 if (toggle || esc) Close();
                 else
                 {
-                    if (view == null) { if (pointer) { Tap(sp); pressPos = sp; pressing = true; } }
-                    else { var pt = Pointer.current; if (pt != null && pt.press.wasPressedThisFrame) { pressPos = UiKit.ScreenPx(cam, pt.position.ReadValue()); pressing = true; } }
+                    var pt = Pointer.current;
+                    if (pt != null && pt.press.wasPressedThisFrame) { pressPos = UiKit.ScreenPx(cam, pt.position.ReadValue()); pressing = true; }
                     HandleSwipe();
                     wheelCool -= Time.deltaTime;
                     float wheel = Mouse.current != null ? Mouse.current.scroll.ReadValue().y : 0f;
@@ -113,7 +98,7 @@ namespace Beach.UI
                     if (kb != null && (kb.leftArrowKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame)) Turn(-1);
                 }
             }
-            UpdateVisuals();
+            UpdateView();
         }
 
         /// Vuốt ngang trên sách (thả tay cách chỗ chạm > 26 px) → lật trang.
@@ -134,11 +119,9 @@ namespace Beach.UI
             UiKit.Consume();
             player.Locked = true;
             hasNew = false;
-            openT = 0f;
             island = Islands.IsIce ? 1 : 0;
             page = 0;
             selected = -1;
-            flipT = 99f;
             pressing = false;
             dirty = true;
         }
@@ -214,76 +197,9 @@ namespace Beach.UI
         void GoTo(int isl, int pg, int dir)
         {
             if (isl == island && pg == page) return;
-            // lật trang: chụp trang cũ, gập dần về phía gáy sách
-            if (view != null) { if (IsOpen) view.StartFlip(dir); }
-            else if (lastArt != null)
-            {
-                var fc = new PixelCanvas(PageW, PageH);
-                for (int y = 0; y < PageH; y++)
-                    for (int x = 0; x < PageW; x++) fc.Set(x, y, lastArt.Get(PageX + x, PageY + y));
-                flip.Draw(fc);
-                flipT = 0f;
-                flipDir = dir;
-            }
+            // lật trang: view chụp trang cũ, gập dần về phía gáy sách
+            if (IsOpen) view.StartFlip(dir);
             island = isl; page = pg; selected = -1; dirty = true;
-        }
-
-        void Tap(Vector2 sp)
-        {
-            Vector2 pp = sp - new Vector2(-W / 2f, -H / 2f);
-            if (!UiKit.In(pp, new RectInt(0, 0, W, H))) { Close(); return; }
-            if (UiKit.In(pp, CloseTab, 2)) { Close(); return; }
-            if (UiKit.In(pp, BeachTab, 1)) { GoTo(0, 0, -1); return; }
-            if (UiKit.In(pp, IceTab, 1)) { GoTo(1, 0, 1); return; }
-            if (UiKit.In(pp, PrevRect, 3)) { Turn(-1); return; }
-            if (UiKit.In(pp, NextRect, 3)) { Turn(1); return; }
-            if (IceLocked) return;
-            var pages = PagesFor(island);
-            for (int i = 0; i < pages.Count; i++)
-                if (UiKit.In(pp, RibbonRect(i, true), 1)) { GoTo(island, i, i > page ? 1 : -1); return; }
-            var fish = pages[page].fish;
-            for (int i = 0; i < Mathf.Min(fish.Count, Cols * Rows); i++)
-                if (UiKit.In(pp, SlotRect(i), 1)) { selected = selected == i ? -1 : i; dirty = true; return; }
-        }
-
-        void UpdateVisuals()
-        {
-            if (view != null) { UpdateView(); return; }
-            int st = hasNew ? 1 : 0;
-            if (st != btnState) { btnState = st; button.Draw(ButtonArt(hasNew)); }
-            var bc = ButtonCenter;
-            button.Place(bc.x, bc.y);
-            button.Sr.color = new Color(1, 1, 1, FishingController.Busy || InventoryUI.IsOpen || ShopUI.IsOpen || UpgradeUI.IsOpen || BoatShopUI.IsOpen || FerryUI.IsOpen ? 0.45f : 1f);
-
-            dim.enabled = IsOpen;
-            panel.Sr.enabled = IsOpen;
-            if (!IsOpen) { flip.Sr.enabled = false; return; }
-            if (dirty || drawnVersion != Progress.Version)
-            {
-                lastArt = BookArt(island, page, selected);
-                panel.Draw(lastArt);
-                drawnVersion = Progress.Version;
-                dirty = false;
-            }
-            openT += Time.deltaTime;
-            float k = Mathf.Clamp01(openT / 0.12f);
-            float oy = Mathf.Round((1 - k) * (1 - k) * 10f);
-            panel.Place(0, oy);
-            dim.color = new Color(1, 1, 1, 0.6f * k);
-
-            // trang cũ gập về gáy (tiến) hoặc mở ra từ gáy (lùi) trong 0,2 s
-            flipT += Time.deltaTime;
-            float f = Mathf.Clamp01(flipT / 0.2f);
-            flip.Sr.enabled = f < 1f;
-            if (flip.Sr.enabled)
-            {
-                float w = Mathf.Max(1f, Mathf.Round(PageW * (1f - f * f)));
-                float left = -W / 2f + PageX + (flipDir >= 0 ? 0f : PageW - w);
-                flip.Sr.transform.localScale = new Vector3(w / PageW, 1f, 1f);
-                flip.Place(left + w / 2f, -H / 2f + PageY + PageH / 2f + oy);
-                float shade = 1f - 0.35f * f;
-                flip.Sr.color = new Color(shade, shade, shade * 0.95f, 1f);
-            }
         }
 
         /// Bảng Canvas: nút (chấm đỏ + mờ khi bận), mở / đóng bảng, vẽ lại nội dung khi đổi.
@@ -330,15 +246,6 @@ namespace Beach.UI
             return c;
         }
 
-        public static PixelCanvas Silhouette(PixelCanvas src, Color32 col)
-        {
-            var c = new PixelCanvas(src.W, src.H);
-            for (int y = 0; y < src.H; y++)
-                for (int x = 0; x < src.W; x++)
-                    if (src.Opaque(x, y)) c.Set(x, y, col);
-            return c;
-        }
-
         public static void Frame(PixelCanvas c, RectInt r, Color32 col)
         {
             c.Rect(r.x, r.y, r.width, 1, col); c.Rect(r.x, r.y + r.height - 1, r.width, 1, col);
@@ -358,8 +265,6 @@ namespace Beach.UI
             if (cur.Length > 0) lines.Add(cur);
             return lines;
         }
-
-        static void Ink(PixelCanvas c, string s, int x, int y, Color32 col) => PixelFont.Draw(c, s, x, y, col);
 
         /// Màu độ hiếm in trên giấy (đậm hơn để đọc được trên nền sáng).
         public static Color32 PaperRarity(Rarity r) => r == Rarity.Common ? InkDim : Mul(FishData.RarityColor(r), r == Rarity.Legendary ? 0.72f : 0.78f);
@@ -395,7 +300,7 @@ namespace Beach.UI
 
         // ---------------- cả cuốn sách ----------------
         // Các hàm Draw* bên dưới là phần VẼ TĨNH của cuốn sách: menu Giao diện → 6 dùng chúng để xuất PNG
-        // (Assets/Art/UI/Album); lúc chơi chỉ chạy khi scene chưa có bảng Canvas (AlbumView).
+        // (Assets/Art/UI/Album).
 
         /// Tab chọn đảo (vẽ đè lên mép trên bìa). which: 0 Đảo Dừa, 1 Đảo Băng.
         public static void DrawIslandTab(PixelCanvas c, RectInt r, bool on, int which, bool iceOpen)
@@ -484,112 +389,10 @@ namespace Beach.UI
 
         public static string[] LockedLines() => new[] { "Đảo Băng chưa mở", "", "Gặp thuyền trưởng", "ở cuối bến bên phải.", "", "Cần câu được " + Progress.IceSpeciesNeeded + " loài", "và " + InventoryArt.Money(Progress.IceUnlockPrice) + " xu." };
 
-        public static PixelCanvas BookArt(int isl, int pg, int selected)
-        {
-            var c = new PixelCanvas(W, H);
-            bool iceOpen = Progress.IceUnlocked;
-            var pages = isl == 1 && !iceOpen ? null : PagesFor(isl);
-
-            // kẹp sách (sau bìa, thò ra mép phải)
-            if (pages != null)
-                for (int i = 0; i < pages.Count; i++) DrawRibbon(c, i, i == pg, pages[i].ribbon);
-
-            DrawBookBase(c);
-            DrawIslandTab(c, BeachTab, isl == 0, 0, iceOpen);
-            DrawIslandTab(c, IceTab, isl == 1, 1, iceOpen);
-            DrawCloseTab(c);
-            // tổng số loài đã có
-            int total = FishData.All.Length, found = 0;
-            foreach (var s in FishData.All) if (Progress.Discovered(s.Id)) found++;
-            string tot = found + "/" + total;
-            PixelFont.DrawShadowed(c, tot, CloseTab.x - 4 - PixelFont.Measure(tot), -2, C(246, 232, 200), InventoryArt.Shadow);
-
-            if (pages == null) { LockedPage(c); return c; }
-            var p = pages[Mathf.Clamp(pg, 0, pages.Count - 1)];
-
-            // đầu trang
-            int known = 0;
-            foreach (var s in p.fish) if (Progress.Discovered(s.Id)) known++;
-            Ink(c, p.title, 13, 14, InkC);
-            string cnt = known + "/" + p.fish.Count;
-            Ink(c, cnt, 136 - PixelFont.Measure(cnt), 14, known == p.fish.Count && p.fish.Count > 0 ? C(176, 120, 20) : InkDim);
-            Ink(c, p.range, 13, 27, InkDim);
-            Ink(c, p.where, 13, 39, InkDim);
-            for (int x = 12; x < 137; x += 3) c.Set(x, 56, InkFaint);
-
-            // lưới loài
-            for (int i = 0; i < p.fish.Count && i < Cols * Rows; i++)
-            {
-                var sp = p.fish[i];
-                var r = SlotRect(i);
-                bool kn = Progress.Discovered(sp.Id);
-                c.Rect(r.x, r.y, r.width, r.height, PaperDk);
-                c.Rect(r.x + 1, r.y + 1, r.width - 2, r.height - 2, kn ? C(250, 240, 214) : PaperSh);
-                // góc dán băng keo
-                c.Rect(r.x - 1, r.y - 1, 4, 2, C(226, 214, 170, 200)); c.Rect(r.x + r.width - 3, r.y - 1, 4, 2, C(226, 214, 170, 200));
-                var art = FishData.Icon(sp, r.width - 6, r.height - 8);
-                if (!kn) art = Silhouette(art, C(120, 98, 74));
-                FishArt.Blit(c, art, r.x + r.width / 2 - art.W / 2, r.y + (r.height - 3) / 2 - art.H / 2);
-                if (kn) c.Rect(r.x + 2, r.y + r.height - 3, r.width - 4, 1, PaperRarity(sp.Rarity));
-                else Ink(c, "?", r.x + r.width - 7, r.y - 2, InkDim);
-                if (sp.Hunted) HarpoonMark(c, r.x + 3, r.y + 3);
-                if (i == selected) { Frame(c, r, C(190, 60, 40)); Frame(c, new RectInt(r.x - 1, r.y - 1, r.width + 2, r.height + 2), C(190, 60, 40)); }
-            }
-            for (int x = 12; x < 137; x += 3) c.Set(x, 182, InkFaint);
-
-            // thông tin loài đang chọn
-            int tx = 13, ty = 183;
-            if (selected < 0 || selected >= p.fish.Count)
-            {
-                Ink(c, "Chạm vào một loài", tx, ty + 14, InkDim);
-                Ink(c, "để đọc ghi chép", tx, ty + 27, InkDim);
-            }
-            else
-            {
-                var s2 = p.fish[selected];
-                if (!Progress.Discovered(s2.Id))
-                {
-                    Ink(c, "???", tx, ty, InkC);
-                    Ink(c, "Chưa bắt được", tx, ty + 13, InkDim);
-                    Ink(c, UnknownHabitat(s2, p), tx, ty + 26, InkDim);
-                    Ink(c, s2.Hunted ? "Săn bằng lao móc" : "Thử câu ở vùng này", tx, ty + 39, s2.Hunted ? C(170, 70, 40) : InkDim);
-                }
-                else
-                {
-                    Color32 col = PaperRarity(s2.Rarity);
-                    Ink(c, s2.Name, tx, ty, col);
-                    string rar = FishData.RarityName(s2.Rarity);
-                    Ink(c, rar, tx, ty + 12, col);
-                    int stars = (int)s2.Rarity + 1;
-                    for (int i = 0; i < stars; i++) FishArt.Star(c, tx + PixelFont.Measure(rar) + 5 + i * 7, ty + 17, col);
-                    Ink(c, BestLine(s2), tx, ty + 24, InkDim);
-                    var lines = Wrap(s2.Info ?? "", 122);
-                    for (int i = 0; i < lines.Count && i < 3; i++) Ink(c, lines[i], tx, ty + 37 + i * 12, InkC);
-                }
-            }
-
-            // chân trang: ◂ số trang ▸
-            Color32 on = InkC, off = InkFaint;
-            Ink(c, "<", PrevRect.x + 5, PrevRect.y - 2, pg > 0 ? on : off);
-            Ink(c, ">", NextRect.x + 8, NextRect.y - 2, pg < pages.Count - 1 ? on : off);
-            string num = (pg + 1) + "/" + pages.Count;
-            Ink(c, num, PageX + (PageW - PixelFont.Measure(num)) / 2, 260, InkDim);
-            return c;
-        }
-
         public static string UnknownHabitat(FishSpecies s2, Page p) =>
             "Sống ở: " + (s2.Hunted ? (s2.Zone >= FishData.IceSea0 ? SeaZones.IceNames[Mathf.Clamp(s2.Zone - FishData.IceSea0, 0, 2)] : SeaZones.BeachNames[Mathf.Clamp(s2.Zone, 0, 3)]) : p.title);
 
         public static string BestLine(FishSpecies s2) =>
             "Lớn nhất " + FishData.LengthText(Progress.AlbumBest(s2.Id)) + " · " + Progress.AlbumCount(s2.Id) + " con";
-
-        static void LockedPage(PixelCanvas c)
-        {
-            int cx = PageX + PageW / 2;
-            DrawLockedArt(c);
-            var lines = LockedLines();
-            for (int i = 0; i < lines.Length; i++)
-                if (lines[i].Length > 0) Ink(c, lines[i], cx - PixelFont.Measure(lines[i]) / 2, 130 + i * 13, i == 0 ? InkC : InkDim);
-        }
     }
 }

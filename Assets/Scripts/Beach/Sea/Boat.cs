@@ -76,7 +76,7 @@ namespace Beach
         [Tooltip("Người đứng trên boong tàu máy luôn vẽ đè lên mạn tàu và đồ thấp (thùng, cuộn dây) nằm giữa chân và mép boong phía người xem, cộng thêm chừng này px. Ca-bin phía trước vẫn che người. Còn mất chân thì tăng; người đè lên ca-bin thì giảm.")]
         [SerializeField] float DeckFeetMargin = 4f;
         [Header("Prefab thuyền")]
-        [Tooltip("Prefab BoatRig (các lớp hình + 3 đèn). Để trống = dựng bằng code tạm. Tạo bằng menu BienDao/Dựng lại (đã chạy)/Prefab vật ngoài biển.")]
+        [Tooltip("Prefab BoatRig (các lớp hình + 3 đèn). Bắt buộc (trống = báo lỗi, thuyền bị tắt). Tạo bằng menu BienDao/Dựng lại (đã chạy)/Prefab vật ngoài biển.")]
         [SerializeField] BoatRig rigPrefab;
         SpriteRenderer glowSr, waveSr;
         readonly Light2D[] navLights = new Light2D[3];          // 0 đỏ mạn trái, 1 xanh mạn phải, 2 trắng ấm đỉnh cột
@@ -86,11 +86,9 @@ namespace Beach
         readonly ShipFx fx = new ShipFx();
         Sprite[] seated;
         Sprite[,] seatedThrow;
-        Sprite sailA, sailB, dockA, dockB, fixA, fixB, warnSprite;
-        SpriteRenderer boatSr, seatSr, badge, warn, dmgText;
+        SpriteRenderer boatSr, seatSr;
         float dmgAge = 99f;
         bool warnUiShown;
-        readonly Dictionary<int, Sprite> dmgCache = new Dictionary<int, Sprite>();
 
         public BoatType Type => BoatTypes.All[Mathf.Max(0, type)];
         public float HP { get; private set; }
@@ -287,87 +285,40 @@ namespace Beach
             pos = MoorFor(0);
             heading = MoorHeading;
 
-            // hình đã xuất PNG (BienDao/Dựng lại (đã chạy)/Xuất hình thuyền); chưa xuất thì tạm vẽ bằng code
-            var art = BoatArtAsset.Get;
-            rowBoats = art != null ? art.RowBoats() : BeachArt.Boats();
-            seated = art != null ? art.seated : BeachArt.SeatedCharacter();
-            seatedThrow = art != null ? art.SeatedThrow() : BeachArt.SeatedThrow();
-            if (SeaHudView.Instance == null)       // chưa dựng giao diện Canvas (menu 11): vẽ bằng code như cũ
-                warnSprite = UiKit.TipSprite(new[] { "Sóng lớn quá, quay lại thôi!" }, new Color32(255, 200, 120, 255));
+            // hình đã xuất PNG (BienDao/Dựng lại (đã chạy)/Xuất hình thuyền) gán ở Systems/Boat → Boat Art / Ship Art; prefab BoatRig gán ở Rig Prefab
+            var art = BoatArtAsset.Get;                       // ô trống: Get đã báo lỗi
+            bool shipsOk = true;
+            for (int t = 1; t < BoatTypes.All.Length; t++)
+                if (shipArt == null || t >= shipArt.Length || shipArt[t] == null) { shipsOk = false; AssetLink.Missing("Systems/Boat → Ship Art [" + t + "]"); }
+            if (rigPrefab == null) Debug.LogError("[BienDao] Ô Systems/Boat → Rig Prefab đang trống – kéo Assets/Prefabs/Sea/BoatRig.prefab vào. Thuyền bị tắt.");
+            if (art == null || rigPrefab == null || !shipsOk) { Instance = null; enabled = false; return; }
+
+            rowBoats = art.RowBoats();
+            seated = art.seated;
+            seatedThrow = art.SeatedThrow();
 
             // thuyền máy: lớp phát sáng, bọt, khói, 3 đèn – dựng sẵn trong prefab, lúc chơi chỉ bật/tắt
-            smokeSprites = art != null ? art.smoke : BeachArt.ShipSmoke();
-            foamSprites = art != null ? art.foam : BeachArt.ShipFoam();
-            if (rigPrefab != null)
-            {
-                var rig = Instantiate(rigPrefab, transform);
-                rig.name = "BoatRig";
-                rig.transform.localPosition = Vector3.zero;
-                boatSr = rig.hull; plankSr = rig.plank; seatSr = rig.rower;
-                badge = rig.badge; warn = rig.warning; dmgText = rig.damage;
-                glowSr = rig.glow; waveSr = rig.bowWave;
-                TakeParts(hullSl, rig.slices, "BoatSlice", lit, 0);
-                TakeParts(glowSl, rig.glowSlices, "BoatGlowSlice", unlit, 0);
-                TakeParts(smokeSr, rig.smoke, "BoatSmoke", lit, 0);
-                TakeParts(foamSr, rig.foam, "BoatFoam", lit, BeachLayout.OrderSeaRock);
-                for (int i = 0; i < navLights.Length; i++) navLights[i] = rig.navLights[i];
-                // trạng thái ban đầu như dựng bằng code: ẩn hết (Boat bật dần), riêng thân thuyền luôn bật
-                for (int i = 0; i < navLights.Length; i++) { navLights[i].intensity = 0f; navLights[i].enabled = false; }
-                foreach (var sr in rig.GetComponentsInChildren<SpriteRenderer>(true)) sr.enabled = false;
-            }
-            else FallbackRig(art, lit, unlit);
+            smokeSprites = art.smoke;
+            foamSprites = art.foam;
+            var rig = Instantiate(rigPrefab, transform);
+            rig.name = "BoatRig";
+            rig.transform.localPosition = Vector3.zero;
+            boatSr = rig.hull; plankSr = rig.plank; seatSr = rig.rower;
+            glowSr = rig.glow; waveSr = rig.bowWave;
+            for (int i = 0; i < hullSl.Length; i++) { hullSl[i] = rig.slices[i]; glowSl[i] = rig.glowSlices[i]; }
+            for (int i = 0; i < smokeSr.Length; i++) smokeSr[i] = rig.smoke[i];
+            for (int i = 0; i < foamSr.Length; i++) foamSr[i] = rig.foam[i];
+            for (int i = 0; i < navLights.Length; i++) navLights[i] = rig.navLights[i];
+            // trạng thái ban đầu: ẩn hết (Boat bật dần), riêng thân thuyền luôn bật
+            for (int i = 0; i < navLights.Length; i++) { navLights[i].intensity = 0f; navLights[i].enabled = false; }
+            foreach (var sr in rig.GetComponentsInChildren<SpriteRenderer>(true)) sr.enabled = false;
             boatSr.enabled = true;
-            warn.sprite = warnSprite;
 
             BeachLayout.DynamicBlock = (x, y) => HullContains(new Vector2(x, y), 4f);
             SyncType();
             pos = MoorPoint;
             HP = MaxHP;
             UpdateVisuals(0f);
-        }
-
-        /// Giàn giáo tạm khi chưa gán rigPrefab (chưa chạy menu BienDao/Dựng lại (đã chạy)/Prefab vật ngoài biển): dựng y như prefab bằng code.
-        void FallbackRig(BoatArtAsset art, Material lit, Material unlit)
-        {
-            boatSr = UiKit.NewSr("BoatHull", transform, lit, 0);
-            plankSr = UiKit.NewSr("BoatPlank", transform, lit, 0);
-            for (int i = 0; i < hullSl.Length; i++)
-            {
-                hullSl[i] = UiKit.NewSr("BoatSlice", transform, lit, 0);
-                glowSl[i] = UiKit.NewSr("BoatGlowSlice", transform, unlit, 0);
-            }
-            seatSr = UiKit.NewSr("BoatRower", transform, lit, 0);
-            badge = UiKit.NewSr("BoatBadge", transform, unlit, 2500);
-            warn = UiKit.NewSr("BoatWarning", transform, unlit, 2502);
-            dmgText = UiKit.NewSr("BoatDamage", transform, unlit, 2503);
-            glowSr = UiKit.NewSr("BoatGlow", transform, unlit, 0);
-            waveSr = UiKit.NewSr("BoatBowWave", transform, lit, 0);
-            for (int i = 0; i < smokeSr.Length; i++) smokeSr[i] = UiKit.NewSr("BoatSmoke", transform, lit, 0);
-            for (int i = 0; i < foamSr.Length; i++) foamSr[i] = UiKit.NewSr("BoatFoam", transform, lit, BeachLayout.OrderSeaRock);
-            var sideCookie = art != null ? art.sideLightCookie : BeachArt.LightCookie(13);
-            navLights[0] = MakeLight("BoatLightPort", sideCookie, new Color(1f, 0.28f, 0.22f));
-            navLights[1] = MakeLight("BoatLightStarboard", sideCookie, new Color(0.25f, 1f, 0.45f));
-            navLights[2] = MakeLight("BoatLightMast", art != null ? art.mastLightCookie : BeachArt.LightCookie(30), new Color(1f, 0.88f, 0.64f));
-        }
-
-        /// Lấy các lớp từ prefab vào mảng cố định; prefab thiếu thì bù bằng lớp dựng code (để vòng lặp cập nhật không văng lỗi).
-        void TakeParts(SpriteRenderer[] dst, SpriteRenderer[] src, string n, Material m, int order)
-        {
-            for (int i = 0; i < dst.Length; i++)
-                dst[i] = src != null && i < src.Length && src[i] != null ? src[i] : UiKit.NewSr(n, transform, m, order);
-        }
-
-        Light2D MakeLight(string n, Sprite cookie, Color color)
-        {
-            var go = new GameObject(n);
-            go.transform.SetParent(transform, false);
-            var l = go.AddComponent<Light2D>();
-            l.lightType = Light2D.LightType.Sprite;
-            l.lightCookieSprite = cookie;
-            l.color = color;
-            l.intensity = 0f;
-            l.enabled = false;
-            return l;
         }
 
         void OnDestroy()
@@ -394,13 +345,7 @@ namespace Beach
             plankK = 0f;
             if (type <= 0) return;
             if (plankSets[type] == null) plankSets[type] = BoatArtAsset.Get?.PlankStages(type);
-            if (plankSets[type] == null)
-            {
-                int len = Mathf.Max(6, Mathf.RoundToInt(PlankFootX + 3f - PlankHead.x) + 2);
-                var st = plankSets[type] = new Sprite[PlankStages];
-                for (int i = 0; i < PlankStages; i++)
-                    st[i] = BeachArt.GangplankH(Mathf.Max(3, Mathf.RoundToInt(len * (i + 1f) / PlankStages)));
-            }
+            if (plankSets[type] == null) AssetLink.Missing("Systems/Boat → Boat Art → Planks [" + type + "]");
             plankStages = plankSets[type];
         }
 
@@ -659,15 +604,6 @@ namespace Beach
             FishingController.Interrupt(Islands.IsIce ? "Thú dữ làm sổng cá!" : "Cá mập làm sổng cá!");
             int dmg = Mathf.RoundToInt(amount);
             if (SeaHudView.Instance != null && SeaHudView.Instance.damageText != null) SeaHudView.Instance.SetDamage(dmg);
-            else
-            {
-                if (!dmgCache.TryGetValue(dmg, out var s))
-                {
-                    s = PixelFont.MakeSprite("-" + dmg, new Color32(255, 90, 80, 255), new Color32(20, 6, 10, 255));
-                    dmgCache[dmg] = s;
-                }
-                dmgText.sprite = s;
-            }
             dmgAge = 0f;
             if (HP <= 0f)
             {
@@ -1282,31 +1218,17 @@ namespace Beach
             WaterSurface.BoatState = new Vector4(pos.x, pos.y + bob + shadowY, Mathf.Cos(heading), Mathf.Sin(heading));
             WaterSurface.BoatSize = type > 0 ? new Vector2(HalfLength * 0.95f, Type.HalfWidth * 1.05f) : new Vector2(16f, 8.5f);
 
-            // icon trên đầu
+            // icon trên đầu: badge Ra khơi / Cập bến / Sửa nằm trên prefab Player (HeadBadge)
             bool broken = Progress.BoatBroken(type);
             bool showBoard = NearBoarding;
             bool showDock = NearDock && !fishing;
-            badge.enabled = (showBoard || showDock) && !Beach.UI.HeadBadge.Show(showBoard ? (broken ? "repair" : "sail") : "dock");
-            if (badge.enabled)
-            {
-                if (sailA == null)      // icon vẽ code chỉ dựng khi chưa có PNG HeadBadge
-                {
-                    sailA = BeachArt.SailBadge(false); sailB = BeachArt.SailBadge(true);
-                    dockA = BeachArt.DockBadge(false); dockB = BeachArt.DockBadge(true);
-                    fixA = BeachArt.RepairBadge(false); fixB = BeachArt.RepairBadge(true);
-                }
-                bool glow = Mathf.FloorToInt(time * 2f) % 2 == 0;
-                badge.sprite = showBoard ? (broken ? (glow ? fixB : fixA) : (glow ? sailB : sailA)) : (glow ? dockB : dockA);
-                int hop = Mathf.FloorToInt(time * 2.5f) % 2;
-                badge.transform.position = BeachLayout.ToWorld(player.MapPos + new Vector2(0, -25 - hop));
-            }
+            if (showBoard || showDock) Beach.UI.HeadBadge.Show(showBoard ? (broken ? "repair" : "sail") : "dock");
 
             // nhắc nhở vùng sóng dữ
             var hud = SeaHudView.Instance;
             bool warnOn = warnAge < 2.2f && state == State.Sailing;
             if (hud != null && hud.boatWarnTip != null)
             {
-                warn.enabled = false;
                 if (warnOn)
                 {
                     if (!warnUiShown) { warnUiShown = true; hud.boatWarnTip.hold = 1.6f; hud.boatWarnTip.fade = 0.6f; hud.boatWarnTip.Show("Sóng lớn quá, quay lại thôi!", hud.boatWarnColor, 1.6f); }
@@ -1315,26 +1237,12 @@ namespace Beach
                 }
                 else if (warnUiShown) { warnUiShown = false; hud.boatWarnTip.Hide(); }
             }
-            else warn.enabled = warnOn;
-            if (warn.enabled)
-            {
-                warn.transform.position = BeachLayout.ToWorld(pos + new Vector2(0, -34));      // chữ không trôi (nhoè trên điện thoại)
-                float wa = warnAge > 1.6f ? 1f - (warnAge - 1.6f) / 0.6f : 1f;
-                warn.color = new Color(1, 1, 1, Mathf.Ceil(wa * 4f) / 4f);
-            }
 
             // số máu bị trừ
             if (hud != null && hud.damageText != null)
             {
-                dmgText.enabled = false;
                 Vector2 dp = UiKit.MapToScreenPx(cam, pos + new Vector2(0, -26 - Mathf.Min(8f, Mathf.Floor(dmgAge * 40f))));     // bật lên rồi đứng yên
                 hud.PlaceDamage(dmgAge < 1f, dp, dmgAge > 0.7f ? 0.5f : 1f);
-            }
-            else dmgText.enabled = dmgAge < 1f;
-            if (dmgText.enabled)
-            {
-                dmgText.transform.position = BeachLayout.ToWorld(pos + new Vector2(0, -26 - Mathf.Min(8f, Mathf.Floor(dmgAge * 40f))));     // bật lên rồi đứng yên
-                dmgText.color = new Color(1, 1, 1, dmgAge > 0.7f ? 0.5f : 1f);
             }
         }
     }

@@ -55,14 +55,16 @@ namespace Beach
 
         public void Build(PlayerController p, Material lit)
         {
+            // thiếu prefab / hình → báo lỗi ghi rõ ô Inspector rồi tắt hệ thống (không vẽ thay thế)
+            var common = PredatorArtAsset.Common;           // ô trống / thiếu hình: Slot đã báo lỗi
+            if (heldPrefab == null) Debug.LogError("[BienDao] Ô Systems/Harpoon → Held Prefab đang trống – kéo prefab lao cầm tay vào. Phóng lao bị tắt.");
+            if (shotPrefab == null) Debug.LogError("[BienDao] Ô Systems/Harpoon → Shot Prefab đang trống – kéo prefab mũi lao bay vào. Phóng lao bị tắt.");
+            if (common == null || heldPrefab == null || shotPrefab == null) { enabled = false; return; }
             player = p;
-            var common = PredatorArtAsset.Common;
-            fly = common != null ? common.harpoonFly : BeachArt.HarpoonFlying();
+            fly = common.harpoonFly;
             poses = Beach.Fishing.FishingArtAsset.LoadPoses();
-            // prefab chưa gán → giàn giáo tạm dựng bằng code như cũ
-            if (heldPrefab != null) { held = Instantiate(heldPrefab, transform, false); held.name = "HarpoonHeld"; held.gameObject.SetActive(true); held.enabled = false; }
-            else held = UiKit.NewSr("HarpoonHeld", transform, lit, 0);
-            shotPool = new PrefabPool<SpriteRenderer>(shotPrefab, transform, p => UiKit.NewSr("HarpoonShot", p, lit, 0), prewarm);
+            held = Instantiate(heldPrefab, transform, false); held.name = "HarpoonHeld"; held.gameObject.SetActive(true); held.enabled = false;
+            shotPool = new PrefabPool<SpriteRenderer>(shotPrefab, transform, null, prewarm);
             for (int i = 0; i < shots.Length; i++) shots[i] = new Shot();
             OnDeck = PoseActive = false;
             SeatFrame = -1;

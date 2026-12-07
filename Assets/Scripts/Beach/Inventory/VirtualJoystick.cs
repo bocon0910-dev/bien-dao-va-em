@@ -19,26 +19,17 @@ namespace Beach.UI
         public static Vector2 Value { get; private set; }
 
         public const int BaseSize = 71, KnobSize = 31;
-        const float Radius = 22f;          // knob đi xa tối đa bao nhiêu px
-        const float GrabRadius = 42f;      // bấm trong vòng này mới tính là cầm joystick
         const float DeadZone = 0.18f;
-        const int MarginBottom = 22;
-        const int OrderBase = 3140, OrderKnob = 3141;
 
         Camera cam;
-        JoystickView view;                 // joystick Canvas (OnScreenStick) đặt trong scene; không có thì vẽ bản cũ
-        SpriteRenderer baseSr, knobSr;
-        Sprite baseIdle, baseActive, knobIdle, knobActive;
-
-        int touchId = -1;                  // -1: không giữ; 0: chuột; >0: id ngón tay
-        Vector2 knob;                      // vị trí knob so với tâm (px, y xuống)
+        JoystickView view;                 // joystick Canvas (OnScreenStick) đặt trong scene (UI/SafeArea/Joystick)
 
         static VirtualJoystick instance;
 
         /// Điểm màn hình (toạ độ thật) có nằm trong vùng joystick không – các cú chạm ở đây không tính là "tap".
         public static bool InZone(Vector2 screen)
         {
-            if (instance == null || instance.cam == null || instance.Hidden) return false;
+            if (instance == null || instance.cam == null || instance.view == null || instance.Hidden) return false;
             return (UiKit.ScreenPx(instance.cam, screen) - instance.Center).magnitude <= instance.GrabR;
         }
 
@@ -48,18 +39,16 @@ namespace Beach.UI
             instance = this;
             Value = Vector2.zero;
             view = JoystickView.Instance;
-            if (view != null) return;
-            baseIdle = BaseSprite(false); baseActive = BaseSprite(true);
-            knobIdle = KnobSprite(false); knobActive = KnobSprite(true);
-            baseSr = UiKit.NewSr("JoystickBase", cam.transform, unlit, OrderBase);
-            knobSr = UiKit.NewSr("JoystickKnob", cam.transform, unlit, OrderKnob);
-            baseSr.enabled = knobSr.enabled = true;
+            if (view == null)
+            {
+                Debug.LogError("[BienDao] Thiếu JoystickView: kéo prefab Assets/Prefabs/Shared/UI.prefab (UI/SafeArea/Joystick) vào scene. Joystick bị tắt.");
+                enabled = false;
+            }
         }
 
         /// Tâm joystick so với tâm màn hình (px, y xuống).
-        Vector2 Center => view != null ? new Vector2(0, UiKit.HalfH(cam) - view.marginBottom - view.baseSize / 2f)
-                                       : new Vector2(0, UiKit.HalfH(cam) - MarginBottom - BaseSize / 2f);
-        float GrabR => view != null ? view.grabRadius : GrabRadius;
+        Vector2 Center => new Vector2(0, UiKit.HalfH(cam) - view.marginBottom - view.baseSize / 2f);
+        float GrabR => view.grabRadius;
 
         bool Hidden => !GameSettings.UseJoystick || InventoryUI.IsOpen || ShopUI.IsOpen || UpgradeUI.IsOpen || BoatShopUI.IsOpen || FerryUI.IsOpen
                        || ConfirmDialog.IsOpen || AlbumUI.IsOpen || SettingsUI.IsOpen || (AquariumUI.Inside && AquariumUI.EditOpen);
@@ -68,69 +57,7 @@ namespace Beach.UI
         {
             if (cam == null) return;
             Vector2 center = Center;
-            if (view != null) { UpdateView(center); return; }
-
-            if (Hidden) Release();
-            else
-            {
-                // bắt đầu giữ
-                if (touchId < 0)
-                {
-                    var ts = Touchscreen.current;
-                    if (ts != null)
-                        foreach (var t in ts.touches)
-                        {
-                            if (!t.press.wasPressedThisFrame) continue;
-                            Vector2 sp = UiKit.ScreenPx(cam, t.position.ReadValue());
-                            if ((sp - center).magnitude <= GrabRadius) { touchId = t.touchId.ReadValue(); UiKit.Consume(); break; }
-                        }
-                    var m = Mouse.current;
-                    if (touchId < 0 && m != null && m.leftButton.wasPressedThisFrame)
-                    {
-                        Vector2 sp = UiKit.ScreenPx(cam, m.position.ReadValue());
-                        if ((sp - center).magnitude <= GrabRadius) { touchId = 0; UiKit.Consume(); }
-                    }
-                }
-
-                // đang giữ: đọc vị trí ngón tay / chuột
-                if (touchId >= 0)
-                {
-                    bool held = false;
-                    Vector2 screen = default;
-                    if (touchId == 0)
-                    {
-                        var m = Mouse.current;
-                        if (m != null && m.leftButton.isPressed) { held = true; screen = m.position.ReadValue(); }
-                    }
-                    else
-                    {
-                        var ts = Touchscreen.current;
-                        if (ts != null)
-                            foreach (var t in ts.touches)
-                                if (t.touchId.ReadValue() == touchId && t.press.isPressed) { held = true; screen = t.position.ReadValue(); break; }
-                    }
-                    if (!held) Release();
-                    else
-                    {
-                        Vector2 d = UiKit.ScreenPx(cam, screen) - center;
-                        if (d.magnitude > Radius) d = d.normalized * Radius;
-                        knob = d;
-                        Vector2 v = d / Radius;
-                        Value = v.magnitude < DeadZone ? Vector2.zero : v;
-                    }
-                }
-            }
-
-            // ---- vẽ ----
-            baseSr.enabled = knobSr.enabled = !Hidden;
-            if (Hidden) return;
-            bool active = touchId >= 0;
-            float alpha = FishingController.Busy ? 0.35f : active ? 1f : 0.75f;
-            baseSr.sprite = active ? baseActive : baseIdle;
-            knobSr.sprite = active ? knobActive : knobIdle;
-            baseSr.color = knobSr.color = new Color(1, 1, 1, alpha);
-            Place(baseSr, center);
-            Place(knobSr, center + new Vector2(Mathf.Round(knob.x), Mathf.Round(knob.y)));
+            UpdateView(center);
         }
 
         /// Bản Canvas: OnScreenStick lo việc cầm / kéo; ở đây chỉ đọc giá trị, áp vùng chết và đổi hình / độ mờ.
@@ -158,18 +85,8 @@ namespace Beach.UI
             view.Present(true, FishingController.Busy ? view.busyAlpha : active ? view.activeAlpha : view.idleAlpha, active);
         }
 
-        void Release()
-        {
-            touchId = -1;
-            knob = Vector2.zero;
-            Value = Vector2.zero;
-        }
-
-        static void Place(SpriteRenderer sr, Vector2 px) =>
-            sr.transform.localPosition = new Vector3(BeachLayout.Snap(px.x / BeachLayout.PPU), BeachLayout.Snap(-px.y / BeachLayout.PPU), 10);
-
         // =====================================================================
-        //  PIXEL ART
+        //  PIXEL ART (chỉ để công cụ Editor nướng PNG – lúc chơi dùng JoystickView)
         // =====================================================================
         public static PixelCanvas BaseArt(bool active)
         {
@@ -206,8 +123,6 @@ namespace Beach.UI
             return c;
         }
 
-        static Sprite BaseSprite(bool active) { var c = BaseArt(active); return c.ToSprite(c.W / 2f, c.H / 2f); }
-
         public static PixelCanvas KnobArt(bool active)
         {
             int S = KnobSize;
@@ -231,7 +146,5 @@ namespace Beach.UI
             c.Outline(C(10, 8, 20));
             return c;
         }
-
-        static Sprite KnobSprite(bool active) { var c = KnobArt(active); return c.ToSprite(c.W / 2f, c.H / 2f); }
     }
 }

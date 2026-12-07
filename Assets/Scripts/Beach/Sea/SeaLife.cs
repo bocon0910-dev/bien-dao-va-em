@@ -24,6 +24,9 @@ namespace Beach
 
         public void Build(Camera camera, Material lit, Material unlit)
         {
+            var common = PredatorArtAsset.Common;           // ô trống / thiếu hình: Slot đã báo lỗi
+            if (buoyPrefab == null) Debug.LogError("[BienDao] Ô Systems/SeaLife → Buoy Prefab đang trống – kéo Assets/Prefabs/Sea/Buoy.prefab vào. Phao đèn bị tắt.");
+            if (common == null || buoyPrefab == null) { enabled = false; return; }
             cam = camera;
             var buoys = BeachLayout.Buoys;
             buoyBody = new SpriteRenderer[buoys.Length];
@@ -31,15 +34,12 @@ namespace Beach
             buoyLight = new Light2D[buoys.Length];
             buoyPhase = new float[buoys.Length];
             buoyOn = new bool[buoys.Length];
-            var common = PredatorArtAsset.Common;
-            var cookie = common != null ? common.buoyLightCookie : BeachArt.LightCookie(22);
+            var cookie = common.buoyLightCookie;
             for (int i = 0; i < buoys.Length; i++)
             {
                 bool red = i % 2 == 0;
-                Sprite body, lamp;
-                if (common != null) { body = common.buoyBody[red ? 0 : 1]; lamp = common.buoyLamp[red ? 0 : 1]; }
-                else body = BeachArt.Buoy(red, out lamp);
-                var rig = buoyPrefab != null ? Instantiate(buoyPrefab, transform, false) : FallbackRig(lit, unlit);
+                Sprite body = common.buoyBody[red ? 0 : 1], lamp = common.buoyLamp[red ? 0 : 1];
+                var rig = Instantiate(buoyPrefab, transform, false);
                 rig.name = "Buoy";
                 rig.transform.SetParent(transform, false);
                 rig.body.sortingOrder = BeachLayout.Order(buoys[i].y);
@@ -57,19 +57,6 @@ namespace Beach
                 buoyPhase[i] = i * 0.73f;
                 buoyBody[i].enabled = buoyLamp[i].enabled = false;
             }
-        }
-
-        /// GIÀN GIÁO TẠM: chưa có prefab thì dựng phao bằng code y như prefab.
-        static BuoyRig FallbackRig(Material lit, Material unlit)
-        {
-            var go = new GameObject("Buoy");
-            var rig = go.AddComponent<BuoyRig>();
-            rig.body = UiKit.NewSr("Buoy", go.transform, lit, 0);
-            rig.lamp = UiKit.NewSr("BuoyLamp", go.transform, unlit, 1);
-            var lg = new GameObject("BuoyLight");
-            lg.transform.SetParent(go.transform, false);
-            rig.light2D = lg.AddComponent<Light2D>();
-            return rig;
         }
 
         void Update()

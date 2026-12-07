@@ -55,11 +55,9 @@ namespace Beach
             o => o.ZonesBeach, "Systems/Boat → Zones Beach", AssetLink.EditorFile<Beach.Data.SeaZoneSet>(Beach.Data.SeaZoneSet.BeachFile));
         static readonly AssetLink.Slot<Boat, Beach.Data.SeaZoneSet> iceSlot = new AssetLink.Slot<Boat, Beach.Data.SeaZoneSet>(
             o => o.ZonesIce, "Systems/Boat → Zones Ice", AssetLink.EditorFile<Beach.Data.SeaZoneSet>(Beach.Data.SeaZoneSet.IceFile));
-        static Beach.Data.SeaZoneSet placeholder;
-        static Beach.Data.SeaZoneSet Or(Beach.Data.SeaZoneSet s) => s != null ? s : placeholder != null ? placeholder : placeholder = Beach.Data.SeaZoneSet.Placeholder();
         /// File vùng biển gán ở Systems/Boat (Zones Beach / Zones Ice).
-        public static Beach.Data.SeaZoneSet BeachSet => Or(beachSlot.Value);
-        public static Beach.Data.SeaZoneSet IceSet => Or(iceSlot.Value);
+        public static Beach.Data.SeaZoneSet BeachSet => beachSlot.Value;   // ô trống: Slot báo lỗi đỏ
+        public static Beach.Data.SeaZoneSet IceSet => iceSlot.Value;
         public static int LastLimit(Beach.Data.SeaZoneSet s) { var l = s.Limits; return l.Length > 0 ? l[l.Length - 1] : 0; }
 
         /// Tên vùng biển Đảo Dừa (album dùng cố định).

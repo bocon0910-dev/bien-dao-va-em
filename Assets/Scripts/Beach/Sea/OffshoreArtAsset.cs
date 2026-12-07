@@ -4,7 +4,7 @@ namespace Beach
 {
     /// Hình ngoài khơi đã xuất ra PNG (menu BienDao/Dựng lại (đã chạy)/Xuất hình ngoài khơi): kỳ quan (bộ xương, xác tàu, xoáy nước…) ở
     /// Assets/Resources/Offshore/Wonders.asset và đảo hải đăng ở Assets/Resources/Offshore/Lighthouse.asset (PNG: Assets/Art/Offshore).
-    /// Chưa xuất thì game tạm vẽ bằng code.
+    /// Chưa xuất / ô trống thì hệ thống tương ứng báo lỗi và tự tắt (không vẽ thay thế).
     public class OffshoreArtAsset : ScriptableObject
     {
         [Header("Kỳ quan (Wonders.asset)")]
@@ -28,7 +28,7 @@ namespace Beach
         static readonly AssetLink.Slot<Lighthouse, OffshoreArtAsset> isleSlot = new AssetLink.Slot<Lighthouse, OffshoreArtAsset>(
             o => o.IsleArt, "Systems/Lighthouse → Isle Art", AssetLink.EditorFile<OffshoreArtAsset>("Assets/Resources/Offshore/Lighthouse.asset"));
 
-        /// Kỳ quan (ô Systems/SeaWonders → Wonders Art); null nếu ô trống / file thiếu hình (khi đó dùng code vẽ).
+        /// Kỳ quan (ô Systems/SeaWonders → Wonders Art); null nếu ô trống / file thiếu hình (hệ thống báo lỗi và tắt).
         public static OffshoreArtAsset Wonders { get { var a = wondersSlot.Value; return a != null && a.WondersOk() ? a : null; } }
 
         /// Đảo hải đăng (ô Systems/Lighthouse → Isle Art); null nếu ô trống / thiếu hình.

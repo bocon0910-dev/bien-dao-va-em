@@ -20,6 +20,10 @@ namespace Beach
         public Color fireColor = new Color(1f, 0.56f, 0.26f);
         public float fireIntensity = 1.35f;
 
+        [Header("Âm thanh")]
+        [Tooltip("Prefab GameAudio (Assets/Prefabs/Audio) – thông số trong AudioLibrary. Để trống = tạo tạm bằng code.")]
+        [SerializeField] GameAudio audioPrefab;
+
         [Header("Hiệu năng")]
         [Tooltip("Khung hình / giây. 30 giúp điện thoại mát và đỡ tốn pin hơn nhiều; pixel art gần như không thấy khác.")]
         public int targetFps = 60;
@@ -64,7 +68,7 @@ namespace Beach
         System.Collections.IEnumerator Start()
         {
             UiReady = false;
-            GameAudio.Ensure();                // nhạc + âm thanh (sống xuyên các lần chuyển đảo)
+            GameAudio.Ensure(audioPrefab);     // nhạc + âm thanh (sống xuyên các lần chuyển đảo)
             bool web = Application.platform == RuntimePlatform.WebGLPlayer;
             bool unityLoading = !web && showLoading && !Islands.Arriving;     // đi đảo: không chiếu lại cảnh câu cá
             slice = web || unityLoading;
@@ -89,12 +93,21 @@ namespace Beach
             Time.timeScale = 1f;            // phòng hờ: luôn chạy đúng tốc độ khi vào cảnh
             Islands.Current = Progress.CurrentIsland;
 
-            // bản đồ dựng sẵn trong scene (World + IslandMap). Đảo Băng chưa có scene riêng: tạm bỏ bản đồ Đảo Dừa, dựng bằng code.
+            // bản đồ dựng sẵn trong scene (World + IslandMap) – mỗi đảo một scene.
             var map = FindAnyObjectByType<IslandMap>();
-            if (map != null && Islands.IsIce) { DestroyImmediate(map.gameObject); map = null; }
-            if (Islands.IsIce)      // NPC Đảo Dừa đặt trong scene: Đảo Băng tạm vẽ NPC bằng code
+            if (map != null && map.island != Islands.Current)
+            {
+                // đang mở scene của đảo khác (vd. Play từ Beach.unity mà save đang ở Đảo Băng) → sang đúng scene
+                if (Islands.HasScene(Islands.Current))
+                {
+                    UnityEngine.SceneManagement.SceneManager.LoadScene(Islands.SceneOf(Islands.Current));
+                    yield break;
+                }
+                // GIÀN GIÁO TẠM: đảo chưa có scene riêng → bỏ bản đồ + NPC của đảo kia, dựng đảo bằng code
+                DestroyImmediate(map.gameObject); map = null;
                 foreach (var it in FindObjectsByType<Interactable>())
                     if (it != null) DestroyImmediate(it.gameObject);
+            }
             lit = map != null && map.lit != null ? map.lit : MakeMaterial("Universal Render Pipeline/2D/Sprite-Lit-Default");
             unlit = map != null && map.unlit != null ? map.unlit : MakeMaterial("Universal Render Pipeline/2D/Sprite-Unlit-Default");
             world = new GameObject("WorldRuntime").transform;
@@ -118,7 +131,20 @@ namespace Beach
             if (map != null)
             {
                 map.Init();                 // vùng chặn + mặt biển + lửa trại của bản đồ trong scene
-                if (!map.HasSeaRocks) mb.SeaRocks(null);    // scene cũ chưa đặt đá ngầm (BienDao/Dựng lại (đã chạy)/Đặt đá ngầm vào scene): tạm dựng bằng code
+                if (Islands.IsIce)
+                {
+                    // tảng băng nổi: đặt sẵn trong scene (World/Sea/IceBergs); scene thiếu thì tạm dựng bằng code
+                    var bergs = map.bergs;
+                    bool placed = bergs != null && bergs.HasPlaced;
+                    if (bergs == null)
+                    {
+                        bergs = new GameObject("IceBergs").AddComponent<IceBergs>();
+                        bergs.transform.SetParent(world, false);
+                    }
+                    bergs.Build(lit);
+                    if (!placed) mb.SeaRocks(bergs);
+                }
+                else if (!map.HasSeaRocks) mb.SeaRocks(null);    // scene cũ chưa đặt đá ngầm: tạm dựng bằng code
             }
             else
             {
@@ -240,8 +266,10 @@ namespace Beach
             follow.SnapToTarget();
             if (Islands.IsIce)
             {
-                // tuyết rơi: 2 lớp ảnh lặp (2 vật thể)
-                new GameObject("Snowfall").AddComponent<SnowFx>().Build(cam, unlit);
+                // tuyết rơi: 2 lớp ảnh lặp (2 vật thể) – đặt sẵn trong scene thì dùng, chưa có thì tạo
+                var snow = FindAnyObjectByType<SnowFx>();
+                if (snow == null) snow = new GameObject("Snowfall").AddComponent<SnowFx>();
+                snow.Build(cam, unlit);
             }
             Step(loading, ++step); if (slice) yield return null;
             Beach.Pixel.SpriteAtlas.End();

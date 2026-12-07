@@ -40,6 +40,7 @@ Assets/
     Beach/Fishing/     câu cá, dữ liệu cá, thông số kéo cá
     Beach/Sea/         thuyền, cá mập, lao, kéo xác, kỳ quan biển, hải đăng, phà
     Beach/Aquarium/    thủy cung
+    Beach/Audio/       GameAudio (bộ máy phát) + AudioLibrary (thông số âm thanh)
     Beach/Shop, Upgrade, Inventory, Quest/   các hệ thống gameplay
     Beach/UI/          các View (Canvas) + HeadBadge (icon trên đầu)
     Beach/Scene/       khung chung: IslandMap, PrefabPool, SpriteRig, Interactable, ProceduralAudit…
@@ -51,6 +52,7 @@ Assets/
     Scene/             đặt object vào scene (*SceneBuilder, SceneRoots)
     Prefabs/           tạo prefab (SeaPrefabBuilder, Player, NPC, Badge)
     UI/                dựng Canvas (Ui*Builder)
+    Audio/             luật nhập file âm thanh + tạo thư viện / prefab âm thanh
     Tools/             build itch.io, log, kiểm tra, dữ liệu
   Plugins/WebGL/     cầu nối JavaScript cho bản web
   WebGLTemplates/    trang HTML cho itch.io (mobile)
@@ -71,6 +73,7 @@ Mọi menu dựng scene đều **chỉ thêm thứ còn thiếu**, không đè l
 ## Cách làm thường gặp
 - **Đổi vị trí / hình một vật trên đảo**: chọn trong `World/…`, kéo trong Scene view hoặc thay Sprite trong Inspector.
 - **Đổi hình một con vật / vật ngoài biển**: mở prefab trong `Assets/Prefabs/Sea`, hoặc vẽ lại PNG tương ứng trong `Assets/Art`.
+- **Âm thanh**: mở `Assets/Resources/Audio/AudioLibrary.asset`. Mỗi hiệu ứng có các biến thể (file + độ to riêng), độ to chung, cao độ, độ lệch cao độ; thêm nhạc nền, chỉnh tiếng sóng / máy thuyền / hải âu ở đây. File mới bỏ vào `Assets/Resources/Audio/Sfx` hoặc `Music` (tự nén đúng chuẩn).
 - **Cân bằng game** (giá cá, độ khó kéo, tốc độ thuyền): **BienDao → Dữ liệu**.
 - **Thêm vật mới cho hệ thống**: đặt object vào `World` (hoặc tạo prefab), thêm ô `[SerializeField]` kèm `[Tooltip]` vào hệ thống trong `Systems`, rồi kéo object vào ô.
 

@@ -18,6 +18,11 @@ namespace Beach
         public static bool Travelling { get; private set; }
 
         public static string Name(IslandId id) => id == IslandId.Ice ? "Đảo Băng" : "Đảo Dừa";
+
+        /// Tên scene của từng đảo (Assets/Scenes/<tên>.unity, phải có trong Build Profiles / Build Settings).
+        public static string SceneOf(IslandId id) => id == IslandId.Ice ? "Ice" : "Beach";
+        /// Scene của đảo đã được thêm vào bản build chưa (chưa thì đảo đó tạm dựng bằng code trong scene đang mở).
+        public static bool HasScene(IslandId id) => Application.CanStreamedLevelBeLoaded(SceneOf(id));
         /// Người mua cá / thợ nâng cấp của đảo đang đứng (viết hoa đầu câu khi làm tiêu đề).
         public static string Buyer => IsIce ? "Bà Sương" : "Ông Tư";
         public static string Smith => IsIce ? "Bác Thiết" : "Chú Ba";

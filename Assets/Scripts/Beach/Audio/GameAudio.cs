@@ -17,14 +17,13 @@ namespace Beach
     }
 
     /// <summary>
-    /// Âm thanh của game (sống xuyên các lần tải lại scene khi chuyển đảo):
-    ///  - Nhạc nền: 2 bài (Resources/Audio/Music/music_1, music_2 – đã chuẩn hoá -18 LUFS) phát luân phiên, nối chéo 3 giây;
-    ///    mức mặc định ≈ -24 LUFS (nhỏ hơn hiệu ứng ~6–8 dB như Stardew / Animal Crossing); đang kéo cá thì nhỏ còn một nửa.
-    ///  - Môi trường (lặp, tự nối chéo – WebGL không lặp liền mạch được file nén): sóng vỗ bờ / biển khơi khi đi thuyền / gió băng.
-    ///  - Hải âu kêu ngẫu nhiên ở Đảo Dừa, máy thuyền theo tốc độ, mái chèo của thuyền chèo.
-    ///  - Tự bắt: mở / đóng bảng (ui_open / ui_close), tiền tăng (xu) / giảm (mua), xong nhiệm vụ.
-    ///  - Hai thanh âm lượng 0..4 (Nhạc nền, Âm thanh) lưu PlayerPrefs; mức 3 là mặc định.
-    /// Mỗi file có hệ số riêng (Gains) để mọi tiếng ở đúng độ to mục tiêu (đo bằng K-weighting, xem scratchpad/audio).
+    /// Âm thanh của game (prefab Assets/Prefabs/Audio/GameAudio, sống xuyên các lần tải lại scene khi chuyển đảo).
+    /// MỌI THÔNG SỐ (file, độ to, cao độ, luật trộn) nằm trong AudioLibrary (Assets/Resources/Audio/AudioLibrary.asset) – chỉnh ở Inspector.
+    /// Script này chỉ là bộ máy phát:
+    ///  - Nhạc nền phát luân phiên, nối chéo; nhỏ lại khi kéo cá.
+    ///  - Tiếng nền lặp tự nối chéo (sóng bờ / biển khơi / gió băng / máy thuyền theo tốc độ), mái chèo theo nhịp, hải âu ngẫu nhiên.
+    ///  - Tự bắt: mở / đóng bảng, tiền tăng (xu) / giảm (mua), xong nhiệm vụ.
+    ///  - Hai thanh âm lượng 0..4 (Nhạc nền, Âm thanh) lưu trong save; mức 3 là mặc định.
     /// </summary>
     [DefaultExecutionOrder(-200)]
     public class GameAudio : MonoBehaviour
@@ -32,90 +31,22 @@ namespace Beach
         static GameAudio inst;
         public static GameAudio Instance => inst;
 
-        // ---------------- cài đặt ----------------
+        [Tooltip("Thư viện âm thanh. Để trống = tải Resources/Audio/AudioLibrary.")]
+        [SerializeField] AudioLibrary library;
+
+        // ---------------- cài đặt người chơi ----------------
         const string KeyMusic = "BienDao.MusicVol", KeySfx = "BienDao.SfxVol", KeyTrack = "BienDao.Track", KeyPaused = "BienDao.MusicPaused";
         public const int Levels = 5;                     // 0 tắt · 1 · 2 · 3 mặc định · 4 to
-        static readonly float[] LevelGain = { 0f, 0.2f, 0.447f, 1f, 1.585f };   // tắt · -14 dB · -7 dB · 0 · +4 dB
         public static int MusicLevel { get; private set; } = 3;
         public static int SfxLevel { get; private set; } = 3;
         static int musicBeforeMute = 3, sfxBeforeMute = 3;
+        float LevelGain(int l) => lib.levelGains != null && l < lib.levelGains.Length ? lib.levelGains[l] : (l == 0 ? 0f : 1f);
+        AudioLibrary lib;
 
-        const float MusicBase = 0.5f;                    // -18 LUFS (file) → -24 LUFS
-        const float DuckGain = 0.5f;                     // lúc kéo cá: -6 dB
-        const float TrackXfade = 3f;
-
-        // hệ số riêng từng file (đo độ to → mục tiêu theo nhóm)
-        static readonly Dictionary<string, float> Gains = new Dictionary<string, float>
-        {
-            { "amb_ice", 0.519f },
-            { "amb_sea", 0.692f },
-            { "amb_shore", 0.631f },
-            { "bite", 0.75f },
-            { "boat_hit", 0.741f },
-            { "cast", 0.385f },
-            { "catch", 0.525f },
-            { "catch_rare", 0.661f },
-            { "chest_open", 0.771f },
-            { "coin", 0.347f },
-            { "escape", 0.55f },
-            { "gull_1", 0.219f },
-            { "gull_2", 0.282f },
-            { "gull_3", 0.188f },
-            { "harpoon_hit", 0.668f },
-            { "harpoon_throw", 0.442f },
-            { "jerk_1", 0.465f },
-            { "jerk_2", 0.463f },
-            { "motor_loop", 0.519f },
-            { "oar_1", 0.193f },
-            { "oar_2", 0.193f },
-            { "plop", 0.507f },
-            { "purchase", 0.495f },
-            { "quest", 0.479f },
-            { "reel_1", 0.841f },
-            { "reel_2", 0.646f },
-            { "reel_3", 0.61f },
-            { "splash_big", 0.537f },
-            { "splash_small", 0.531f },
-            { "step_sand_1", 0.275f },
-            { "step_sand_2", 0.214f },
-            { "step_sand_3", 0.245f },
-            { "step_sand_4", 0.309f },
-            { "step_snow_1", 0.2f },
-            { "step_snow_2", 0.263f },
-            { "step_snow_3", 0.214f },
-            { "step_snow_4", 0.204f },
-            { "step_wood_1", 0.234f },
-            { "step_wood_2", 0.224f },
-            { "step_wood_3", 0.263f },
-            { "step_wood_4", 0.24f },
-            { "ui_click", 0.447f },
-            { "ui_close", 0.234f },
-            { "ui_open", 0.272f }
-        };
-
-        static readonly Dictionary<Sfx, string> Files = new Dictionary<Sfx, string>
-        {
-            { Sfx.Cast, "cast" }, { Sfx.Plop, "plop" }, { Sfx.Nibble, "plop" }, { Sfx.Bite, "bite" }, { Sfx.Reel, "reel_" },
-            { Sfx.Jerk, "jerk_" }, { Sfx.SplashSmall, "splash_small" }, { Sfx.SplashBig, "splash_big" }, { Sfx.Catch, "catch" },
-            { Sfx.CatchRare, "catch_rare" }, { Sfx.Escape, "escape" }, { Sfx.UiClick, "ui_click" }, { Sfx.UiOpen, "ui_open" },
-            { Sfx.UiClose, "ui_close" }, { Sfx.Coin, "coin" }, { Sfx.Purchase, "purchase" }, { Sfx.Quest, "quest" },
-            { Sfx.Oar, "oar_" }, { Sfx.HarpoonThrow, "harpoon_throw" }, { Sfx.HarpoonHit, "harpoon_hit" }, { Sfx.BoatHit, "boat_hit" },
-            { Sfx.StepSand, "step_sand_" }, { Sfx.StepWood, "step_wood_" }, { Sfx.StepSnow, "step_snow_" }, { Sfx.Gull, "gull_" },
-            { Sfx.ChestOpen, "chest_open" },
-        };
-        /// Độ lệch cao độ ngẫu nhiên mỗi lần phát (tỉ lệ) – tránh nghe "máy móc" khi lặp lại.
-        static readonly Dictionary<Sfx, float> PitchVar = new Dictionary<Sfx, float>
-        {
-            { Sfx.Reel, 0.06f }, { Sfx.StepSand, 0.08f }, { Sfx.StepWood, 0.06f }, { Sfx.StepSnow, 0.08f }, { Sfx.Jerk, 0.05f },
-            { Sfx.SplashSmall, 0.08f }, { Sfx.Plop, 0.05f }, { Sfx.Nibble, 0.05f }, { Sfx.Gull, 0.05f }, { Sfx.Oar, 0.06f },
-            { Sfx.UiClick, 0.03f }, { Sfx.Coin, 0.04f },
-        };
-
-        class Bank { public AudioClip[] Clips; public float[] Gains; public int Last = -1; }
+        class Bank { public AudioLibrary.SfxEntry Entry; public int Last = -1; }
         readonly Dictionary<Sfx, Bank> banks = new Dictionary<Sfx, Bank>();
 
         // ---------------- nguồn phát ----------------
-        const int PoolSize = 12;
         AudioSource[] pool;
         int poolNext;
         AudioSource musicA, musicB;      // musicA = bài đang phát; musicB = bài trước đang nhỏ dần khi nối chéo
@@ -152,14 +83,17 @@ namespace Beach
         int questFrame = -99;
 
         // =====================================================================
-        public static GameAudio Ensure()
+        /// Tạo bộ âm thanh một lần cho cả phiên chơi (từ prefab; chưa có prefab thì tạo object trống + thư viện trong Resources).
+        public static GameAudio Ensure(GameAudio prefab = null)
         {
             if (inst != null) return inst;
-            var go = new GameObject("GameAudio");
-            DontDestroyOnLoad(go);
-            inst = go.AddComponent<GameAudio>();
-            inst.Init();
-            return inst;
+            GameAudio a;
+            if (prefab != null) { a = Instantiate(prefab); a.name = prefab.name; }
+            else a = new GameObject("GameAudio").AddComponent<GameAudio>();
+            DontDestroyOnLoad(a.gameObject);
+            inst = a;
+            a.Init();
+            return a;
         }
 
         void Init()
@@ -169,34 +103,26 @@ namespace Beach
             Track = SaveStore.GetInt(KeyTrack, 0);
             Paused = SaveStore.GetInt(KeyPaused, 0) == 1;
 
-            pool = new AudioSource[PoolSize];
-            for (int i = 0; i < PoolSize; i++) pool[i] = NewSource(false);
-            musicA = NewSource(false); musicB = NewSource(false);
-            tracks = new[] { Resources.Load<AudioClip>("Audio/Music/music_1"), Resources.Load<AudioClip>("Audio/Music/music_2") };
-            Track = Mathf.Clamp(Track, 0, tracks.Length - 1);
-
-            foreach (var kv in Files)
+            lib = library != null ? library : AudioLibrary.Load();
+            if (lib == null)
             {
-                var b = new Bank();
-                var clips = new List<AudioClip>(); var gains = new List<float>();
-                if (kv.Value.EndsWith("_"))
-                    for (int i = 1; i <= 8; i++) Add(kv.Value + i, clips, gains);
-                else Add(kv.Value, clips, gains);
-                b.Clips = clips.ToArray(); b.Gains = gains.ToArray();
-                banks[kv.Key] = b;
+                Debug.LogWarning("[BienDao] Chưa có thư viện âm thanh – chạy menu BienDao/Đưa vào scene/Âm thanh (thư viện + prefab). Tạm thời không có tiếng.");
+                lib = ScriptableObject.CreateInstance<AudioLibrary>();
             }
-            shore = Loop("amb_shore", 3f); sea = Loop("amb_sea", 3f); wind = Loop("amb_ice", 3f); motor = Loop("motor_loop", 0.25f);
+            pool = new AudioSource[Mathf.Max(1, lib.voices)];
+            for (int i = 0; i < pool.Length; i++) pool[i] = NewSource(false);
+            musicA = NewSource(false); musicB = NewSource(false);
+            tracks = lib.tracks ?? new AudioClip[0];
+            Track = tracks.Length > 0 ? Mathf.Clamp(Track, 0, tracks.Length - 1) : 0;
+
+            if (lib.effects != null)
+                foreach (var e in lib.effects)
+                    if (e != null && e.clips != null && e.clips.Length > 0) banks[e.id] = new Bank { Entry = e };
+            shore = Loop(lib.shore); sea = Loop(lib.sea); wind = Loop(lib.wind); motor = Loop(lib.motor);
 
             Quests.Completed += _ => { questFrame = Time.frameCount; Play(Sfx.Quest); };
             SceneManager.sceneLoaded += (s, m) => { lastMoney = int.MinValue; panelWasOpen = false; };
             StartTrack(Track, 0f);
-        }
-
-        static void Add(string name, List<AudioClip> clips, List<float> gains)
-        {
-            var c = Resources.Load<AudioClip>("Audio/Sfx/" + name);
-            if (c == null) return;
-            clips.Add(c); gains.Add(Gains.TryGetValue(name, out float g) ? g : 0.5f);
         }
 
         AudioSource NewSource(bool loop)
@@ -206,35 +132,35 @@ namespace Beach
             return s;
         }
 
-        LoopVoice Loop(string file, float xf)
+        LoopVoice Loop(AudioLibrary.LoopSound s)
         {
-            var v = new LoopVoice { A = NewSource(false), B = NewSource(false), Clip = Resources.Load<AudioClip>("Audio/Sfx/" + file), Xf = xf };
-            v.Gain = Gains.TryGetValue(file, out float g) ? g : 0.5f;
-            if (v.Clip == null) v.Gain = 0f;
+            var v = new LoopVoice { A = NewSource(false), B = NewSource(false), Clip = s != null ? s.clip : null, Xf = s != null ? s.crossfade : 1f };
+            v.Gain = v.Clip != null ? s.volume : 0f;
             return v;
         }
 
         // =====================================================================
         //  API
         // =====================================================================
-        static float SfxMaster => LevelGain[SfxLevel];
+        static float SfxMaster => inst != null ? inst.LevelGain(SfxLevel) : 1f;
 
         /// Phát một hiệu ứng (vol: hệ số thêm, pan: -1 trái … 1 phải).
         public static void Play(Sfx s, float vol = 1f, float pan = 0f, float pitch = 1f)
         {
             if (inst == null || SfxLevel == 0) return;
-            if (!inst.banks.TryGetValue(s, out var b) || b.Clips.Length == 0) return;
-            int i = 0;
-            if (b.Clips.Length > 1) { i = Random.Range(0, b.Clips.Length - 1); if (i >= b.Last) i++; }   // không lặp lại biến thể vừa phát
+            if (!inst.banks.TryGetValue(s, out var b)) return;
+            var e = b.Entry;
+            int n = e.clips.Length, i = 0;
+            if (n > 1) { i = Random.Range(0, n - 1); if (i >= b.Last) i++; }   // không lặp lại biến thể vừa phát
             b.Last = i;
+            var c = e.clips[i];
+            if (c == null || c.clip == null) return;
             var src = inst.pool[inst.poolNext];
-            inst.poolNext = (inst.poolNext + 1) % PoolSize;
-            float pv = PitchVar.TryGetValue(s, out float v) ? v : 0f;
-            if (s == Sfx.Nibble) { vol *= 0.35f; pitch *= 1.25f; }
-            if (s == Sfx.ChestOpen) inst.questFrame = Time.frameCount;   // rương đã có tiếng xu riêng: bỏ tiếng "coin" tự động     // phao rung: tiếng "tõm" nhỏ, cao
-            src.pitch = pitch * (1f + Random.Range(-pv, pv));
+            inst.poolNext = (inst.poolNext + 1) % inst.pool.Length;
+            if (s == Sfx.ChestOpen) inst.questFrame = Time.frameCount;   // rương đã có tiếng xu riêng: bỏ tiếng "coin" tự động
+            src.pitch = pitch * e.pitch * (1f + Random.Range(-e.pitchVariation, e.pitchVariation));
             src.panStereo = Mathf.Clamp(pan, -1f, 1f);
-            src.PlayOneShot(b.Clips[i], Mathf.Min(1f, b.Gains[i] * vol * SfxMaster));
+            src.PlayOneShot(c.clip, Mathf.Min(1f, c.volume * e.volume * vol * SfxMaster));
         }
 
         /// Bước chân theo mặt đất.
@@ -270,12 +196,12 @@ namespace Beach
             }
         }
 
-        public static void Next() { if (inst != null) inst.StartTrack((Track + 1) % inst.tracks.Length, 1f); }
+        public static void Next() { if (inst != null && inst.tracks.Length > 0) inst.StartTrack((Track + 1) % inst.tracks.Length, 1f); }
 
         /// Đang phát quá 3 giây: về đầu bài; còn không thì sang bài trước.
         public static void Prev()
         {
-            if (inst == null) return;
+            if (inst == null || inst.tracks.Length == 0) return;
             if (inst.musicA.time > 3f) { inst.musicA.time = 0f; return; }
             inst.StartTrack((Track + inst.tracks.Length - 1) % inst.tracks.Length, 1f);
         }
@@ -298,7 +224,7 @@ namespace Beach
 
         void StartTrack(int i, float xfade)
         {
-            if (tracks == null || tracks.Length == 0 || tracks[i] == null) return;
+            if (tracks == null || tracks.Length == 0 || i >= tracks.Length || tracks[i] == null) return;
             Track = i;
             SaveStore.SetInt(KeyTrack, i); SaveStore.Flush();
             // bài cũ chuyển sang nguồn B, nhỏ dần
@@ -325,18 +251,18 @@ namespace Beach
         void UpdateMusic(float dt)
         {
             bool fighting = FishingController.Fighting || FishingController.Biting;
-            duck = Mathf.MoveTowards(duck, fighting ? DuckGain : 1f, dt / (fighting ? 0.6f : 2.0f));
+            duck = Mathf.MoveTowards(duck, fighting ? lib.duckVolume : 1f, dt / (fighting ? 0.6f : 2.0f));
             fadeNew = Mathf.MoveTowards(fadeNew, 1f, dt / xfadeLen);
             fadeOld = Mathf.MoveTowards(fadeOld, 0f, dt / xfadeLen);
             if (fadeOld <= 0f && musicB.isPlaying) musicB.Stop();
-            float m = MusicBase * LevelGain[MusicLevel] * duck;
+            float m = lib.musicVolume * LevelGain(MusicLevel) * duck;
             musicA.volume = Mathf.Min(1f, m * Mathf.Sqrt(fadeNew));
             musicB.volume = Mathf.Min(1f, m * Mathf.Sqrt(fadeOld));
             // gần hết bài: nối chéo sang bài kế
             if (!Paused && musicA.clip != null && musicA.clip.loadState == AudioDataLoadState.Loaded)
             {
                 if (!musicA.isPlaying && musicA.time <= 0f) musicA.Play();
-                else if (musicA.clip.length - musicA.time < TrackXfade) StartTrack((Track + 1) % tracks.Length, TrackXfade);
+                else if (musicA.clip.length - musicA.time < lib.trackCrossfade) StartTrack((Track + 1) % tracks.Length, lib.trackCrossfade);
             }
         }
 
@@ -347,24 +273,24 @@ namespace Beach
             var boat = Boat.Instance;
             bool sailing = boat != null && boat.Sailing;
             bool ice = Islands.IsIce;
-            float room = inside ? 0.25f : 1f;                         // trong thủy cung: tiếng ngoài trời vọng vào nhỏ
+            float room = inside ? lib.indoorOutside : 1f;            // trong thủy cung: tiếng ngoài trời vọng vào nhỏ
 
-            shore.Target = (!sailing ? (ice ? 0.45f : 1f) : 0f) * room;
-            sea.Target = (sailing ? (ice ? 0.6f : 1f) : 0f) * room;
+            shore.Target = (!sailing ? (ice ? lib.shoreOnIce : 1f) : 0f) * room;
+            sea.Target = (sailing ? (ice ? lib.seaOnIce : 1f) : 0f) * room;
             wind.Target = ice ? room : 0f;
-            shore.Update(dt, master, 2f); sea.Update(dt, master, 2f); wind.Update(dt, master, 2f);
+            shore.Update(dt, master, lib.ambienceFade); sea.Update(dt, master, lib.ambienceFade); wind.Update(dt, master, lib.ambienceFade);
 
             // máy thuyền theo tốc độ · thuyền chèo: tiếng mái chèo theo nhịp
             float speed01 = 0f;
             if (sailing) speed01 = Mathf.Clamp01(boat.Velocity.magnitude / Mathf.Max(1f, boat.Type.FastSpeed));
             bool motorOn = sailing && boat.Type.Motor;
-            motor.Target = motorOn ? 0.45f + 0.55f * speed01 : 0f;
-            motor.Pitch = 0.8f + 0.45f * speed01;
-            motor.Update(dt, master, 0.4f);
+            motor.Target = motorOn ? Mathf.Lerp(lib.motorIdle, 1f, speed01) : 0f;
+            motor.Pitch = Mathf.Lerp(lib.motorPitch.x, lib.motorPitch.y, speed01);
+            motor.Update(dt, master, lib.motorFade);
             if (sailing && !boat.Type.Motor && speed01 > 0.12f)
             {
                 oarT -= dt;
-                if (oarT <= 0f) { Play(Sfx.Oar, 0.7f + 0.3f * speed01, Random.Range(-0.3f, 0.3f)); oarT = Mathf.Lerp(1.5f, 0.85f, speed01); }
+                if (oarT <= 0f) { Play(Sfx.Oar, 0.7f + 0.3f * speed01, Random.Range(-0.3f, 0.3f)); oarT = Mathf.Lerp(lib.oarInterval.x, lib.oarInterval.y, speed01); }
             }
             else oarT = 0.2f;
 
@@ -373,7 +299,7 @@ namespace Beach
             gullT -= dt;
             if (gullT <= 0f)
             {
-                gullT = Random.Range(9f, 24f);
+                gullT = Random.Range(lib.gullInterval.x, lib.gullInterval.y);
                 if (gullsHere) Play(Sfx.Gull, Random.Range(0.55f, 1f), Random.Range(-0.7f, 0.7f), Random.Range(0.95f, 1.06f));
             }
         }

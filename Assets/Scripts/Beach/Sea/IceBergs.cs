@@ -22,6 +22,11 @@ namespace Beach
         [Tooltip("Tạo sẵn bấy nhiêu mảnh khi vào màn.")]
         [SerializeField, Min(0)] int prewarm = 24;
 
+        [Header("Tảng băng đặt sẵn trong scene (menu tạo scene Đảo Băng điền)")]
+        [Tooltip("Theo đúng thứ tự BeachLayout.SeaRocks (vị trí + bán kính va chạm lấy từ đó). Kéo vật chỉ dời HÌNH.")]
+        [SerializeField] SpriteRenderer[] placed;
+        public bool HasPlaced => placed != null && placed.Length > 0;
+
         SpriteRenderer[] srs;
         float[] goneT;                        // >= 0: đang vỡ (giây đã qua) · < 0: còn nguyên
         float[] fadeT;                        // > 0: đang hiện lại
@@ -42,6 +47,7 @@ namespace Beach
             goneT = new float[n];
             fadeT = new float[n];
             for (int i = 0; i < n; i++) { goneT[i] = -1f; BeachLayout.RockGone[i] = false; }
+            if (placed != null) for (int i = 0; i < Mathf.Min(n, placed.Length); i++) srs[i] = placed[i];
             BeachLayout.RockVersion++;
             chunks = new Sprite[4];
             for (int k = 0; k < chunks.Length; k++) chunks[k] = ChunkCanvas(k).ToSprite(4f, 3f);
@@ -57,8 +63,18 @@ namespace Beach
 
         public void Register(int i, GameObject go)
         {
-            if (i < 0 || i >= srs.Length || go == null) return;
-            srs[i] = go.GetComponent<SpriteRenderer>();
+            var sr = go != null ? go.GetComponent<SpriteRenderer>() : null;
+#if UNITY_EDITOR
+            if (!Application.isPlaying)          // menu dựng scene: ghi vào danh sách đặt sẵn
+            {
+                int n = BeachLayout.SeaRocks.Length;
+                if (placed == null || placed.Length != n) placed = new SpriteRenderer[n];
+                if (i >= 0 && i < n) placed[i] = sr;
+                return;
+            }
+#endif
+            if (srs == null || i < 0 || i >= srs.Length || sr == null) return;
+            srs[i] = sr;
         }
 
         /// Húc vỡ tảng băng i. Trả về true nếu vừa vỡ (chưa vỡ từ trước).

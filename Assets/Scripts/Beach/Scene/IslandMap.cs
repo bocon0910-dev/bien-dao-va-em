@@ -7,6 +7,9 @@ namespace Beach
     /// đăng ký vùng chặn, bỏ các hình xem trước chỉ dùng trong Editor, khởi động mặt biển + lửa trại.
     public class IslandMap : MonoBehaviour
     {
+        [Tooltip("Bản đồ này là của đảo nào. Mở game ở đảo khác → BeachGame chuyển sang scene của đảo đó.")]
+        public IslandId island = IslandId.Beach;
+
         [Header("Vật liệu dùng chung (bóng đêm / phát sáng)")]
         public Material lit;
         public Material unlit;
@@ -15,6 +18,8 @@ namespace Beach
         public WaterSurface water;
         public CampfireFx campfire;
         public Light2D fireLight;
+        [Tooltip("Đảo Băng: các tảng băng nổi đặt sẵn (World/Sea/IceBergs). Đảo Dừa để trống.")]
+        public IceBergs bergs;
 
         [Header("Chỉ để xem trong Editor (tự xoá khi Play)")]
         public GameObject[] editorPreviews;

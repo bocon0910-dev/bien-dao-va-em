@@ -27,21 +27,29 @@ static class IslandSceneBuilder
                 "Scene đã có bản đồ \"" + old.name + "\". Dựng lại sẽ XOÁ nó (mọi chỉnh tay trong đó sẽ mất) rồi tạo lại từ đầu.",
                 "Xoá và dựng lại", "Huỷ"))
             return;
+        if (old != null) Undo.DestroyObjectImmediate(old.gameObject);
+        BuildMap(IslandId.Beach, ArtDir);
+    }
 
+    /// Dựng bản đồ một đảo vào scene đang mở (gốc "World" + IslandMap), xuất hình ra artDir. Dùng chung cho Đảo Dừa / Đảo Băng.
+    /// Code vẽ + đặt vật giống hệt lúc chạy (MapBuild) nên hình y như bản dựng bằng code; Đảo Băng tự phủ tuyết theo Islands.Current.
+    internal static IslandMap BuildMap(IslandId island, string artDir)
+    {
+        string label = Islands.Name(island);
         var prevIsland = Islands.Current;
-        Islands.Current = IslandId.Beach;
+        Islands.Current = island;
         PixelCanvas.Filter = null;
         ArtBaker.BeginBatch();
         try
         {
-            if (old != null) Undo.DestroyObjectImmediate(old.gameObject);
-            EditorUtility.DisplayProgressBar("Đảo Dừa", "Tạo vật liệu…", 0.05f);
+            EditorUtility.DisplayProgressBar(label, "Tạo vật liệu…", 0.05f);
             var lit = Mat("SpriteLit", "Universal Render Pipeline/2D/Sprite-Lit-Default");
             var unlit = Mat("SpriteUnlit", "Universal Render Pipeline/2D/Sprite-Unlit-Default");
 
             var root = new GameObject("World");
-            Undo.RegisterCreatedObjectUndo(root, "Dựng bản đồ Đảo Dừa");
+            Undo.RegisterCreatedObjectUndo(root, "Dựng bản đồ " + label);
             var map = root.AddComponent<IslandMap>();
+            map.island = island;
             map.lit = lit; map.unlit = unlit;
 
             var names = new Dictionary<Sprite, string>();
@@ -59,7 +67,7 @@ static class IslandSceneBuilder
                 {
                     if (s == null) return null;
                     if (!names.TryGetValue(s, out var path))
-                        names[s] = path = PathFor(n.StartsWith("LightCookie") ? LightDir : ArtDir, n);
+                        names[s] = path = PathFor(n.StartsWith("LightCookie") ? LightDir : artDir, n);
                     return ArtBaker.Bake(s, path);
                 },
                 BakeFrames = (f, n) =>
@@ -68,34 +76,51 @@ static class IslandSceneBuilder
                     for (int i = 0; i < f.Length; i++)
                     {
                         if (f[i] == null) continue;
-                        if (!names.TryGetValue(f[i], out var path)) names[f[i]] = path = ArtDir + "/" + n + "_f" + i + ".png";
+                        if (!names.TryGetValue(f[i], out var path)) names[f[i]] = path = artDir + "/" + n + "_f" + i + ".png";
                         r[i] = ArtBaker.Bake(f[i], path);
                     }
                     return r;
                 },
             };
 
-            EditorUtility.DisplayProgressBar("Đảo Dừa", "Nền + mặt biển…", 0.15f);
+            bool ice = island == IslandId.Ice;
+            EditorUtility.DisplayProgressBar(label, "Nền + mặt biển…", 0.15f);
             map.water = mb.Ground();
             map.editorPreviews = new[] { SeaPreview(mb, lit) };
-            EditorUtility.DisplayProgressBar("Đảo Dừa", "Bến + nhà bè…", 0.3f);
+            EditorUtility.DisplayProgressBar(label, "Bến + nhà bè…", 0.3f);
             mb.Dock();
-            EditorUtility.DisplayProgressBar("Đảo Dừa", "Trại + quầy cá…", 0.45f);
+            EditorUtility.DisplayProgressBar(label, "Trại…", 0.45f);
             map.campfire = mb.Camp(new Color(1f, 0.56f, 0.26f), 1.35f, out map.fireLight);
             var game = Object.FindAnyObjectByType<BeachGame>();
             if (game != null) { map.fireLight.color = game.fireColor; map.fireLight.intensity = game.fireIntensity; }
-            EditorUtility.DisplayProgressBar("Đảo Dừa", "Dừa, đá, cỏ, đom đóm…", 0.6f);
-            mb.NatureCoconut();
-            EditorUtility.DisplayProgressBar("Đảo Dừa", "Đá ngầm ngoài khơi…", 0.8f);
-            mb.SeaRocks(null);
+            EditorUtility.DisplayProgressBar(label, "Cây cối, đá, trang trí…", 0.6f);
+            if (ice) mb.NatureIce(); else mb.NatureCoconut();
+            EditorUtility.DisplayProgressBar(label, ice ? "Tảng băng + vách băng…" : "Đá ngầm ngoài khơi…", 0.8f);
+            if (ice)
+            {
+                // tảng băng nổi: vật thật trong World/Sea/Rocks, danh sách + prefab mảnh vỡ nằm ở World/Sea/IceBergs
+                var bergs = new GameObject("IceBergs").AddComponent<IceBergs>();
+                bergs.transform.SetParent(mb.Group("Sea"), false);
+                var so = new SerializedObject(bergs);
+                so.FindProperty("chunkPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<SpriteRenderer>("Assets/Prefabs/Sea/IceChunk.prefab");
+                so.ApplyModifiedPropertiesWithoutUndo();
+                BeachLayout.ResetSeaRocks();          // danh sách tảng băng mặc định (cùng dữ liệu lúc chạy)
+                mb.SeaRocks(bergs);
+                EditorUtility.SetDirty(bergs);
+                map.bergs = bergs;
+                mb.GlacierWalls();
+            }
+            else mb.SeaRocks(null);
 
-            EditorUtility.DisplayProgressBar("Đảo Dừa", "Sprite Atlas…", 0.9f);
-            ArtBaker.EnsureAtlas(ArtDir + "/CoconutIsland.spriteatlas", ArtDir);
+            EditorUtility.DisplayProgressBar(label, "Sprite Atlas…", 0.9f);
+            string atlasName = ice ? "IceIsland" : "CoconutIsland";
+            ArtBaker.EnsureAtlas(artDir + "/" + atlasName + ".spriteatlas", artDir);
 
             EditorSceneManager.MarkSceneDirty(root.scene);
             EditorSceneManager.SaveScene(root.scene);
             Selection.activeGameObject = root;
-            Debug.Log("[BienDao] Đã dựng bản đồ Đảo Dừa vào scene " + root.scene.name + " (" + root.GetComponentsInChildren<Transform>().Length + " vật).");
+            Debug.Log("[BienDao] Đã dựng bản đồ " + label + " vào scene " + root.scene.name + " (" + root.GetComponentsInChildren<Transform>().Length + " vật).");
+            return map;
         }
         finally
         {

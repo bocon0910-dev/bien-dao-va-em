@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 namespace Beach
 {
     /// <summary>
-    /// Chạy hiệu ứng chuyển đảo: tối màn hình → lưu đảo mới → nạp lại cảnh.
+    /// Chạy hiệu ứng chuyển đảo: tối màn hình → lưu đảo mới → nạp scene của đảo đó.
     /// Do Islands.TravelTo tạo lúc chạy (vật tạm "IslandTravel"), tự mất khi cảnh nạp lại – không đặt vào scene.
     /// </summary>
     public class IslandTravel : MonoBehaviour
@@ -24,7 +24,9 @@ namespace Beach
             Progress.SetIsland(target);
             Islands.Current = target;
             Islands.Arriving = true;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            // mỗi đảo một scene; đảo chưa có scene riêng thì nạp lại scene đang mở (BeachGame tự dựng đảo bằng code)
+            if (Islands.HasScene(target)) SceneManager.LoadScene(Islands.SceneOf(target));
+            else SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 }

@@ -6,7 +6,7 @@ using Beach.Pixel;
 namespace Beach.UI
 {
     /// Bảng mua thuyền của chú Sáu trên Canvas (BoatShopUI giữ logic, bảng này chỉ hiển thị + báo nút bấm).
-    /// Mọi thứ nằm sẵn trong scene (UI/View/BoatShop): khung, 3 thẻ thuyền, nút, chữ, màu – chỉnh tay được.
+    /// Mọi thứ nằm sẵn trong scene (UI/View/BoatShop): khung, 4 thẻ thuyền, nút, chữ, màu – chỉnh tay được.
     /// Chuột phải component → "Xem thử …" để xem mà không cần ra bến.
     public class BoatShopView : MonoBehaviour
     {
@@ -20,7 +20,7 @@ namespace Beach.UI
         public struct CardData
         {
             public int boat; public string name; public int hp, speed, bonusPct; public string reach, price;
-            public bool owned, equipped, broken, canBuy;
+            public bool owned, equipped, broken, canBuy, ad;   // ad: mở bằng xem quảng cáo (nút "Xem QC" thay cho giá)
         }
 
         /// Các phần của một thẻ thuyền.
@@ -39,8 +39,12 @@ namespace Beach.UI
         public PixelText moneyText; public Image moneyCoin;
         public UiTip toast;
         public Card[] cards;
-        [Tooltip("Hình minh hoạ thuyền theo số loại thuyền (0 chèo, 1 máy, 2 tàu cá, 3 tàu phá băng).")]
+        [Tooltip("Hình minh hoạ thuyền theo số loại thuyền (0 chèo, 1 máy, 2 tàu cá, 3 tàu phá băng, 4 buồm).")]
         public Sprite[] boatIcons;
+        [Tooltip("Hình đồng xu (nút mua) và hình quảng cáo (nút 'Xem QC' của thuyền mở bằng quảng cáo) – cùng một ô Image trên nút.")]
+        public Sprite coinSprite, adSprite;
+        [Tooltip("Chữ trên nút của thuyền mở bằng quảng cáo.")]
+        public string adLabel = "Xem QC";
 
         [Header("Kích thước ô hình / vị trí (px)")]
         public Vector2 boxSize = new Vector2(58, 38);
@@ -157,10 +161,12 @@ namespace Beach.UI
                 Apply(c.buttonImage, c.buttonLabel, l);
                 On(c.buttonLabel, false);
                 On(c.priceText, true); c.coin.gameObject.SetActive(true);
-                c.priceText.Set(d.price);
+                var coinSp = d.ad ? adSprite : coinSprite;
+                if (coinSp != null) c.coin.sprite = coinSp;
+                c.priceText.Set(d.ad ? adLabel : d.price);
                 Col(c.priceText, d.canBuy ? priceOn : priceOff);
                 if (c.priceText.under != null) c.priceText.under.color = l.shadow;
-                int w = PixelFont.Measure(d.price) + 10;
+                int w = PixelFont.Measure(d.ad ? adLabel : d.price) + 10;
                 int x = (buttonWidth - w) / 2;
                 c.coin.rectTransform.anchoredPosition = new Vector2(x, -4);
                 var pr = c.priceText.GetComponent<RectTransform>();
@@ -185,6 +191,7 @@ namespace Beach.UI
             SetCard(0, new CardData { boat = 0, name = "Thuyền chèo", hp = 100, speed = 40, bonusPct = 0, reach = "Tới 200 m", price = "0", owned = true, equipped = true });
             SetCard(1, new CardData { boat = 1, name = "Thuyền máy", hp = 220, speed = 70, bonusPct = 5, reach = "Tới 600 m", price = "1.200", owned = true });
             SetCard(2, new CardData { boat = 2, name = "Tàu cá", hp = 400, speed = 90, bonusPct = 10, reach = "Tới 1500 m", price = "8.000", canBuy = false });
+            if (cards.Length > 3) SetCard(3, new CardData { boat = 4, name = "Thuyền buồm", hp = 260, speed = 68, bonusPct = 6, reach = "Tới 600 m", price = "0", canBuy = true, ad = true });
         }
     }
 }

@@ -323,6 +323,23 @@ namespace Beach.UI
                 c.Set(x + 14, y + 2, gold); c.Set(x + 15, y + 1, C(255, 255, 230));
                 c.Set(x + 16, y + 0, C(170, 255, 230)); c.Set(x + 14, y + 0, C(170, 255, 230)); c.Set(x + 16, y + 2, C(170, 255, 230));
             }
+            else if (tier == 8)
+            {
+                // Cần Tre Gió: thân tre có các mấu + vài lá tre nhỏ gần ngọn
+                Color32 node = C(96, 118, 52), leaf = C(104, 190, 96);
+                c.Set(x + 6, y + 12, node); c.Set(x + 7, y + 12, node);
+                c.Set(x + 9, y + 9, node); c.Set(x + 10, y + 9, node);
+                c.Set(x + 12, y + 5, node); c.Set(x + 13, y + 5, node);
+                c.Set(x + 11, y + 2, leaf); c.Set(x + 10, y + 1, leaf); c.Set(x + 13, y + 1, leaf); c.Set(x + 12, y + 0, leaf);
+            }
+            else if (tier == 9)
+            {
+                // Cần Sương Mai: giọt sương long lanh dọc thân + ánh sao ở ngọn
+                Color32 dew = C(255, 255, 255), dewB = C(150, 210, 255);
+                c.Set(x + 6, y + 11, dew); c.Set(x + 9, y + 8, dew); c.Set(x + 12, y + 5, dew);
+                c.Set(x + 7, y + 12, dewB); c.Set(x + 10, y + 9, dewB);
+                c.Set(x + 14, y + 0, dew); c.Set(x + 15, y + 1, dewB); c.Set(x + 13, y + 1, dewB);
+            }
         }
 
         // =====================================================================

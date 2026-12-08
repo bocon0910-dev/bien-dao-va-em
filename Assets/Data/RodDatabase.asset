@@ -149,6 +149,44 @@ MonoBehaviour:
     reel:
       serializedVersion: 2
       rgba: 4284139760
+  - name: "Cần Tre Gió"
+    price: 0
+    power: 700
+    luck: 3
+    zone: "Biển khơi"
+    adUnlock: 1
+    adIsland: 0
+    grip:
+      serializedVersion: 2
+      rgba: 4280829536
+    rod:
+      serializedVersion: 2
+      rgba: 4284137130
+    tip:
+      serializedVersion: 2
+      rgba: 4286110840
+    reel:
+      serializedVersion: 2
+      rgba: 4288077036
+  - name: "Cần Sương Mai"
+    price: 0
+    power: 11000
+    luck: 8
+    zone: "Vịnh Băng"
+    adUnlock: 1
+    adIsland: 1
+    grip:
+      serializedVersion: 2
+      rgba: 4288045126
+    rod:
+      serializedVersion: 2
+      rgba: 4293975748
+    tip:
+      serializedVersion: 2
+      rgba: 4294960810
+    reel:
+      serializedVersion: 2
+      rgba: 4294966522
   bags:
   - name: "Balo v\u1EA3i"
     price: 0

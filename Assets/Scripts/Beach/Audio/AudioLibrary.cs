@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace Beach
 {
@@ -16,6 +17,23 @@ namespace Beach
     public class AudioLibrary : ScriptableObject
     {
         public const string ResourcePath = "Audio/AudioLibrary";
+
+        /// Nhánh của bàn trộn mà một hiệu ứng đi vào.
+        public enum Bus { Sfx, UI }
+
+        [Header("Bàn trộn (Audio Mixer)")]
+        [Tooltip("File bàn trộn (Assets/Data/Audio/GameMixer.mixer). Thanh âm lượng trong Cài đặt điều khiển các tham số MusicVol / SfxVol / AmbVol / UiVol của nó.")]
+        public AudioMixer mixer;
+        [Tooltip("Nhóm UI của bàn trộn – các hiệu ứng có Bus = UI được đưa vào đây (nguồn phát hiệu ứng mặc định đi vào nhóm Sfx, đặt ở ô Output của nguồn trong prefab GameAudio).")]
+        public AudioMixerGroup uiGroup;
+        [Tooltip("Nhóm Sfx của bàn trộn – hiệu ứng thường (Bus = Sfx).")]
+        public AudioMixerGroup sfxGroup;
+        [Tooltip("Snapshot bình thường (ngoài trời) – snapshot có dấu sao ★ trong cửa sổ Audio Mixer.")]
+        public AudioMixerSnapshot normalSnapshot;
+        [Tooltip("Snapshot trong nhà (thủy cung): tiếng ngoài trời bị bít (Lowpass) và nhỏ lại – chỉnh trong cửa sổ Audio Mixer.")]
+        public AudioMixerSnapshot indoorSnapshot;
+        [Tooltip("Giây chuyển từ snapshot này sang snapshot kia.")]
+        [Min(0f)] public float snapshotFade = 0.6f;
 
         [Header("Nhạc nền")]
         [Tooltip("Các bài phát luân phiên (file đã chuẩn hoá -18 LUFS).")]
@@ -49,8 +67,6 @@ namespace Beach
         [Range(0f, 1f)] public float shoreOnIce = 0.45f;
         [Tooltip("Tiếng biển khơi khi đi thuyền ở Đảo Băng.")]
         [Range(0f, 1f)] public float seaOnIce = 0.6f;
-        [Tooltip("Tiếng ngoài trời khi đang ở trong thủy cung (vọng vào nhỏ).")]
-        [Range(0f, 1f)] public float indoorOutside = 0.25f;
         [Tooltip("Độ to máy thuyền lúc đứng yên (lên tới 1 khi chạy hết tốc).")]
         [Range(0f, 1f)] public float motorIdle = 0.45f;
         [Tooltip("Cao độ máy lúc đứng yên → lúc hết tốc.")]
@@ -75,6 +91,8 @@ namespace Beach
         {
             [HideInInspector] public string name;            // nhãn hiện trong danh sách Inspector
             public Sfx id;
+            [Tooltip("Đi vào nhóm nào của bàn trộn: Sfx (tiếng trong game) hay UI (tiếng giao diện).")]
+            public Bus bus = Bus.Sfx;
             [Tooltip("Các biến thể – mỗi lần phát chọn ngẫu nhiên, không lặp lại biến thể vừa phát.")]
             public SfxClip[] clips;
             [Tooltip("Hệ số độ to chung của cả mục (nhân với độ to riêng từng file).")]

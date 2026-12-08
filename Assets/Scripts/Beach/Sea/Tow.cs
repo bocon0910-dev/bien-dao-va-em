@@ -27,7 +27,7 @@ namespace Beach
         [SerializeField, Min(0)] int prewarm = 2;
         PrefabPool<CarcassRig> carcassPool;
 
-        static readonly int[] CapacityByBoat = { 1, 2, 4, 4 };
+        static readonly int[] CapacityByBoat = { 1, 2, 4, 4, 2 };
         const float SlowPerCarcass = 0.1f, LooseSinkTime = 30f, RopeLen = 14f;
         const int MaxRopeDots = 64;
 

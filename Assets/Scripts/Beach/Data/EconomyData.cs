@@ -42,7 +42,7 @@ namespace Beach.Data
         [Tooltip("Giá xây thủy cung Đảo Dừa.")]
         public int aquariumPriceBeach = 12750;
         [Tooltip("Giá xây thủy cung Đảo Băng.")]
-        public int aquariumPriceIce = 27650;
+        public int aquariumPriceIce = 69000;
 
         [Header("Cá đảm bảo mở màn")]
         [Tooltip("Sau khi kéo được ngần này con thì lần cắn kế là Cực hiếm (Cá Ngừ Vây Vàng). Con hướng dẫn tính là 1.")]

@@ -10,7 +10,7 @@ namespace Beach.UI
     /// </summary>
     public static class UpgradeArt
     {
-        public const int PanelH = 226;
+        public const int PanelH = 272;     // đủ 5 hàng cần (4 cần bán xu + 1 cần xem quảng cáo)
 
 #if UNITY_EDITOR
         // ---------------- vùng bấm (toạ độ trong bảng) ----------------
@@ -23,7 +23,7 @@ namespace Beach.UI
         public static readonly RectInt BagCard = new RectInt(6, 40, PanelW - 12, 90);
 #endif
 
-        /// Hàng cần câu thứ i (4 hàng) + nút mua / dùng.
+        /// Hàng cần câu thứ i (5 hàng: 4 cần bán xu + hàng cuối là cần mở bằng quảng cáo) + nút mua / dùng.
         public static RectInt RodRowRect(int i) => new RectInt(6, 38 + i * 46, PanelW - 12, 44);
         public static RectInt RodBuyRect(int i)
         {

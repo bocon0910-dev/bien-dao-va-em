@@ -50,7 +50,7 @@ namespace Beach
                 switch (q.Kind)
                 {
                     case QuestKind.RodUpgrade:
-                        return Progress.RodsOwned > 1 ? 1 : 0;          // đã mua thêm ít nhất một cần
+                        return Progress.OwnsPaidUpgradeRod ? 1 : 0;          // đã mua thêm ít nhất một cần
                     case QuestKind.OwnBoat: return Progress.OwnsBoat(q.Arg) ? 1 : 0;
                     case QuestKind.Harpoon: return Progress.HasHarpoon ? 1 : 0;
                     case QuestKind.UnlockIce: return Progress.IceUnlocked ? 1 : 0;

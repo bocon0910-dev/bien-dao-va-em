@@ -14,6 +14,8 @@ namespace Beach
         public int IceZone;                     // vùng xa nhất ở biển băng (0 Vịnh Băng · 1 Biển Tuyết · 2 Vực Giá)
         public float HalfLength, HalfWidth;     // kích thước thân (va chạm)
         public bool Motor;                      // thuyền máy: không có mái chèo, người lái đứng trong ca-bin
+        public bool Sail;                       // thuyền buồm (vẫn vẽ như tàu, Motor = true): không tiếng máy / khói
+        public bool AdUnlock;                   // mở khoá bằng xem quảng cáo có thưởng (giá 0)
         public int RepairCost => Mathf.Max(50, Price / 10);
     }
 
@@ -37,7 +39,7 @@ namespace Beach
                         all[i] = new BoatType
                         {
                             Name = e.name, Price = e.price, Speed = e.speed, FastSpeed = e.fastSpeed, Accel = e.accel, MaxHP = e.maxHP,
-                            Bonus = e.bonus, MaxZone = e.maxZone, IceZone = e.iceZone, HalfLength = e.halfLength, HalfWidth = e.halfWidth, Motor = e.motor
+                            Bonus = e.bonus, MaxZone = e.maxZone, IceZone = e.iceZone, HalfLength = e.halfLength, HalfWidth = e.halfWidth, Motor = e.motor, Sail = e.sail, AdUnlock = e.adUnlock
                         };
                     }
                 }

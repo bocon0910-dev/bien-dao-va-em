@@ -162,6 +162,22 @@ namespace Beach.UI
                 Progress.EquipRod(i);
                 ShowToast("Đang dùng " + Progress.Rods[i].Name, new Color32(140, 240, 150, 255));
             }
+            else if (Progress.Rods[i].AdUnlock)
+            {
+                // cần mở bằng quảng cáo: xem xong mới nhận, không trừ xu (tiếng mua phát tay vì tiền không đổi)
+                if (RewardedAds.Busy) return;
+                RewardedAds.Show("rod_" + i, ok =>
+                {
+                    if (ok && Progress.GrantAdRod(i))
+                    {
+                        GameAudio.Play(Sfx.Purchase);
+                        ShowToast("Đã nhận " + Progress.Rods[i].Name + "!", new Color32(140, 240, 150, 255));
+                    }
+                    else if (!ok) ShowToast("Chưa xem được quảng cáo", new Color32(255, 130, 110, 255));
+                    dirty = true;
+                });
+                return;
+            }
             else if (Progress.TryBuyRod(i)) ShowToast("Đã mua " + Progress.Rods[i].Name + "!", new Color32(140, 240, 150, 255));
             else ShowToast("Không đủ xu!", new Color32(255, 130, 110, 255));
             dirty = true;

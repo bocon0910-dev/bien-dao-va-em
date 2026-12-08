@@ -22,6 +22,8 @@ namespace Beach
         public float Power;      // sức cần – so với FishData.Power (sức con cá)
         public int Luck;         // may mắn (thang 0..10 như trước): tăng tỉ lệ cá hiếm và cá to
         public string Zone;      // vùng biển phù hợp
+        public bool AdUnlock;    // true = mở bằng xem quảng cáo (không bán xu, không nằm trong 4 cần/đảo)
+        public IslandId AdIsland;// tiệm đảo nào bán cần quảng cáo
     }
 
     /// <summary>
@@ -33,7 +35,7 @@ namespace Beach
     public static class Progress
     {
         static GearTier[] bags;
-        /// Các cấp balo – dữ liệu trong Assets/Data/Data/RodDatabase.asset.
+        /// Các cấp balo – dữ liệu trong Assets/Data/RodDatabase.asset.
         public static GearTier[] Bags
         {
             get
@@ -60,7 +62,7 @@ namespace Beach
         /// → người chơi trung bình đủ tiền ở con thứ 12–13, ~72% đủ trong 15 con (mô phỏng scratchpad StarterEcon.cs).
         /// Riêng Cần thường = tiền 7 con đầu: con hướng dẫn + 3 con + Cực hiếm (con 5) + Huyền thoại (con 6) đảm bảo + 1 con nữa.
         static RodType[] rods;
-        /// Dữ liệu cần – trong Assets/Data/Data/RodDatabase.asset (Inspector).
+        /// Dữ liệu cần – trong Assets/Data/RodDatabase.asset (Inspector).
         public static RodType[] Rods
         {
             get
@@ -70,7 +72,7 @@ namespace Beach
                     var src = Beach.Data.RodDatabase.Load().rods;
                     rods = new RodType[src.Count];
                     for (int i = 0; i < rods.Length; i++)
-                        rods[i] = new RodType { Name = src[i].name, Price = src[i].price, Power = src[i].power, Luck = src[i].luck, Zone = src[i].zone };
+                        rods[i] = new RodType { Name = src[i].name, Price = src[i].price, Power = src[i].power, Luck = src[i].luck, Zone = src[i].zone, AdUnlock = src[i].adUnlock, AdIsland = src[i].adIsland };
                 }
                 return rods;
             }
@@ -78,6 +80,24 @@ namespace Beach
         public const int RodsPerIsland = 4;
         /// Chỉ số cần đầu tiên bán ở đảo đang đứng (0 Đảo Dừa · 4 Đảo Băng).
         public static int IslandRod0 => Islands.IsIce ? RodsPerIsland : 0;
+
+        /// Chỉ số cần mở bằng quảng cáo của tiệm ở đảo đang đứng (-1 = đảo này không có).
+        public static int IslandAdRod
+        {
+            get
+            {
+                var all = Rods;
+                var isl = Islands.IsIce ? IslandId.Ice : IslandId.Beach;
+                for (int i = 0; i < all.Length; i++) if (all[i].AdUnlock && all[i].AdIsland == isl) return i;
+                return -1;
+            }
+        }
+
+        /// Đã có ít nhất một cần BÁN XU ngoài cành cây (cần quảng cáo không tính – dùng cho nhiệm vụ "mua cần").
+        public static bool OwnsPaidUpgradeRod
+        {
+            get { for (int i = 1; i < Rods.Length; i++) if (!Rods[i].AdUnlock && OwnsRod(i)) return true; return false; }
+        }
 
         public static int Money { get; private set; }
         public static int BagTier { get; private set; }
@@ -103,9 +123,19 @@ namespace Beach
 
         public static bool TryBuyRod(int i)
         {
-            if (i < 0 || i >= Rods.Length || OwnsRod(i)) return false;
+            if (i < 0 || i >= Rods.Length || OwnsRod(i) || Rods[i].AdUnlock) return false;
             if (Money < Rods[i].Price) return false;
             Money -= Rods[i].Price;
+            RodsOwned |= 1 << i;
+            EquippedRod = i;
+            Changed();
+            return true;
+        }
+
+        /// Nhận cần mở bằng quảng cáo (sau khi xem xong): không trừ xu, dùng luôn như lúc mua.
+        public static bool GrantAdRod(int i)
+        {
+            if (i < 0 || i >= Rods.Length || !Rods[i].AdUnlock || OwnsRod(i)) return false;
             RodsOwned |= 1 << i;
             EquippedRod = i;
             Changed();

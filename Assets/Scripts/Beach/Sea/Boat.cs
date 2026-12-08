@@ -28,8 +28,8 @@ namespace Beach
         [SerializeField] Beach.Data.BoatDatabase boatDatabase;
         [Tooltip("Hình thuyền chèo.")]
         [SerializeField] BoatArtAsset boatArt;
-        [Tooltip("Hình tàu máy theo loại: ô 1, 2, 3 = loại tàu 1, 2, 3 (ô 0 để trống – thuyền chèo dùng Boat Art).")]
-        [SerializeField] ShipArtAsset[] shipArt = new ShipArtAsset[4];
+        [Tooltip("Hình tàu máy theo loại: ô 1, 2, 3, 4 = loại tàu 1, 2, 3, 4 – thuyền buồm (ô 0 để trống – thuyền chèo dùng Boat Art).")]
+        [SerializeField] ShipArtAsset[] shipArt = new ShipArtAsset[5];
         [Tooltip("Vùng biển Đảo Dừa (tên + mép xa từng vùng). Chỉnh trong World/Sea/SeaArea của Beach.unity.")]
         [SerializeField] Beach.Data.SeaZoneSet zonesBeach;
         [Tooltip("Vùng biển Đảo Băng. Chỉnh trong World/Sea/SeaArea của Ice.unity.")]
@@ -464,7 +464,7 @@ namespace Beach
                     else if (tt < a1) player.WalkTo(Vector2.Lerp(hopFrom, PlankFoot, (tt - a0) / Mathf.Max(0.01f, d1)));
                     else if (tt < a2) player.WalkTo(Vector2.Lerp(PlankFoot, PlankHead, (tt - a1) / Mathf.Max(0.01f, d2)));
                     else if (tt < a3) player.SetPosition(Arc(PlankHead, Seat, 5f, (tt - a2) / HopTime));
-                    else player.HideBody = true;                       // vào ca-bin cầm lái
+                    else player.HideBody = !Type.Sail;                 // vào ca-bin cầm lái (thuyền buồm không có ca-bin: đứng trên boong)
                     if (tt >= a4) { plankK = 0f; SetState(State.Sailing); }
                     break;
                 }
@@ -527,7 +527,7 @@ namespace Beach
                     float d2 = Vector2.Distance(PlankHead, Disembark) / WalkSpeed;
                     float a0 = PlankTime, a1 = a0 + HopTime, a2 = a1 + d2, a3 = a2 + PlankTime;
                     plankK = tt < a2 ? Mathf.Clamp01(tt / PlankTime) : 1f - Mathf.Clamp01((tt - a2) / PlankTime);
-                    if (tt < a0) { player.HideBody = true; player.SetPosition(Seat); }
+                    if (tt < a0) { player.HideBody = !Type.Sail; player.SetPosition(Seat); }
                     else if (tt < a1) { player.HideBody = false; player.Facing = BeachArt.Facing.Down; player.SetPosition(Arc(Seat, PlankHead, 5f, (tt - a0) / HopTime)); }
                     else if (tt < a2) player.WalkTo(Vector2.Lerp(PlankHead, Disembark, (tt - a1) / Mathf.Max(0.01f, d2)));
                     else
@@ -1039,7 +1039,7 @@ namespace Beach
             Vector2 water = motor ? pos + new Vector2(0f, BeachArt.ShipDraft(type)) : pos;
             Vector2 funnel = motor ? drawPos + BeachArt.ShipPoint(BeachArt.ShipFunnel(type), ang) : pos;
             float hl = HalfLength, hw = Type.HalfWidth;
-            fx.Step(dt, aboard && state != State.Sinking, motor ? speed : 0f, funnel,
+            fx.Step(dt, aboard && !Type.Sail && state != State.Sinking, motor ? speed : 0f, funnel,
                     water - f * (hl - 1f), water + f * (hl * 0.5f), f, r, hw);
             for (int i = 0; i < smokeSr.Length; i++)
             {
@@ -1203,7 +1203,7 @@ namespace Beach
                 seatSr.transform.position = BeachLayout.ToWorld(drawPos + new Vector2(0, 1));
                 seatSr.sortingOrder = boatSr.sortingOrder + 1;
             }
-            if (state == State.Sailing) player.HideBody = !fishing && !Harpoon.OnDeck;     // ra boong săn cá mập thì hiện người
+            if (state == State.Sailing) player.HideBody = !fishing && !Harpoon.OnDeck && !Type.Sail;     // ra boong săn cá mập thì hiện người; thuyền buồm (không ca-bin) luôn đứng trên boong
             // thuyền chèo: người ngồi lọt thỏm trong lòng thuyền → vẽ trên thân. Thuyền máy: người tự xếp lớp theo chỗ đứng
             // giữa các lát (ca-bin phía trước che người, boong phía sau nằm dưới chân). Đi trên cầu ván: trên ván.
             bool onPlank = type > 0 && (state == State.Boarding || state == State.Leaving) && plankK > 0.001f;

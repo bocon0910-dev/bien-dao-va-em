@@ -7,7 +7,8 @@
         "Unity.RenderPipelines.Universal.2D.Runtime",
         "Unity.InputSystem",
         "Unity.TextMeshPro",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "Unity.LevelPlay"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -16,6 +17,17 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.services.levelplay",
+            "expression": "8.0.0",
+            "define": "BIENDAO_LEVELPLAY"
+        },
+        {
+            "name": "com.google.firebase.analytics",
+            "expression": "12.0.0",
+            "define": "BIENDAO_FIREBASE"
+        }
+    ],
     "noEngineReferences": false
 }

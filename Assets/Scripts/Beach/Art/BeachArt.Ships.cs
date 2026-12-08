@@ -158,9 +158,9 @@ namespace Beach
         /// Hệ số phóng to khi vẽ trong game: thuyền máy 1.5×, tàu cá 2× (sở hữu thuyền to mới "đã").
         /// Mô hình được dò tia lại ở cỡ lớn (không phóng ảnh) nên các hướng chéo vẫn sạch nét.
         /// Icon cửa hàng vẫn vẽ cỡ gốc cho vừa ô.
-        public static float ShipScale(int type) => type >= 2 ? 2f : type == 1 ? 1.5f : 1f;
+        public static float ShipScale(int type) => type == 4 ? 1.5f : type >= 2 ? 2f : type == 1 ? 1.5f : 1f;
 
-        static int BaseCanvas(int type) => type == 3 ? 100 : type == 2 ? 80 : 62;
+        static int BaseCanvas(int type) => type == 3 ? 100 : type == 2 ? 80 : type == 4 ? 74 : 62;
 
 #if UNITY_EDITOR
         /// Cỡ canvas sau khi phóng – luôn CHẴN để tâm sprite trùng mép pixel (lẻ thì các lát lệch nửa pixel → hở).
@@ -182,7 +182,7 @@ namespace Beach
 #endif
 
         /// Vị trí boong đuôi (người đứng câu) so với tâm thuyền, theo loại thuyền (đã nhân hệ số phóng).
-        public static float AftDeck(int type) => (type == 3 ? -15f : type == 2 ? -12f : type == 1 ? -15f : 0f) * ShipScale(type);
+        public static float AftDeck(int type) => (type == 3 ? -15f : type == 2 ? -12f : type == 1 || type == 4 ? -15f : 0f) * ShipScale(type);
         /// Chỗ đứng câu lệch sang mạn bao nhiêu (đã phóng to) – tàu phá băng: boong sau rộng, đứng sát mạn (giữa cẩu và thùng hàng).
         public static float SideDeck(int type) => (type == 3 ? 7f : 0f) * ShipScale(type);
 
@@ -772,12 +772,12 @@ namespace Beach
         // ---------------------------------------------------------------------
         //  Hai mô hình thuyền
         // ---------------------------------------------------------------------
-        static readonly ShipModel[] shipModels = new ShipModel[4];
+        static readonly ShipModel[] shipModels = new ShipModel[5];
 
         static ShipModel Model(int type)
         {
-            type = type >= 3 ? 3 : type == 2 ? 2 : 1;
-            if (shipModels[type] == null) shipModels[type] = type == 3 ? BuildIcebreaker() : type == 2 ? BuildTrawler() : BuildTug();
+            type = type >= 4 ? 4 : type == 3 ? 3 : type == 2 ? 2 : 1;
+            if (shipModels[type] == null) shipModels[type] = type == 4 ? BuildSailboat() : type == 3 ? BuildIcebreaker() : type == 2 ? BuildTrawler() : BuildTug();
             return shipModels[type];
         }
 
@@ -980,6 +980,98 @@ namespace Beach
                 Flag(r, c, new Vector3(-19f, 0f, 7f), f);
                 Radar(r, c, new Vector3(-1.5f, 0f, 15f), f);
             };
+            m.Finish();
+            return m;
+        }
+
+        // ------------------------- THUYỀN BUỒM (thân gỗ, buồm nâu đỏ có nan) -------------------------
+        static ShipModel BuildSailboat()
+        {
+            var m = new ShipModel { type = 4, S = BaseCanvas(4) };
+            var h = m.hull = new Hull { halfL = 20, halfW = 8, bowStart = 7, sternStart = -13, bowPow = 1.7f, roundStern = true, depth = 4, rake = 0.5f, bulwark = 1, sheer = 2 };
+
+            Color32 wood = C(142, 92, 52), strake = C(196, 134, 78), bulwark = C(170, 110, 62), cap = C(222, 170, 104);
+            Color32 stripe = C(176, 58, 42), inner = C(100, 62, 38), innerHi = C(124, 80, 46), white = C(240, 236, 224);
+            Color32 deck = C(204, 150, 88), seam = C(160, 108, 60), deckEdge = C(120, 76, 44);
+            Color32 mastC = C(120, 80, 48), mastHi = C(168, 118, 72);
+            Color32 sailA = C(190, 94, 52), sailB = C(168, 76, 42), batten = C(110, 48, 30), hem = C(132, 58, 34);
+
+            // ---- băng ngồi + thùng đuôi ----
+            m.Add(Box(-15f, -11f, -5.5f, 5.5f, 1, 2, (ref Surf s) =>
+            {
+                if (s.top) return Edge(ref s, -15f, -11f, -5.5f, 5.5f, 0.7f) ? C(150, 104, 60) : C(196, 150, 92);
+                return s.k == 2 ? C(170, 122, 72) : C(140, 96, 56);
+            }));
+            // cọc bích buộc dây ở mũi
+            m.Add(Box(11.2f, 12.8f, -0.8f, 0.8f, 1, 2, (ref Surf s) => s.top ? mastHi : mastC));
+
+            // ---- cột buồm ----
+            const float mx = 1.5f;
+            m.Add(Cyl(mx, 0f, 0.9f, 1, 27, (ref Surf s) => s.top ? mastHi : (s.k > 24 ? mastHi : mastC)));
+
+            // ---- buồm tam giác nan ngang: chân buồm cao 9 để người đứng boong không chạm ----
+            const int kLow = 9, kHigh = 26;
+            const float xTack = -14f, xClew = 10f;
+            m.Add(new Part
+            {
+                k0 = kLow, k1 = kHigh, bx0 = xTack - 1f, bx1 = xClew + 1f, by0 = -1.2f, by1 = 1.2f, noShadow = true,
+                inside = (x, y, k) =>
+                {
+                    float t = (k - kLow) / (float)(kHigh - kLow);
+                    float xl = Mathf.Lerp(xTack, mx, t), xr = Mathf.Lerp(xClew, mx, t);
+                    float belly = 0.7f * Mathf.Sin(Mathf.PI * Mathf.Clamp01(t));        // buồm căng gió: phồng về một phía
+                    return x >= xl && x <= xr && Mathf.Abs(y - belly) <= 0.6f;
+                },
+                paint = (ref Surf s) =>
+                {
+                    float t = (s.k - kLow) / (float)(kHigh - kLow);
+                    float xl = Mathf.Lerp(xTack, mx, t), xr = Mathf.Lerp(xClew, mx, t);
+                    if (s.k == kLow || s.x < xl + 0.9f || s.x > xr - 0.9f) return hem;
+                    if (s.k % 4 == 2) return batten;                                  // nan ngang
+                    return (s.k / 4) % 2 == 0 ? sailA : sailB;
+                }
+            });
+            // trục ngang chân buồm (sào) + dây buộc
+            m.Line(new Vector3(xTack - 0.5f, 0f, kLow), new Vector3(xClew + 0.5f, 0f, kLow), mastC);
+            m.Line(new Vector3(mx, 0f, 27f), new Vector3(15f, 0f, 3f), C(214, 190, 140));       // dây giằng mũi
+            m.Line(new Vector3(mx, 0f, 27f), new Vector3(-17f, 0f, 3f), C(214, 190, 140));      // dây giằng lái
+
+            // ---- thân ----
+            m.Add(HullPart(h, (ref Surf s) =>
+            {
+                var r = s.r;
+                if (s.top)
+                {
+                    if (s.k > 0) return cap;
+                    if (!h.Inner(s.x, s.y, 0, h.wall + 1f)) return deckEdge;
+                    return Planks(ref s, deck, seam, 91);
+                }
+                if (h.In(s.x + s.nx * 1.7f, s.y + s.ny * 1.7f, s.k))        // mặt trong mạn giả
+                    return ((r.Grid(s.x) % 4) + 4) % 4 == 0 ? innerHi : inner;
+                int side = s.y >= 0 ? 1 : -1;
+                if (side * r.ca > 0)
+                {
+                    // mắt thuyền ở mũi (thuyền Việt)
+                    char e = Decal(ref s, EyeDecal, 14.5f, side * h.Half(14.5f), 1);
+                    if (e == 'W') { s.flat = true; return white; }
+                    if (e == 'K') { s.flat = true; return C(20, 20, 28); }
+                }
+                if (s.k == -h.depth) return stripe;                               // dải đỏ chân thân
+                if (s.k > 0) return bulwark;
+                if (s.k == 0) return strake;
+                float n = Noise.Hash(r.Grid(s.x), s.k, 97 + side);
+                if (n > 0.93f) return Lerp(wood, white, 0.2f);
+                if (n < 0.08f) return Mul(wood, 0.82f);
+                return wood;
+            }));
+
+            // ---- đèn: đỉnh cột + hai mạn ----
+            m.funnel = new Vector3(0f, 0f, 2f);
+            m.lampMast = new Vector3(mx, 0f, 28f);
+            m.lampPort = new Vector3(8f, -h.halfW - 0.5f, 3f);
+            m.lampStar = new Vector3(8f, h.halfW + 0.5f, 3f);
+            NavLamps(m);
+            m.animate = (r, c, f) => Flag(r, c, new Vector3(mx, 0f, 27f), f);       // cờ đỏ sao vàng trên đỉnh cột
             m.Finish();
             return m;
         }

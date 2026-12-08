@@ -65,7 +65,9 @@ SpriteAtlas:
     - b89c7da8949f12f4393af3389926444e: 21300000
     - 58854c69688d6174ea4000eae9ccfc62: 21300000
     - d3fdf999a03014e42bbdf132cbef789f: 21300000
+    - e10365e9aaa60dc4ab563d58483ae3d4: 21300000
     - 6d951ce91c4047c41bb9e5feff8471e2: 21300000
+    - 5026982a9124954449b10b4aeb44064f: 21300000
     - d078b67a1287d994f96221db01130980: 21300000
     - 9b75170b1033ba14196d3f9f67dd3d36: 21300000
     - f1d6062b2d139214eb488da4e33eed76: 21300000
@@ -74,6 +76,7 @@ SpriteAtlas:
     - 8db32c8c8d2b92d48b3660a9dc556f57: 21300000
     - 0b8fa00d118f4f44bba739fd2b4f23cb: 21300000
     - 7729261d43fb06b4f980f443e725f9bb: 21300000
+    - 18d97e9de3797f4438563ad86eb04965: 21300000
     - 057aba1eb94544640ae4632d64531238: 21300000
     - a51862ce3132f7e42b910d818454a047: 21300000
     - 9616fcce94bb4764eb6e197c33263f06: 21300000
@@ -94,7 +97,9 @@ SpriteAtlas:
   - {fileID: 21300000, guid: b89c7da8949f12f4393af3389926444e, type: 3}
   - {fileID: 21300000, guid: 58854c69688d6174ea4000eae9ccfc62, type: 3}
   - {fileID: 21300000, guid: d3fdf999a03014e42bbdf132cbef789f, type: 3}
+  - {fileID: 21300000, guid: e10365e9aaa60dc4ab563d58483ae3d4, type: 3}
   - {fileID: 21300000, guid: 6d951ce91c4047c41bb9e5feff8471e2, type: 3}
+  - {fileID: 21300000, guid: 5026982a9124954449b10b4aeb44064f, type: 3}
   - {fileID: 21300000, guid: d078b67a1287d994f96221db01130980, type: 3}
   - {fileID: 21300000, guid: 9b75170b1033ba14196d3f9f67dd3d36, type: 3}
   - {fileID: 21300000, guid: f1d6062b2d139214eb488da4e33eed76, type: 3}
@@ -103,6 +108,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 8db32c8c8d2b92d48b3660a9dc556f57, type: 3}
   - {fileID: 21300000, guid: 0b8fa00d118f4f44bba739fd2b4f23cb, type: 3}
   - {fileID: 21300000, guid: 7729261d43fb06b4f980f443e725f9bb, type: 3}
+  - {fileID: 21300000, guid: 18d97e9de3797f4438563ad86eb04965, type: 3}
   - {fileID: 21300000, guid: 057aba1eb94544640ae4632d64531238, type: 3}
   - {fileID: 21300000, guid: a51862ce3132f7e42b910d818454a047, type: 3}
   - {fileID: 21300000, guid: 9616fcce94bb4764eb6e197c33263f06, type: 3}
@@ -122,7 +128,9 @@ SpriteAtlas:
   - StatLuck
   - Rod_4
   - TabRod_Off
+  - AdPlay
   - Rod_3
+  - Rod_9
   - Rod_7
   - HarpoonBig
   - TabHarpoon_On
@@ -131,6 +139,7 @@ SpriteAtlas:
   - Bag_2
   - Close
   - Bag_3
+  - Rod_8
   - Rod_0
   - Harpoon_2
   - Rod_5

@@ -65,7 +65,7 @@ static class AnimClipConverter
     // =====================================================================  FrameLoop → clip khung sprite
     static void ConvertFrameLoops(UnityEngine.SceneManagement.Scene scene)
     {
-        var loops = UnityEngine.Object.FindObjectsByType<FrameLoop>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        var loops = UnityEngine.Object.FindObjectsByType<FrameLoop>(FindObjectsInactive.Include);
         if (loops.Length == 0) return;
 
         // 1) gom theo bộ sprite
@@ -152,7 +152,7 @@ static class AnimClipConverter
     // =====================================================================  Flicker (đèn lồng / kính phát sáng)
     static void ConvertFlickers(UnityEngine.SceneManagement.Scene scene)
     {
-        foreach (var f in UnityEngine.Object.FindObjectsByType<Flicker>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (var f in UnityEngine.Object.FindObjectsByType<Flicker>(FindObjectsInactive.Include))
         {
             if (f.gameObject.scene != scene) continue;
             var tg = f.target; var lt = f.light2D;
@@ -192,7 +192,7 @@ static class AnimClipConverter
     // =====================================================================  FireFlicker (ánh lửa trại)
     static void ConvertFireFlickers(UnityEngine.SceneManagement.Scene scene)
     {
-        foreach (var ff in UnityEngine.Object.FindObjectsByType<FireFlicker>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (var ff in UnityEngine.Object.FindObjectsByType<FireFlicker>(FindObjectsInactive.Include))
         {
             if (ff.gameObject.scene != scene) continue;
             if (!CanAnimate(ff.gameObject)) continue;
@@ -212,7 +212,7 @@ static class AnimClipConverter
     // =====================================================================  SineFlicker (lửa hải đăng)
     static void ConvertSineFlickers(UnityEngine.SceneManagement.Scene scene)
     {
-        foreach (var sf in UnityEngine.Object.FindObjectsByType<SineFlicker>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (var sf in UnityEngine.Object.FindObjectsByType<SineFlicker>(FindObjectsInactive.Include))
         {
             if (sf.gameObject.scene != scene) continue;
             if (!CanAnimate(sf.gameObject)) continue;
@@ -277,7 +277,7 @@ static class AnimClipConverter
     // =====================================================================  Firefly → Particle System
     static void ConvertFireflies()
     {
-        var flies = UnityEngine.Object.FindObjectsByType<Firefly>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        var flies = UnityEngine.Object.FindObjectsByType<Firefly>(FindObjectsInactive.Include);
         if (flies.Length == 0) return;
         var f0 = flies[0];
         var sr0 = f0.GetComponent<SpriteRenderer>();

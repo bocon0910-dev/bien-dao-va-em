@@ -20,6 +20,7 @@ namespace Beach.UI
             public Image image;
             public RectTransform coin;
             public PixelText price, label, status;
+            public Image adIcon;      // biểu tượng ▶ quảng cáo (chỉ hàng cần quảng cáo dùng)
         }
 
         [Serializable]
@@ -103,7 +104,7 @@ namespace Beach.UI
             Bind(closeButton, () => CloseClicked?.Invoke());
             Bind(outsideButton, () => CloseClicked?.Invoke());
             for (int i = 0; i < tabs.Length; i++) { int k = i; Bind(tabs[i].button, () => TabClicked?.Invoke(k)); }
-            for (int i = 0; i < rods.Length; i++) { int k = i; Bind(rods[i].buy.button, () => RodClicked?.Invoke(Progress.IslandRod0 + k)); }
+            for (int i = 0; i < rods.Length; i++) { int k = i; Bind(rods[i].buy.button, () => { int idx = RodIndex(k); if (idx >= 0) RodClicked?.Invoke(idx); }); }
             for (int i = 0; i < stats.Length; i++) { int k = i; Bind(stats[i].buy.button, () => StatClicked?.Invoke(k)); }
             Bind(bagBuy.button, () => BagClicked?.Invoke());
             Bind(harpoonBuy.button, () => HarpoonClicked?.Invoke());
@@ -181,13 +182,16 @@ namespace Beach.UI
             }
         }
 
+        /// Chỉ số cần của hàng row: 4 hàng đầu = cần bán xu của đảo, hàng cuối = cần mở bằng quảng cáo (-1 nếu đảo không có).
+        static int RodIndex(int row) => row < Progress.RodsPerIsland ? Progress.IslandRod0 + row : Progress.IslandAdRod;
+
         void RefreshRods()
         {
             for (int row = 0; row < rods.Length; row++)
             {
                 var rr = rods[row];
-                int i = Progress.IslandRod0 + row;
-                bool ok = i < Progress.Rods.Length;
+                int i = RodIndex(row);
+                bool ok = i >= 0 && i < Progress.Rods.Length;
                 rr.root.SetActive(ok);
                 if (!ok) continue;
                 var rod = Progress.Rods[i];
@@ -217,6 +221,7 @@ namespace Beach.UI
 
                 if (used) SetStatus(rr.buy, "Đang dùng");
                 else if (owned) SetUse(rr.buy);
+                else if (rod.AdUnlock) SetAd(rr.buy);
                 else SetPrice(rr.buy, rod.Price);
             }
         }
@@ -292,10 +297,25 @@ namespace Beach.UI
         }
 
         // ---- nút ----
+        /// Nút "Xem QC": ▶ + chữ, cùng chỗ với giá / "Dùng". Màu nút = màu "mua được" (xem quảng cáo luôn được).
+        void SetAd(BuyBtn b)
+        {
+            b.button.gameObject.SetActive(true);
+            ShopView.Vis(b.status, false);
+            b.coin.gameObject.SetActive(false); ShopView.Vis(b.price, false);
+            ShopView.Vis(b.label, true);
+            b.label.Set("Xem QC");
+            Move(b.label, 5, 4 - PixelFont.Above);
+            b.image.sprite = btnGreen;
+            ShopView.Tint(b.label, textMain, ShopView.Mul(greenBody, 0.45f));
+            if (b.adIcon != null) b.adIcon.gameObject.SetActive(true);
+        }
+
         void SetPrice(BuyBtn b, int price)
         {
             bool can = Progress.Money >= price;
             Color32 bc = can ? greenBody : greyBody;
+            if (b.adIcon != null) b.adIcon.gameObject.SetActive(false);
             b.button.gameObject.SetActive(true);
             ShopView.Vis(b.status, false);
             ShopView.Vis(b.label, false);
@@ -312,6 +332,9 @@ namespace Beach.UI
 
         void SetUse(BuyBtn b)
         {
+            if (b.adIcon != null) b.adIcon.gameObject.SetActive(false);
+            b.label.Set("Dùng");
+            Move(b.label, 0, 4 - PixelFont.Above);
             b.button.gameObject.SetActive(true);
             ShopView.Vis(b.status, false);
             b.coin.gameObject.SetActive(false); ShopView.Vis(b.price, false);
@@ -322,6 +345,7 @@ namespace Beach.UI
 
         void SetStatus(BuyBtn b, string text)
         {
+            if (b.adIcon != null) b.adIcon.gameObject.SetActive(false);
             b.button.gameObject.SetActive(false);
             ShopView.Vis(b.status, true);
             b.status.Set(text);

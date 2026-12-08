@@ -282,6 +282,7 @@ static class UiShopUpgradeBuilder
         for (int i = 0; i < nBags; i++) { var c = new PixelCanvas(13, 14); InventoryArt.DrawBackpack(c, 0, 0, i); bagIcons[i] = Px(c, UpDir + "/Bag_" + i + ".png"); }
         var weightIcon = Px(StatIconArt(0), UpDir + "/StatWeight.png");
         var luckIcon = Px(StatIconArt(1), UpDir + "/StatLuck.png");
+        var adSprite = Px(AdIconArt(), UpDir + "/AdPlay.png");
         var harpIcons = new Sprite[3];
         for (int i = 0; i < 3; i++) { var c = new PixelCanvas(9, 9); UpgradeArt.HarpoonIcon(c, 0, 0, i); harpIcons[i] = Px(c, UpDir + "/Harpoon_" + i + ".png"); }
         var bigHarp = new PixelCanvas(46, 24); UpgradeArt.DrawHarpoonBig(bigHarp, 2, 4, 40);
@@ -294,6 +295,7 @@ static class UiShopUpgradeBuilder
         var view = panel.gameObject.AddComponent<UpgradeView>();
         view.panel = panel;
         view.rodIcons = rodIcons; view.bagIcons = bagIcons;
+        adIconSprite = adSprite;
 
         view.headerRod = Img(body, "HeaderRod", 2, 0, 18, 18, White, rodIcons[0]);
         Header(body, "Chú Ba", coin, close, out view.title, out view.moneyText, out view.moneyCoin, out view.closeButton);
@@ -332,7 +334,7 @@ static class UiShopUpgradeBuilder
         // ---- thẻ Cần câu ----
         var rodsG = Group(body, "RodsTab", 0, 0, W, H);
         view.rodsGroup = rodsG.gameObject;
-        view.rods = new UpgradeView.RodRow[Beach.Progress.RodsPerIsland];
+        view.rods = new UpgradeView.RodRow[Beach.Progress.RodsPerIsland + 1];     // +1 = hàng cần mở bằng quảng cáo
         for (int row = 0; row < view.rods.Length; row++)
         {
             var rr = new UpgradeView.RodRow();
@@ -342,6 +344,7 @@ static class UiShopUpgradeBuilder
             rr.frame = Img(root, "Frame", 0, 0, r.width, r.height, C(52, 64, 108));
             rr.fill = Img(root, "Fill", 1, 1, r.width - 2, r.height - 2, C(28, 34, 62));
             rr.icon = Img(root, "RodIcon", 3, 13, 18, 18, White, rodIcons[Mathf.Min(row, nRods - 1)]);
+            root.name = row < Beach.Progress.RodsPerIsland ? "Rod" + row : "RodAd";
             rr.name = UiSceneBuilder.ShadowText(root, "Name", "Cần Gỗ", 24, 2, 96, TextAlignmentOptions.TopLeft, TextMain, Shadow);
             rr.powerIcon = Img(root, "PowerIcon", 24, 14, 9, 10, White, weightIcon);
             rr.power = UiSceneBuilder.ShadowText(root, "Power", "12", 35, 11, 30, TextAlignmentOptions.TopLeft, C(244, 110, 80), Shadow);
@@ -438,11 +441,23 @@ static class UiShopUpgradeBuilder
         b.button = UiSceneBuilder.MakeButton(parent, n, r, green, "Dùng", TextMain, out b.image, out b.label);
         b.coin = Img(b.button.transform, "Coin", 0, 4, 8, 8, White, coinSprite).rectTransform;
         b.price = UiSceneBuilder.ShadowText(b.button.transform, "Price", "500", 10, 5 - PixelFont.Above, 40, TextAlignmentOptions.TopLeft, TextMain, UiSceneBuilder.Mul(green, 0.45f));
+        b.adIcon = Img(b.button.transform, "AdIcon", 3, 4, 8, 8, White, adIconSprite);
+        b.adIcon.gameObject.SetActive(false);
         b.status = UiSceneBuilder.ShadowText(parent, n + "Status", "Tối đa", r.x, statusTop, r.width, TextAlignmentOptions.TopRight, C(120, 236, 140), Shadow);
         return b;
     }
 
-    static Sprite coinSprite;
+    static Sprite coinSprite, adIconSprite;
+
+    /// Biểu tượng ▶ (xem quảng cáo) 8×8 – cạnh chữ "Xem QC" trên nút của hàng cần quảng cáo.
+    static PixelCanvas AdIconArt()
+    {
+        var c = new PixelCanvas(8, 8);
+        Color32 w = TextMain;
+        int[] hs = { 8, 7, 5, 4, 2, 1 };       // tam giác ▶ thu dần về phải
+        for (int x = 0; x < hs.Length; x++) c.Rect(1 + x, (8 - hs[x]) / 2, 1, hs[x], w);
+        return c;
+    }
 
     static PixelCanvas StatIconArt(int stat)
     {

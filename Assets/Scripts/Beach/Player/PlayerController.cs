@@ -39,7 +39,8 @@ namespace Beach
         float moveSpeedNow;              // px/giây thực đi được khung này (cho tốc độ hoạt ảnh)
         Vector2 lastDir = Vector2.down;
         bool selfMoving;                 // tự đi (phím / chạm) – chỉ lúc này mới in dấu chân + tiếng bước
-
+                [SerializeField, Tooltip("Đi liên tục bao nhiêu giây thì thở một lần.")] float breathInterval = 3f;
+        float breathT;                   // đã đi liên tục bao lâu kể từ lần thở trước
         // dấu chân
         SpriteRenderer[] prints;
         float[] printAge;
@@ -234,6 +235,13 @@ namespace Beach
             else if (!scriptWalk) moveSpeedNow = 0f;
 
             selfMoving = moving;
+                        // thở: đi liên tục đủ breathInterval giây thì phát 1 lần, dừng lại thì đếm lại từ đầu
+            if (selfMoving)
+            {
+                breathT += dt;
+                if (breathT >= breathInterval) { breathT = 0f; GameAudio.Play(Sfx.Breath); }
+            }
+            else breathT = 0f;
             Apply(moving || scriptWalk);
             scriptWalk = false;
             UpdatePrints(dt);

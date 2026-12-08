@@ -39,6 +39,9 @@ namespace Beach.Data
         [Tooltip("Sức cần – so với sức con cá.")] public float power;
         [Tooltip("May mắn 0..10: tăng tỉ lệ cá hiếm và cá to.")] public int luck;
         [Tooltip("Vùng biển phù hợp (chữ hiển thị).")] public string zone;
+        [Header("Cần mở bằng quảng cáo")]
+        [Tooltip("Bật = cần này KHÔNG bán bằng xu: xem 1 quảng cáo là nhận (hàng thứ 5 trong tiệm). Cần loại này phải nằm CUỐI danh sách (chỉ số ≥ 8), không tính vào 4 cần/đảo.")] public bool adUnlock;
+        [Tooltip("Tiệm của đảo nào bán cần quảng cáo này (chỉ dùng khi Ad Unlock bật).")] public IslandId adIsland;
         [Header("Màu cần (vẽ cần lúc câu + icon)")]
         [Tooltip("Cán cầm.")] public Color32 grip = new Color32(70, 48, 32, 255);
         [Tooltip("Thân cần.")] public Color32 rod = new Color32(132, 92, 58, 255);
@@ -70,6 +73,8 @@ namespace Beach.Data
         [Tooltip("Nửa chiều dài thân (va chạm).")] public float halfLength;
         [Tooltip("Nửa chiều rộng thân (va chạm).")] public float halfWidth;
         [Tooltip("Thuyền máy: không có mái chèo, người lái đứng trong ca-bin.")] public bool motor;
+        [Tooltip("Thuyền buồm: vẽ như tàu (người đứng boong) nhưng chạy bằng buồm – không tiếng máy, không khói, không tiếng chèo.")] public bool sail;
+        [Tooltip("Mở khoá bằng xem 1 quảng cáo có thưởng (giá 0): hàng thuyền hiện nút 'Xem QC' thay cho giá.")] public bool adUnlock;
     }
 
 }

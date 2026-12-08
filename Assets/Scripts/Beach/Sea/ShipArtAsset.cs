@@ -16,7 +16,7 @@ namespace Beach
             [Tooltip("Bọt rẽ nước: 4 sprite (chậm A/B, nhanh A/B).")] public Sprite[] wave;
         }
 
-        [Tooltip("Loại thuyền: 1 thuyền máy · 2 tàu cá lớn · 3 tàu phá băng.")]
+        [Tooltip("Loại thuyền: 1 thuyền máy · 2 tàu cá lớn · 3 tàu phá băng · 4 thuyền buồm.")]
         public int type;
         public Dir[] dirs = new Dir[8];
 
@@ -41,7 +41,7 @@ namespace Beach
 
         static ShipArtAsset[] EditorShips()
         {
-            var r = new ShipArtAsset[4];
+            var r = new ShipArtAsset[5];
             for (int t = 1; t < r.Length; t++) { var f = AssetLink.EditorFile<ShipArtAsset>("Assets/Data/Boats/Ship" + t + ".asset"); r[t] = f != null ? f() : null; }
             return r;
         }

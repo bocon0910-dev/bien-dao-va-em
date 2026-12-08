@@ -12,9 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d7b1d2247c40b24ab09c608dca884e6, type: 3}
   m_Name: AudioLibrary
   m_EditorClassIdentifier: BienDao::Beach.AudioLibrary
+  mixer: {fileID: 24100000, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
+  uiGroup: {fileID: -674267229386403414, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
+  sfxGroup: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
+  normalSnapshot: {fileID: 24500006, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
+  indoorSnapshot: {fileID: 4861980471444583417, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
+  snapshotFade: 0.6
   tracks:
   - {fileID: 8300000, guid: 08a454759dc326c4dab801eeee226c04, type: 3}
   - {fileID: 8300000, guid: 96fccf08fb1d12b41b06fa45d4075a82, type: 3}
+  - {fileID: 8300000, guid: 2c50a0e6be89afe4394fd32c3ff0ce3a, type: 3}
   musicVolume: 0.5
   duckVolume: 0.5
   trackCrossfade: 3
@@ -28,6 +35,7 @@ MonoBehaviour:
   effects:
   - name: Cast
     id: 0
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: f98107152c84b0645be0c2c79a1939e4, type: 3}
       volume: 0.385
@@ -36,6 +44,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: Plop
     id: 1
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: 5d902d78ca67f434d8c5680cc09fe82a, type: 3}
       volume: 0.507
@@ -44,6 +53,7 @@ MonoBehaviour:
     pitchVariation: 0.05
   - name: Nibble
     id: 2
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: 5d902d78ca67f434d8c5680cc09fe82a, type: 3}
       volume: 0.507
@@ -52,6 +62,7 @@ MonoBehaviour:
     pitchVariation: 0.05
   - name: Bite
     id: 3
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: c92694eb43105824985fb53bda835e14, type: 3}
       volume: 0.75
@@ -60,6 +71,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: Reel
     id: 4
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: 93e67ea93e8bc9e45bc47e6f3f92dfea, type: 3}
       volume: 0.841
@@ -72,6 +84,7 @@ MonoBehaviour:
     pitchVariation: 0.06
   - name: Jerk
     id: 5
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: eecb49d84d25caf4197516e13121fc01, type: 3}
       volume: 0.465
@@ -82,6 +95,7 @@ MonoBehaviour:
     pitchVariation: 0.05
   - name: SplashSmall
     id: 6
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: d13ce129472a6214bb82ef6af503078c, type: 3}
       volume: 0.531
@@ -90,6 +104,7 @@ MonoBehaviour:
     pitchVariation: 0.08
   - name: SplashBig
     id: 7
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: 2bd97c903a2e9aa4cb27e1caf41c1b88, type: 3}
       volume: 0.537
@@ -98,6 +113,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: Catch
     id: 8
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: 36713c3e0af33764c80a56e8c9d64e0b, type: 3}
       volume: 0.525
@@ -106,6 +122,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: CatchRare
     id: 9
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: ba49321ac8d2a26438c171e6a6e90348, type: 3}
       volume: 0.661
@@ -114,6 +131,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: Escape
     id: 10
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: f8e30b0db9cea854e8c5510f464e8fbe, type: 3}
       volume: 0.55
@@ -122,6 +140,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: UiClick
     id: 11
+    bus: 1
     clips:
     - clip: {fileID: 8300000, guid: d6da47dc155adaa4a8d4fe4a0d8099c7, type: 3}
       volume: 0.447
@@ -130,6 +149,7 @@ MonoBehaviour:
     pitchVariation: 0.03
   - name: UiOpen
     id: 12
+    bus: 1
     clips:
     - clip: {fileID: 8300000, guid: c7ff8983e8a014e4cb9e78f31a6f23a9, type: 3}
       volume: 0.272
@@ -138,6 +158,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: UiClose
     id: 13
+    bus: 1
     clips:
     - clip: {fileID: 8300000, guid: 1cc3589a3184b9e4b80edbe4408451db, type: 3}
       volume: 0.234
@@ -146,6 +167,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: Coin
     id: 14
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: fee1928f857815c459a167dad343ef6a, type: 3}
       volume: 0.347
@@ -154,6 +176,7 @@ MonoBehaviour:
     pitchVariation: 0.04
   - name: Purchase
     id: 15
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: 71bb4b0128774444d8817cd1c4a364b9, type: 3}
       volume: 0.495
@@ -162,6 +185,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: Quest
     id: 16
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: 1fb7487bdc9544a4caf1ca95e8d9cc17, type: 3}
       volume: 0.479
@@ -170,6 +194,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: Oar
     id: 17
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: dd8d5101fa69e2948b314fef795aa305, type: 3}
       volume: 0.193
@@ -180,6 +205,7 @@ MonoBehaviour:
     pitchVariation: 0.06
   - name: HarpoonThrow
     id: 18
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: baa529c24889c2846b9a76704357ef1d, type: 3}
       volume: 0.442
@@ -188,6 +214,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: HarpoonHit
     id: 19
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: f75ba8feb931af643ab77d341a4c21ea, type: 3}
       volume: 0.668
@@ -196,6 +223,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: BoatHit
     id: 20
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: 693378e09528bbe408aabc2da9cd77c1, type: 3}
       volume: 0.741
@@ -204,6 +232,7 @@ MonoBehaviour:
     pitchVariation: 0
   - name: StepSand
     id: 21
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: 1bd7c439259f546438eb18d1eb115c26, type: 3}
       volume: 0.275
@@ -218,6 +247,7 @@ MonoBehaviour:
     pitchVariation: 0.08
   - name: StepWood
     id: 22
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: 76ffc942237f04e45a34490894ea6db9, type: 3}
       volume: 0.234
@@ -232,6 +262,7 @@ MonoBehaviour:
     pitchVariation: 0.06
   - name: StepSnow
     id: 23
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: b41cc6d28cd56f243ac3ef151e6152ef, type: 3}
       volume: 0.2
@@ -246,6 +277,7 @@ MonoBehaviour:
     pitchVariation: 0.08
   - name: Gull
     id: 24
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: bb5c77bc7a442944f9acf14fd1aacc65, type: 3}
       volume: 0.219
@@ -258,12 +290,24 @@ MonoBehaviour:
     pitchVariation: 0.05
   - name: ChestOpen
     id: 25
+    bus: 0
     clips:
     - clip: {fileID: 8300000, guid: 2e07cbda992eff348b827d6f5ad92049, type: 3}
       volume: 0.771
     volume: 1
     pitch: 1
     pitchVariation: 0
+  - name: Breath
+    id: 26
+    bus: 0
+    clips:
+    - clip: {fileID: 8300000, guid: 80cea381328cc5b408cbdeb43e92a04c, type: 3}
+      volume: 0.35
+    - clip: {fileID: 8300000, guid: cc025eae9e329d2448db1565cc0deb0e, type: 3}
+      volume: 0.35
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.06
   shore:
     clip: {fileID: 8300000, guid: 60545d6cee619e14281bdb1c780256c9, type: 3}
     volume: 0.631
@@ -283,7 +327,6 @@ MonoBehaviour:
   ambienceFade: 2
   shoreOnIce: 0.45
   seaOnIce: 0.6
-  indoorOutside: 0.25
   motorIdle: 0.45
   motorPitch: {x: 0.8, y: 1.25}
   motorFade: 0.4

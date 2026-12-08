@@ -102,3 +102,10 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 4fd9ca2a7e4b656469beda65210e0ee0, type: 3}
     - {fileID: 21300000, guid: f98fd5ae6b36c22468cc45880fd15dd6, type: 3}
     - {fileID: 21300000, guid: 37951a7ed3efede478248410cc22fe41, type: 3}
+  - stages:
+    - {fileID: 21300000, guid: ab0f032dc04f2de44ab895d3e4769fc9, type: 3}
+    - {fileID: 21300000, guid: f6d4773a795162845b9f1d982c16bb9a, type: 3}
+    - {fileID: 21300000, guid: ea129441e4c84e5458b0f255d63c71dc, type: 3}
+    - {fileID: 21300000, guid: 4fd9ca2a7e4b656469beda65210e0ee0, type: 3}
+    - {fileID: 21300000, guid: f98fd5ae6b36c22468cc45880fd15dd6, type: 3}
+    - {fileID: 21300000, guid: 37951a7ed3efede478248410cc22fe41, type: 3}

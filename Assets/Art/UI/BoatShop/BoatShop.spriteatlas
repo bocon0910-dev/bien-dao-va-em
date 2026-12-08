@@ -52,7 +52,9 @@ SpriteAtlas:
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
     - 93bc73508c5400c41ba043055a7d61f3: 21300000
+    - 4e8464d08fb55b144adb08503057781c: 21300000
     - 2f07e338164a8944f914ff83f0f451af: 21300000
+    - 6a4475ea5170dda4daae6e6b13247895: 21300000
     - 21fa5e4b43d78804695ed1ca52bfea2d: 21300000
     - b0d5f72d6d6c0154e9efef46bf631760: 21300000
     - 24e3492e60d66684ab2aafd9741d9186: 21300000
@@ -62,7 +64,9 @@ SpriteAtlas:
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: 93bc73508c5400c41ba043055a7d61f3, type: 3}
+  - {fileID: 21300000, guid: 4e8464d08fb55b144adb08503057781c, type: 3}
   - {fileID: 21300000, guid: 2f07e338164a8944f914ff83f0f451af, type: 3}
+  - {fileID: 21300000, guid: 6a4475ea5170dda4daae6e6b13247895, type: 3}
   - {fileID: 21300000, guid: 21fa5e4b43d78804695ed1ca52bfea2d, type: 3}
   - {fileID: 21300000, guid: b0d5f72d6d6c0154e9efef46bf631760, type: 3}
   - {fileID: 21300000, guid: 24e3492e60d66684ab2aafd9741d9186, type: 3}
@@ -71,7 +75,9 @@ SpriteAtlas:
   - {fileID: 21300000, guid: cda054efe20ea1b4d8e6b28044332d27, type: 3}
   m_PackedSpriteNamesToIndex:
   - BoatIcon_1
+  - BoatIcon_4
   - BoatBox
+  - BoatAdIcon
   - BoatIcon_3
   - BoatIcon_2
   - BoatMark

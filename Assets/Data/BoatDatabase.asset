@@ -61,3 +61,17 @@ MonoBehaviour:
     halfLength: 64
     halfWidth: 24
     motor: 1
+  - name: "Thuyền buồm"
+    price: 0
+    speed: 46
+    fastSpeed: 68
+    accel: 72
+    maxHP: 260
+    bonus: 0.06
+    maxZone: 2
+    iceZone: 1
+    halfLength: 30
+    halfWidth: 12
+    motor: 1
+    sail: 1
+    adUnlock: 1

@@ -35,10 +35,10 @@ static class AssetLinkWiring
         var empty = new List<string>();
 
         // ---------- 1. file dữ liệu còn thiếu ----------
-        Create<FishDatabase>(R + "Data/FishDatabase.asset", filled);
-        Create<RodDatabase>(R + "Data/RodDatabase.asset", filled);
-        Create<BoatDatabase>(R + "Data/BoatDatabase.asset", filled);
-        Create<FightTuning>(R + "Data/FightTuning.asset", filled);
+        Create<FishDatabase>(R + "FishDatabase.asset", filled);
+        Create<RodDatabase>(R + "RodDatabase.asset", filled);
+        Create<BoatDatabase>(R + "BoatDatabase.asset", filled);
+        Create<FightTuning>(R + "FightTuning.asset", filled);
         Create<EconomyData>(R + "EconomyData.asset", filled);
         Create<PredatorDatabase>(R + "PredatorDatabase.asset", filled);
         Create<AchievementDatabase>(R + "AchievementDatabase.asset", filled);
@@ -49,14 +49,14 @@ static class AssetLinkWiring
         {
             bool c = false;
             c |= Fill<FishingController>(root, "Systems/Fishing", filled, empty,
-                ("fishDatabase", R + "Data/FishDatabase.asset"), ("rodDatabase", R + "Data/RodDatabase.asset"),
-                ("fightTuning", R + "Data/FightTuning.asset"),
+                ("fishDatabase", R + "FishDatabase.asset"), ("rodDatabase", R + "RodDatabase.asset"),
+                ("fightTuning", R + "FightTuning.asset"),
                 ("fishingArt", R + "Fishing/FishingArt.asset"),
                 ("fightArcMaterial", "Assets/Art/FightArc/FightArc.mat"), ("fightArcFrame", "Assets/Art/FightArc/FightArcFrame.png"));
             c |= Fill<Boat>(root, "Systems/Boat", filled, empty,
-                ("boatDatabase", R + "Data/BoatDatabase.asset"), ("boatArt", R + "Boats/BoatArt.asset"),
+                ("boatDatabase", R + "BoatDatabase.asset"), ("boatArt", R + "Boats/BoatArt.asset"),
                 ("zonesBeach", SeaZoneSet.BeachFile), ("zonesIce", SeaZoneSet.IceFile));
-            c |= FillArray<Boat>(root, "Systems/Boat", "shipArt", 4, i => i == 0 ? null : R + "Boats/Ship" + i + ".asset", filled, empty);
+            c |= FillArray<Boat>(root, "Systems/Boat", "shipArt", 5, i => i == 0 ? null : R + "Boats/Ship" + i + ".asset", filled, empty, true);
             c |= FillArray<Sharks>(root, "Systems/Sharks", "predatorArt", 8, i => i <= 5 ? R + "Predators/Kind" + i + ".asset" : null, filled, empty);
             c |= Fill<Sharks>(root, "Systems/Sharks", filled, empty, ("predatorCommon", R + "Predators/Common.asset"));
             c |= Fill<QuestUI>(root, "Systems/Quests", filled, empty, ("questDatabase", "Assets/Data/QuestDatabase.asset"));
@@ -211,7 +211,7 @@ static class AssetLinkWiring
     }
 
     static bool FillArray<T>(GameObject root, string where, string field, int size, System.Func<int, string> fileOf,
-                             List<string> filled, List<string> empty) where T : Component
+                             List<string> filled, List<string> empty, bool overwrite = false) where T : Component
     {
         var comp = root.GetComponentInChildren<T>(true);
         if (comp == null) return false;
@@ -225,8 +225,9 @@ static class AssetLinkWiring
             string file = fileOf(i);
             if (file == null) continue;
             var e = p.GetArrayElementAtIndex(i);
-            if (e.objectReferenceValue != null) continue;
             var a = AssetDatabase.LoadAssetAtPath<Object>(file);
+            // overwrite: ô gán nhầm file khác (vd. Unity nhân đôi phần tử cuối khi nới mảng → Ship Art [4] trỏ Ship3 = tàu phá băng) thì sửa lại cho đúng
+            if (e.objectReferenceValue != null && (!overwrite || e.objectReferenceValue == a)) continue;
             if (a == null) { empty.Add(where + " → " + Label(field) + " [" + i + "] (thiếu file " + file + ")"); continue; }
             e.objectReferenceValue = a; changed = true;
             filled.Add(where + " → " + Label(field) + " [" + i + "] = " + file);

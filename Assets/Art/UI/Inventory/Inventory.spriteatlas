@@ -52,6 +52,7 @@ SpriteAtlas:
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
     - cff12250065b55e468be218f4786af7d: 21300000
+    - 8312e5605e175cb42979480fa9a70a19: 21300000
     - 527db6c0ffcf85e41903bd2d37b9c9ee: 21300000
     - 8551b9c09a68c6944bc67d780df7a9d8: 21300000
     - dcee3911945888143be2f05e0df5bc61: 21300000
@@ -103,6 +104,7 @@ SpriteAtlas:
     - d763bfa7ee5ce5d458a155768eeda86c: 21300000
     - 6ede02b7aba14bb42b0c1c630623166a: 21300000
     - f7bb1c08773e1d74c95c43de04971220: 21300000
+    - de0792c84de58074897e4ebacfb41cc4: 21300000
     - fd4452e814a3be341b29f9ef785bb10d: 21300000
     - 33457e19028015a42b23f353be0c95f2: 21300000
     - acca4f3902969ce4d9fe1e13bc21ccd6: 21300000
@@ -153,6 +155,7 @@ SpriteAtlas:
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: cff12250065b55e468be218f4786af7d, type: 3}
+  - {fileID: 21300000, guid: 8312e5605e175cb42979480fa9a70a19, type: 3}
   - {fileID: 21300000, guid: 527db6c0ffcf85e41903bd2d37b9c9ee, type: 3}
   - {fileID: 21300000, guid: 8551b9c09a68c6944bc67d780df7a9d8, type: 3}
   - {fileID: 21300000, guid: dcee3911945888143be2f05e0df5bc61, type: 3}
@@ -204,6 +207,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: d763bfa7ee5ce5d458a155768eeda86c, type: 3}
   - {fileID: 21300000, guid: 6ede02b7aba14bb42b0c1c630623166a, type: 3}
   - {fileID: 21300000, guid: f7bb1c08773e1d74c95c43de04971220, type: 3}
+  - {fileID: 21300000, guid: de0792c84de58074897e4ebacfb41cc4, type: 3}
   - {fileID: 21300000, guid: fd4452e814a3be341b29f9ef785bb10d, type: 3}
   - {fileID: 21300000, guid: 33457e19028015a42b23f353be0c95f2, type: 3}
   - {fileID: 21300000, guid: acca4f3902969ce4d9fe1e13bc21ccd6, type: 3}
@@ -253,6 +257,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 7597e8df9ea7dc44c883e22c7d13d918, type: 3}
   m_PackedSpriteNamesToIndex:
   - Slot_0
+  - Rod_8
   - Rod_4
   - TabIcon_0_on
   - Bag_1
@@ -304,6 +309,7 @@ SpriteAtlas:
   - Fish_22
   - Fish_12
   - Fish_24
+  - Rod_9
   - Fish_51
   - Fish_9
   - Rod_5

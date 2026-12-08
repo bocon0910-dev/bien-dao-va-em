@@ -15,7 +15,12 @@ namespace Beach
     public class AquariumSite : MonoBehaviour
     {
         /// Giữa mép dưới khu đất / toà nhà (cửa vào ở ngay trên điểm này).
-        public static Vector2 Base => Islands.IsIce ? new Vector2(-160, 474) : new Vector2(-150, 372);
+        /// Lấy từ VỊ TRÍ object toà nhà trong scene (World/Aquarium → Aquarium) – kéo object trong Scene là dời thủy cung.
+        /// Số cứng chỉ dùng cho công cụ Editor dựng lần đầu (trước khi scene có object).
+        public static Vector2 Base => basePos ?? (Islands.IsIce ? new Vector2(-160, 474) : new Vector2(-150, 372));
+        static Vector2? basePos;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetBase() => basePos = null;
+        void OnDestroy() { basePos = null; }
         /// Chỗ nhân vật đứng trước cửa / trước khu đất.
         public static Vector2 StandPoint => Base + new Vector2(0, 9);
         /// Đứng trong vùng này là "ở gần" (bấm E / chạm để vào).
@@ -56,6 +61,7 @@ namespace Beach
             player = p;
             cam = camera;
             Near = false;
+            if (buildSr != null) basePos = BeachLayout.ToMap(buildSr.transform.position);   // vị trí do scene quyết định
             Vector3 at = BeachLayout.ToWorld(Base);
             int order = BeachLayout.Order(Base.y);
 

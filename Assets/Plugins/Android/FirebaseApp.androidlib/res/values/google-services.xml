@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id">
+  <string name="gcm_defaultSenderId" translatable="false">174524369800</string>
+  <string name="google_storage_bucket" translatable="false">biendao-d8958.firebasestorage.app</string>
+  <string name="project_id" translatable="false">biendao-d8958</string>
+  <string name="google_api_key" translatable="false">AIzaSyBmfifLtmmug8rT4XjSckHQ5_ZHd54yx-Y</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBmfifLtmmug8rT4XjSckHQ5_ZHd54yx-Y</string>
+  <string name="google_app_id" translatable="false">1:174524369800:android:c2b5a5b3a7c8cbcc09c83d</string>
+</resources>

@@ -247,6 +247,8 @@ Transform:
   - {fileID: 5477444560789887090}
   - {fileID: 938389943282693845}
   - {fileID: 8515681377317921180}
+  - {fileID: 2559131623226671830}
+  - {fileID: 8332597148889252760}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1151305111534845059
@@ -718,6 +720,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 91ea21fcf6c8e1c4e9ec07f2d3b5d788, type: 2}
   - {fileID: 11400000, guid: 2945dc64c620f86428f2df6a19188edf, type: 2}
   - {fileID: 11400000, guid: a5ac8c02dea6ada4d96ad2d3f418542a, type: 2}
+  - {fileID: 11400000, guid: c7d317411ef0dd6448f084172fce7bec, type: 2}
   zonesBeach: {fileID: 11400000, guid: 55f7c5279defae7449766c087eb6c1f6, type: 2}
   zonesIce: {fileID: 11400000, guid: fcd119990ae2745448197d7c1ac46ba0, type: 2}
   Drag: 1.1
@@ -866,6 +869,68 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2467e051fcbced941a20f31247a2f57b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Beach.UI.BoatShopUI
+--- !u!1 &5029427000751269053
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2559131623226671830}
+  - component: {fileID: 2478548429388604951}
+  m_Layer: 0
+  m_Name: RewardedAds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2559131623226671830
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5029427000751269053}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3887764724244123220}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2478548429388604951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5029427000751269053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ef641ffee7c0c746869f2fa273ff35b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BienDao::Beach.RewardedAds
+  appKeyAndroid: 2a54415dd
+  appKeyIOS: 
+  rewardedAdUnitAndroid: i5ppkeb1yez86xm8
+  rewardedAdUnitIOS: 
+  debugLogs: 1
+  loadTimeout: 8
+  rewardGrace: 1
+  retryDelays:
+  - 2
+  - 4
+  - 8
+  - 16
+  - 32
+  - 60
+  pauseAudio: 1
+  pauseTime: 1
+  simulateWhenUnavailable: 1
+  simulateSeconds: 1.5
 --- !u!1 &6015044853348498489
 GameObject:
   m_ObjectHideFlags: 0
@@ -1129,6 +1194,53 @@ MonoBehaviour:
   carcassPrefab: {fileID: 5729224514472510781, guid: 79d3a8f08422c0949a979cf11b34b984, type: 3}
   ropePrefab: {fileID: 2592927234562995198, guid: 40bed377c9344c443a7e5e7c44f4a7d6, type: 3}
   prewarm: 2
+--- !u!1 &8977788202740368770
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8332597148889252760}
+  - component: {fileID: 4304147943952744800}
+  m_Layer: 0
+  m_Name: GameAnalytics
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8332597148889252760
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8977788202740368770}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3887764724244123220}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4304147943952744800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8977788202740368770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc42f5b81f1c948488f10a9c6aa4c7f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BienDao::Beach.GameAnalytics
+  collectionEnabled: 1
+  logToConsole: 1
+  maxQueued: 50
 --- !u!1 &9011591668852447649
 GameObject:
   m_ObjectHideFlags: 0

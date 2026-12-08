@@ -13,7 +13,7 @@ namespace Beach
         UiClick, UiOpen, UiClose, Coin, Purchase, Quest,
         Oar, HarpoonThrow, HarpoonHit, BoatHit,
         StepSand, StepWood, StepSnow, Gull,
-        ChestOpen,
+        ChestOpen, Breath,
     }
 
     /// <summary>
@@ -141,6 +141,39 @@ namespace Beach
             StartTrack(Track, 0f);
         }
 
+        // =====================================================================
+        //  BÀN TRỘN: thanh âm lượng (mức 0..4) → dB trên các tham số đã Expose của GameMixer
+        // =====================================================================
+        const string ParamMusic = "MusicVol", ParamSfx = "SfxVol", ParamAmb = "AmbVol", ParamUi = "UiVol";
+
+        /// Tai người nghe theo thang log: hệ số âm lượng g → dB = 20·log10(g). g = 0 → -80 dB (tắt hẳn).
+        public static float ToDb(float g) => g <= 0.0001f ? -80f : 20f * Mathf.Log10(g);
+
+        // Unity bỏ qua SetFloat gọi trong Awake (bàn trộn chưa sẵn sàng) → đặt lại ở Start.
+        void Start() => ApplyMixer();
+
+        void ApplyMixer()
+        {
+            if (lib == null) return;
+            if (lib.mixer == null) { AssetLink.Missing("AudioLibrary → Mixer (Assets/Data/Audio/GameMixer.mixer) – thanh âm lượng trong Cài đặt không có tác dụng"); return; }
+            float music = ToDb(LevelGain(MusicLevel)), sfx = ToDb(LevelGain(SfxLevel));
+            lib.mixer.SetFloat(ParamMusic, music);
+            lib.mixer.SetFloat(ParamSfx, sfx);        // thanh "Âm thanh" điều khiển cả hiệu ứng, tiếng nền và tiếng giao diện
+            lib.mixer.SetFloat(ParamAmb, sfx);
+            lib.mixer.SetFloat(ParamUi, sfx);
+        }
+
+        int snapState = -1;                                         // -1 chưa đặt · 0 ngoài trời · 1 trong nhà
+        void UpdateSnapshot(bool inside)
+        {
+            int want = inside ? 1 : 0;
+            if (want == snapState) return;
+            snapState = want;
+            var snap = inside ? lib.indoorSnapshot : lib.normalSnapshot;
+            if (snap == null) { AssetLink.Missing("AudioLibrary → " + (inside ? "Indoor" : "Normal") + " Snapshot (GameMixer) – không đổi âm khi vào / ra thủy cung"); return; }
+            snap.TransitionTo(lib.snapshotFade);
+        }
+
         LoopVoice Loop(AudioLibrary.LoopSound s, int index)
         {
             var v = new LoopVoice { A = loopSources[index * 2], B = loopSources[index * 2 + 1], Clip = s != null ? s.clip : null, Xf = s != null ? s.crossfade : 1f };
@@ -151,7 +184,6 @@ namespace Beach
         // =====================================================================
         //  API
         // =====================================================================
-        static float SfxMaster => inst != null ? inst.LevelGain(SfxLevel) : 1f;
 
         /// Phát một hiệu ứng (vol: hệ số thêm, pan: -1 trái … 1 phải).
         public static void Play(Sfx s, float vol = 1f, float pan = 0f, float pitch = 1f)
@@ -169,7 +201,9 @@ namespace Beach
             if (s == Sfx.ChestOpen) inst.questFrame = Time.frameCount;   // rương đã có tiếng xu riêng: bỏ tiếng "coin" tự động
             src.pitch = pitch * e.pitch * (1f + Random.Range(-e.pitchVariation, e.pitchVariation));
             src.panStereo = Mathf.Clamp(pan, -1f, 1f);
-            src.PlayOneShot(c.clip, Mathf.Min(1f, c.volume * e.volume * vol * SfxMaster));
+            var group = e.bus == AudioLibrary.Bus.UI ? inst.lib.uiGroup : inst.lib.sfxGroup;
+            if (group != null) src.outputAudioMixerGroup = group;          // nguồn xoay vòng dùng chung → đặt nhánh theo từng tiếng
+            src.PlayOneShot(c.clip, Mathf.Min(1f, c.volume * e.volume * vol));
         }
 
         /// Bước chân theo mặt đất.
@@ -183,6 +217,7 @@ namespace Beach
             MusicLevel = Mathf.Clamp(l, 0, Levels - 1);
             if (MusicLevel > 0) musicBeforeMute = MusicLevel;
             SaveStore.SetInt(KeyMusic, MusicLevel); SaveStore.Flush();
+            if (inst != null) inst.ApplyMixer();
         }
 
         public static void SetSfxLevel(int l)
@@ -190,6 +225,7 @@ namespace Beach
             SfxLevel = Mathf.Clamp(l, 0, Levels - 1);
             if (SfxLevel > 0) sfxBeforeMute = SfxLevel;
             SaveStore.SetInt(KeySfx, SfxLevel); SaveStore.Flush();
+            if (inst != null) inst.ApplyMixer();
         }
 
         public static void ToggleMusicMute() => SetMusicLevel(MusicLevel == 0 ? musicBeforeMute : 0);
@@ -264,7 +300,7 @@ namespace Beach
             fadeNew = Mathf.MoveTowards(fadeNew, 1f, dt / xfadeLen);
             fadeOld = Mathf.MoveTowards(fadeOld, 0f, dt / xfadeLen);
             if (fadeOld <= 0f && musicB.isPlaying) musicB.Stop();
-            float m = lib.musicVolume * LevelGain(MusicLevel) * duck;
+            float m = lib.musicVolume * duck;                       // mức âm lượng người chơi chọn: ở bàn trộn (MusicVol)
             musicA.volume = Mathf.Min(1f, m * Mathf.Sqrt(fadeNew));
             musicB.volume = Mathf.Min(1f, m * Mathf.Sqrt(fadeOld));
             // gần hết bài: nối chéo sang bài kế
@@ -277,12 +313,13 @@ namespace Beach
 
         void UpdateWorld(float dt)
         {
-            float master = SfxMaster;
+            const float master = 1f;                                 // mức âm lượng người chơi chọn: ở bàn trộn (AmbVol)
             bool inside = AquariumUI.Inside;
             var boat = Boat.Instance;
             bool sailing = boat != null && boat.Sailing;
             bool ice = Islands.IsIce;
-            float room = inside ? lib.indoorOutside : 1f;            // trong thủy cung: tiếng ngoài trời vọng vào nhỏ
+            UpdateSnapshot(inside);                                  // trong thủy cung: snapshot Indoor (bít + nhỏ tiếng ngoài trời) – chỉnh ở Audio Mixer
+            const float room = 1f;
 
             shore.Target = (!sailing ? (ice ? lib.shoreOnIce : 1f) : 0f) * room;
             sea.Target = (sailing ? (ice ? lib.seaOnIce : 1f) : 0f) * room;
@@ -292,7 +329,7 @@ namespace Beach
             // máy thuyền theo tốc độ · thuyền chèo: tiếng mái chèo theo nhịp
             float speed01 = 0f;
             if (sailing) speed01 = Mathf.Clamp01(boat.Velocity.magnitude / Mathf.Max(1f, boat.Type.FastSpeed));
-            bool motorOn = sailing && boat.Type.Motor;
+            bool motorOn = sailing && boat.Type.Motor && !boat.Type.Sail;     // thuyền buồm: không tiếng máy, không tiếng chèo
             motor.Target = motorOn ? Mathf.Lerp(lib.motorIdle, 1f, speed01) : 0f;
             motor.Pitch = Mathf.Lerp(lib.motorPitch.x, lib.motorPitch.y, speed01);
             motor.Update(dt, master, lib.motorFade);

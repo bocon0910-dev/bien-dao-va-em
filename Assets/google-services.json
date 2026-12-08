@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "174524369800",
+    "project_id": "biendao-d8958",
+    "storage_bucket": "biendao-d8958.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:174524369800:android:c2b5a5b3a7c8cbcc09c83d",
+        "android_client_info": {
+          "package_name": "com.biendao.em"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBmfifLtmmug8rT4XjSckHQ5_ZHd54yx-Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

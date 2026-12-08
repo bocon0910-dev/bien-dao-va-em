@@ -13,7 +13,7 @@ using static Beach.Pixel.Pal;
 static class UiBoatFerryBuilder
 {
     const string ShopDir = "Assets/Art/UI/BoatShop", FerryDir = "Assets/Art/UI/Ferry", LightDir = "Assets/Art/Lights";
-    const int PanelH = 278, CardH = 76, FerryH = 120;
+    const int PanelH = 356, CardH = 76, FerryH = 120;
 
     static PixelCanvas Crop(PixelCanvas c, out int ox, out int oy)
     {
@@ -141,6 +141,7 @@ static class UiBoatFerryBuilder
         var view = panel.gameObject.AddComponent<BoatShopView>();
         view.panel = panel;
         view.boatIcons = icons;
+        view.coinSprite = coinSp;      // hình quảng cáo (adSprite) do menu BienDao/Thuyền buồm/Thêm hàng… gán
         view.lookUse = new BoatShopView.Look { sprite = spUse, label = TM, shadow = UiSceneBuilder.Mul(useCol, 0.45f) };
         view.lookBuyOn = new BoatShopView.Look { sprite = spOn, label = TM, shadow = UiSceneBuilder.Mul(buyOn, 0.45f) };
         view.lookBuyOff = new BoatShopView.Look { sprite = spOff, label = C(150, 154, 170), shadow = UiSceneBuilder.Mul(buyOff, 0.45f) };
@@ -155,8 +156,8 @@ static class UiBoatFerryBuilder
         view.closeButton = CloseButton(body, closeSp);
         view.outsideButton = OutsideButton(panel);
 
-        view.cards = new BoatShopView.Card[3];
-        for (int s = 0; s < 3; s++) view.cards[s] = BuildCard(body, s, W, boxSp, coinSp, spUse, useCol);
+        view.cards = new BoatShopView.Card[4];     // chèo/máy/tàu cá/buồm (Đảo Băng: máy/tàu cá/phá băng/buồm)
+        for (int s = 0; s < 4; s++) view.cards[s] = BuildCard(body, s, W, boxSp, coinSp, spUse, useCol);
 
         // thông báo nhỏ ngay trên bảng (đứng yên)
         view.toast = UiSceneBuilder.Tip(panel.transform, "Toast", 1, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0), new Vector2(0, PanelH / 2f + 4), "Đã mua Thuyền máy!");

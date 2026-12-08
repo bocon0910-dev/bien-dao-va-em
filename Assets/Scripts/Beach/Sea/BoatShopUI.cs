@@ -11,7 +11,7 @@ namespace Beach.UI
     /// Chú Sáu bán thuyền trên sàn bến nhỏ bên trái (cạnh chỗ neo thuyền).
     ///  - Trên đầu có icon chiếc thuyền vàng nhảy lên xuống.
     ///  - Đứng trước mặt chú: icon mua thuyền hiện trên đầu người chơi → bấm hoặc Space/E để mở bảng.
-    ///  - Bảng liệt kê 3 thuyền: mua (tự trang bị luôn), hoặc chọn dùng lại thuyền đã có.
+    ///  - Bảng liệt kê 4 thuyền: mua (tự trang bị luôn), hoặc chọn dùng lại thuyền đã có. Thuyền buồm: xem 1 quảng cáo là được (giá 0).
     /// </summary>
     [DefaultExecutionOrder(-58)]
     public class BoatShopUI : MonoBehaviour
@@ -24,14 +24,14 @@ namespace Beach.UI
         public static Vector2 SellerPos => Interactable.FootOr(SpotRole.BoatSeller, DefSellerPos);
         public static Rect TalkZone => Interactable.ZoneOr(SpotRole.BoatSeller, new Rect(DefSellerPos.x - 18, DefSellerPos.y - 5, 28, 21));   // đứng trước mặt / cạnh ông
 
-        const int PanelH = 278, CardH = 76;
-        /// Thuyền bày bán ở đảo này (3 thẻ): Đảo Dừa chèo / máy / tàu cá; Đảo Băng máy / tàu cá / tàu phá băng.
-        static int[] Shown => Islands.IsIce ? new[] { 1, 2, 3 } : new[] { 0, 1, 2 };
+        const int PanelH = 356, CardH = 76;
+        /// Thuyền bày bán ở đảo này (4 thẻ): Đảo Dừa chèo / máy / tàu cá / buồm; Đảo Băng máy / tàu cá / tàu phá băng / buồm.
+        static int[] Shown => Islands.IsIce ? new[] { 1, 2, 3, 4 } : new[] { 0, 1, 2, 4 };
 
         /// Hướng dẫn mua thuyền loại boat (px so với tâm màn hình): nút Mua của thẻ thuyền đó, hoặc nút Có của hộp thoại xác nhận.
         public static Vector2? TutorialPoint(int boat)
         {
-            if (!IsOpen || Progress.OwnsBoat(boat) || Progress.Money < BoatTypes.All[boat].Price) return null;
+            if (!IsOpen || Progress.OwnsBoat(boat) || BoatTypes.All[boat].AdUnlock || Progress.Money < BoatTypes.All[boat].Price) return null;
             if (ConfirmDialog.Asking) return ConfirmDialog.YesCenter;
             int slot = System.Array.IndexOf(Shown, boat);
             if (slot < 0) return null;
@@ -121,6 +121,17 @@ namespace Beach.UI
                 Progress.EquipBoat(i);
                 ShowToast("Đã chọn " + b.Name, C(140, 220, 255));
             }
+            else if (b.AdUnlock)
+            {
+                // thuyền mở bằng quảng cáo: xem xong → nhận luôn (giá 0), báo như lúc mua
+                if (RewardedAds.Busy) return;
+                RewardedAds.Show("boat_sail", ok =>
+                {
+                    if (ok && Progress.TryBuyBoat(i)) { GameAudio.Play(Sfx.Purchase); ShowToast("Đã nhận " + b.Name + "!", C(140, 240, 150)); }
+                    else if (!ok) ShowToast("Chưa xem được quảng cáo", C(255, 130, 110));
+                    dirty = true;
+                });
+            }
             else
             {
                 bool can = Progress.Money >= b.Price;
@@ -169,7 +180,7 @@ namespace Beach.UI
                     bonusPct = b.Bonus > 0 ? Mathf.RoundToInt(b.Bonus * 100) : 0,
                     reach = "Tới " + SeaZones.ReachMeters(b) + " m", price = InventoryArt.Money(b.Price),
                     owned = owned, equipped = Progress.EquippedBoat == i, broken = owned && Progress.BoatBroken(i),
-                    canBuy = Progress.Money >= b.Price
+                    canBuy = b.AdUnlock || Progress.Money >= b.Price, ad = b.AdUnlock
                 });
             }
         }

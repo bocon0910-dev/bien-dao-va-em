@@ -8,7 +8,7 @@ namespace Beach.Data
     [CreateAssetMenu(fileName = "RodDatabase", menuName = "BienDao/Dữ liệu cần câu")]
     public class RodDatabase : ScriptableObject
     {
-        [Tooltip("8 cần: 0-3 Đảo Dừa, 4-7 Đảo Băng. Thứ tự = chỉ số trong file lưu → chỉ thêm vào CUỐI.")]
+        [Tooltip("8 cần bán xu: 0-3 Đảo Dừa, 4-7 Đảo Băng; sau đó các cần mở bằng quảng cáo (Ad Unlock). Thứ tự = chỉ số trong file lưu → chỉ thêm vào CUỐI.")]
         public List<RodEntry> rods = DefaultRods();
         [Tooltip("Các cấp balo theo thứ tự nâng cấp.")]
         public List<BagEntry> bags = DefaultBags();
@@ -46,6 +46,10 @@ namespace Beach.Data
                 grip = new Color32(36, 86, 140, 255), rod = new Color32(120, 206, 246, 255), tip = new Color32(70, 200, 240, 255), reel = new Color32(100, 190, 240, 255) },
             new RodEntry { name = "Cần Truyền Thuyết", price = 38000, power = 35840f, luck = 10, zone = "Vực Giá",
                 grip = new Color32(48, 40, 76, 255), rod = new Color32(104, 110, 156, 255), tip = new Color32(120, 255, 210, 255), reel = new Color32(240, 200, 90, 255) },
+            new RodEntry { name = "Cần Tre Gió", price = 0, power = 700f, luck = 3, zone = "Biển khơi", adUnlock = true, adIsland = IslandId.Beach,
+                grip = new Color32(96, 70, 40, 255), rod = new Color32(170, 190, 90, 255), tip = new Color32(120, 220, 120, 255), reel = new Color32(236, 220, 150, 255) },
+            new RodEntry { name = "Cần Sương Mai", price = 0, power = 11000f, luck = 8, zone = "Vịnh Băng", adUnlock = true, adIsland = IslandId.Ice,
+                grip = new Color32(70, 96, 150, 255), rod = new Color32(196, 222, 240, 255), tip = new Color32(170, 230, 255, 255), reel = new Color32(250, 252, 255, 255) },
             };
         }
 

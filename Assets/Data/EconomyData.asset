@@ -36,6 +36,6 @@ MonoBehaviour:
   iceSpeciesNeeded: 30
   iceUnlockPrice: 48800
   aquariumPriceBeach: 12750
-  aquariumPriceIce: 27650
+  aquariumPriceIce: 69000
   starterEpicAt: 4
   starterLegendAt: 5

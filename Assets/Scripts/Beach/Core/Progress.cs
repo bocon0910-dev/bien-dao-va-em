@@ -125,7 +125,7 @@ namespace Beach
         {
             if (i < 0 || i >= Rods.Length || OwnsRod(i) || Rods[i].AdUnlock) return false;
             if (Money < Rods[i].Price) return false;
-            Money -= Rods[i].Price;
+            Pay(Rods[i].Price);
             RodsOwned |= 1 << i;
             EquippedRod = i;
             Changed();
@@ -172,10 +172,19 @@ namespace Beach
             Changed();
         }
 
-        public static void AddMoney(int amount)
+        /// Cộng tiền. coinSound = false khi chỗ gọi đã có tiếng riêng (hoàn thành nhiệm vụ, mở rương).
+        public static void AddMoney(int amount, bool coinSound = true)
         {
             Money = Mathf.Max(0, Money + amount);
+            if (amount > 0 && coinSound) GameAudio.Play(Sfx.Coin);
             Changed();
+        }
+
+        /// Trừ tiền khi mua / sửa / nâng cấp (đã kiểm tra đủ tiền) + tiếng mua hàng.
+        static void Pay(int cost)
+        {
+            Money -= cost;
+            if (cost > 0) GameAudio.Play(Sfx.Purchase);   // đồ nhận miễn phí (xem quảng cáo) tự phát tiếng ở chỗ gọi
         }
 
         public static bool TryBuyBag()
@@ -183,7 +192,7 @@ namespace Beach
             if (BagTier >= Bags.Length - 1) return false;
             var next = Bags[BagTier + 1];
             if (Money < next.Price) return false;
-            Money -= next.Price;
+            Pay(next.Price);
             BagTier++;
             Changed();
             return true;
@@ -205,7 +214,7 @@ namespace Beach
             if (OwnsBoat(i)) return false;
             var b = BoatTypes.All[i];
             if (Money < b.Price) return false;
-            Money -= b.Price;
+            Pay(b.Price);
             BoatsOwned |= 1 << i;
             EquippedBoat = i;
             Changed();
@@ -231,7 +240,7 @@ namespace Beach
             if (!BoatBroken(i)) return false;
             int cost = BoatTypes.All[i].RepairCost;
             if (Money < cost) return false;
-            Money -= cost;
+            Pay(cost);
             BoatsBroken &= ~(1 << i);
             Changed();
             return true;
@@ -266,7 +275,7 @@ namespace Beach
         public static bool TryBuyHarpoon()
         {
             if (HasHarpoon || Money < HarpoonPrice) return false;
-            Money -= HarpoonPrice;
+            Pay(HarpoonPrice);
             HasHarpoon = true;
             Changed();
             return true;
@@ -277,7 +286,7 @@ namespace Beach
             if (!HasHarpoon || hstats[i] >= MaxStat) return false;
             int price = HarpoonStatPrice(i);
             if (Money < price) return false;
-            Money -= price;
+            Pay(price);
             hstats[i]++;
             Changed();
             return true;
@@ -304,7 +313,7 @@ namespace Beach
         public static bool TryUnlockIce()
         {
             if (!CanUnlockIce) return false;
-            Money -= IceUnlockPrice;
+            Pay(IceUnlockPrice);
             IceUnlocked = true;
             Changed();
             return true;
@@ -412,7 +421,7 @@ namespace Beach
         {
             int price = AquariumPrice(id);
             if (aquariumBuilt[(int)id] || Money < price) return false;
-            Money -= price;
+            Pay(price);
             aquariumBuilt[(int)id] = true;
             Changed();
             return true;

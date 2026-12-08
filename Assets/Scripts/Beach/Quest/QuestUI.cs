@@ -228,6 +228,7 @@ namespace Beach.UI
             page = 0; revealT = 0f; dlgOpenT = 0f; dlgDrawn = -1;
             farewell = isFarewell;
             speaker = "Thuyền trưởng"; npcTalk = false; talkId = null; TalkingWith = null;
+            if (!dialogOpen) GameAudio.Play(Sfx.UiOpen);
             dialogOpen = true;
             DialogOpen = true;
             ConfirmDialog.ExternalModal = true;
@@ -239,6 +240,7 @@ namespace Beach.UI
 
         void CloseDialog()
         {
+            if (dialogOpen) GameAudio.Play(Sfx.UiClose);
             dialogOpen = false;
             DialogOpen = false;
             ConfirmDialog.ExternalModal = false;

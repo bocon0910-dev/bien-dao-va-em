@@ -81,6 +81,7 @@ namespace Beach.UI
 
         void Open()
         {
+            if (!IsOpen) GameAudio.Play(Sfx.UiOpen);
             IsOpen = true;
             drawnPanel = -1;
             ConfirmDialog.ExternalModal = true;
@@ -91,6 +92,7 @@ namespace Beach.UI
 
         void Close()
         {
+            if (IsOpen) GameAudio.Play(Sfx.UiClose);
             IsOpen = false;
             ConfirmDialog.ExternalModal = false;
             view.panel.Hide();

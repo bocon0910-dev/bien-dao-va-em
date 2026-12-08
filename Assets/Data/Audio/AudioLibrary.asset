@@ -13,17 +13,14 @@ MonoBehaviour:
   m_Name: AudioLibrary
   m_EditorClassIdentifier: BienDao::Beach.AudioLibrary
   mixer: {fileID: 24100000, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
-  uiGroup: {fileID: -674267229386403414, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
-  sfxGroup: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
-  normalSnapshot: {fileID: 24500006, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
+  onShoreSnapshot: {fileID: 24500006, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
+  atSeaSnapshot: {fileID: 2510194106836177191, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   indoorSnapshot: {fileID: 4861980471444583417, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
-  snapshotFade: 0.6
+  snapshotFade: 1.5
   tracks:
   - {fileID: 8300000, guid: 08a454759dc326c4dab801eeee226c04, type: 3}
   - {fileID: 8300000, guid: 96fccf08fb1d12b41b06fa45d4075a82, type: 3}
   - {fileID: 8300000, guid: 2c50a0e6be89afe4394fd32c3ff0ce3a, type: 3}
-  musicVolume: 0.5
-  duckVolume: 0.5
   trackCrossfade: 3
   levelGains:
   - 0
@@ -31,304 +28,118 @@ MonoBehaviour:
   - 0.447
   - 1
   - 1.585
-  voices: 12
   effects:
   - name: Cast
     id: 0
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: f98107152c84b0645be0c2c79a1939e4, type: 3}
-      volume: 0.385
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 245205356745730377, guid: e4f17162c1ce44359849f4367420b32e, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Plop
     id: 1
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 5d902d78ca67f434d8c5680cc09fe82a, type: 3}
-      volume: 0.507
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.05
+    sound: {fileID: 640498455622064861, guid: 5fbb87fac3f542f3802e9b21703659da, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Nibble
     id: 2
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 5d902d78ca67f434d8c5680cc09fe82a, type: 3}
-      volume: 0.507
-    volume: 0.35
-    pitch: 1.25
-    pitchVariation: 0.05
+    sound: {fileID: 2871203141941782652, guid: 9856b41226664fa6b977e80f5fd903ea, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Bite
     id: 3
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: c92694eb43105824985fb53bda835e14, type: 3}
-      volume: 0.75
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 4160865879734683174, guid: d03f75d03f624227a9df855a14258fad, type: 2}
+    output: {fileID: 7215515152285806114, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Reel
     id: 4
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 93e67ea93e8bc9e45bc47e6f3f92dfea, type: 3}
-      volume: 0.841
-    - clip: {fileID: 8300000, guid: d6a95696e7ad68940bb9cc052ba1560d, type: 3}
-      volume: 0.646
-    - clip: {fileID: 8300000, guid: 4ca399dae2e7b884d9e8de5ff6c3bff7, type: 3}
-      volume: 0.61
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.06
+    sound: {fileID: 3402901937908706835, guid: c0545adb9a724ef6842131dfdfa1c3cc, type: 2}
+    output: {fileID: 7215515152285806114, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Jerk
     id: 5
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: eecb49d84d25caf4197516e13121fc01, type: 3}
-      volume: 0.465
-    - clip: {fileID: 8300000, guid: de6da4573c8caf147b65d35997489049, type: 3}
-      volume: 0.463
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.05
+    sound: {fileID: 1565678127337203628, guid: d950cb3c71d0460dbc17bbbb9714e7fb, type: 2}
+    output: {fileID: 7215515152285806114, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: SplashSmall
     id: 6
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: d13ce129472a6214bb82ef6af503078c, type: 3}
-      volume: 0.531
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.08
+    sound: {fileID: 903178671506386207, guid: 8fb55fecffc24505bd9296cf6482a2d4, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: SplashBig
     id: 7
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 2bd97c903a2e9aa4cb27e1caf41c1b88, type: 3}
-      volume: 0.537
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 1098448141064256051, guid: 82adb5474f604c5ba4ef60893caf837f, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Catch
     id: 8
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 36713c3e0af33764c80a56e8c9d64e0b, type: 3}
-      volume: 0.525
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 965288806770590589, guid: 64dbf06227b4470ab40948ef7996e95b, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: CatchRare
     id: 9
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: ba49321ac8d2a26438c171e6a6e90348, type: 3}
-      volume: 0.661
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 1276748365728914068, guid: 666ff6533a2246f9890d8b90cf2060cd, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Escape
     id: 10
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: f8e30b0db9cea854e8c5510f464e8fbe, type: 3}
-      volume: 0.55
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 1349173254763083412, guid: 3fb50141cd194289ba84216eacadb9d8, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: UiClick
     id: 11
-    bus: 1
-    clips:
-    - clip: {fileID: 8300000, guid: d6da47dc155adaa4a8d4fe4a0d8099c7, type: 3}
-      volume: 0.447
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.03
+    sound: {fileID: 1988502088995588210, guid: 649c02e8466f4516845b484d09d31186, type: 2}
+    output: {fileID: -674267229386403414, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: UiOpen
     id: 12
-    bus: 1
-    clips:
-    - clip: {fileID: 8300000, guid: c7ff8983e8a014e4cb9e78f31a6f23a9, type: 3}
-      volume: 0.272
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 2344267484600700811, guid: d3c0ee09440d48aea014425b013f679f, type: 2}
+    output: {fileID: -674267229386403414, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: UiClose
     id: 13
-    bus: 1
-    clips:
-    - clip: {fileID: 8300000, guid: 1cc3589a3184b9e4b80edbe4408451db, type: 3}
-      volume: 0.234
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 3532523179669312674, guid: 5b7b973611664806bfb590ffcdee823e, type: 2}
+    output: {fileID: -674267229386403414, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Coin
     id: 14
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: fee1928f857815c459a167dad343ef6a, type: 3}
-      volume: 0.347
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.04
+    sound: {fileID: 446047895325748286, guid: 30b9f05e93ba42a38be8e03141acb134, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Purchase
     id: 15
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 71bb4b0128774444d8817cd1c4a364b9, type: 3}
-      volume: 0.495
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 685771151640397691, guid: 44659b0b376b4b99b56fb7eedb02d84c, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Quest
     id: 16
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 1fb7487bdc9544a4caf1ca95e8d9cc17, type: 3}
-      volume: 0.479
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 2321628697420557977, guid: 6be066efdc9b4a4ab72bc3b143bfbc7c, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Oar
     id: 17
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: dd8d5101fa69e2948b314fef795aa305, type: 3}
-      volume: 0.193
-    - clip: {fileID: 8300000, guid: 4d1ee78ea80a67f448a24b4d3c1060f7, type: 3}
-      volume: 0.193
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.06
+    sound: {fileID: 3303217582332552860, guid: eac596dfed3a451dbf196c9d18b5b055, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: HarpoonThrow
     id: 18
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: baa529c24889c2846b9a76704357ef1d, type: 3}
-      volume: 0.442
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 4021324939944656789, guid: 4a26e2a0b8204bb084949c1437cb5d0e, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: HarpoonHit
     id: 19
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: f75ba8feb931af643ab77d341a4c21ea, type: 3}
-      volume: 0.668
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 171936247347552837, guid: 5150b23fc78c4f888410613a042baf43, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: BoatHit
     id: 20
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 693378e09528bbe408aabc2da9cd77c1, type: 3}
-      volume: 0.741
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 3576067072824808762, guid: 47172e3c6d564288a9b0ae512bba6abe, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: StepSand
     id: 21
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 1bd7c439259f546438eb18d1eb115c26, type: 3}
-      volume: 0.275
-    - clip: {fileID: 8300000, guid: a78c2a620d1ae22499f4fc17ef6109ce, type: 3}
-      volume: 0.214
-    - clip: {fileID: 8300000, guid: 3aeff850d10a7cb4ca3d7b2456ba8658, type: 3}
-      volume: 0.245
-    - clip: {fileID: 8300000, guid: 19535660e8691ec47be48c97e8e32333, type: 3}
-      volume: 0.309
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.08
+    sound: {fileID: 6418180475301049370, guid: 46f76bbf3c20f334aa64dd21b12cd94e, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: StepWood
     id: 22
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 76ffc942237f04e45a34490894ea6db9, type: 3}
-      volume: 0.234
-    - clip: {fileID: 8300000, guid: 61c5e8a85c2badb44bff74d2b05855d7, type: 3}
-      volume: 0.224
-    - clip: {fileID: 8300000, guid: f0bc35df87cd788438df24d2fe11d594, type: 3}
-      volume: 0.263
-    - clip: {fileID: 8300000, guid: 3ef4925fabbe3d64ba62a84b3fd0cbbc, type: 3}
-      volume: 0.24
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.06
+    sound: {fileID: 3744227008556755888, guid: ce45daee4c3546a7afd31d1013a91416, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: StepSnow
     id: 23
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: b41cc6d28cd56f243ac3ef151e6152ef, type: 3}
-      volume: 0.2
-    - clip: {fileID: 8300000, guid: 3ed56b7fb54facd4eb0f05416adf6aa2, type: 3}
-      volume: 0.263
-    - clip: {fileID: 8300000, guid: d214536559373464fb1d8969314e8fc1, type: 3}
-      volume: 0.214
-    - clip: {fileID: 8300000, guid: 9453e82d431f2c647a95de36cd00b7e1, type: 3}
-      volume: 0.204
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.08
+    sound: {fileID: 945743859245477385, guid: d8b9ea2ddd8a455aa6b815e039e8f272, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Gull
     id: 24
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: bb5c77bc7a442944f9acf14fd1aacc65, type: 3}
-      volume: 0.219
-    - clip: {fileID: 8300000, guid: 8f8fec6bfb9848e428df9c854a1ec248, type: 3}
-      volume: 0.282
-    - clip: {fileID: 8300000, guid: a81c5ed226d272746a5c5e737ab3e670, type: 3}
-      volume: 0.188
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.05
+    sound: {fileID: 3715094938188336432, guid: 720a9912d58b4c33a4c12ef68a866dad, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: ChestOpen
     id: 25
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 2e07cbda992eff348b827d6f5ad92049, type: 3}
-      volume: 0.771
-    volume: 1
-    pitch: 1
-    pitchVariation: 0
+    sound: {fileID: 3788367172127942054, guid: bf8d86a15f0744ec89f1604612ec1c21, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
   - name: Breath
     id: 26
-    bus: 0
-    clips:
-    - clip: {fileID: 8300000, guid: 80cea381328cc5b408cbdeb43e92a04c, type: 3}
-      volume: 0.35
-    - clip: {fileID: 8300000, guid: cc025eae9e329d2448db1565cc0deb0e, type: 3}
-      volume: 0.35
-    volume: 1
-    pitch: 1
-    pitchVariation: 0.06
-  shore:
-    clip: {fileID: 8300000, guid: 60545d6cee619e14281bdb1c780256c9, type: 3}
-    volume: 0.631
-    crossfade: 3
-  sea:
-    clip: {fileID: 8300000, guid: 1f31e0365378fdc4ba71045a1526deb9, type: 3}
-    volume: 0.692
-    crossfade: 3
-  wind:
-    clip: {fileID: 8300000, guid: ac9e1474465d6b54e8eac86cde20b4a1, type: 3}
-    volume: 0.519
-    crossfade: 3
-  motor:
-    clip: {fileID: 8300000, guid: 535ccc4d7ecd9fd42bfd8845ebf93ce1, type: 3}
-    volume: 0.519
-    crossfade: 0.25
-  ambienceFade: 2
-  shoreOnIce: 0.45
-  seaOnIce: 0.6
+    sound: {fileID: 3232317247185678995, guid: 77001dccbf1d4022bf75122c4ef02de2, type: 2}
+    output: {fileID: -2951226956060919211, guid: 924e87646ba07b94b82c7781717b322c, type: 2}
+  motorClip: {fileID: 8300000, guid: 535ccc4d7ecd9fd42bfd8845ebf93ce1, type: 3}
+  motorVolume: 0.519
   motorIdle: 0.45
   motorPitch: {x: 0.8, y: 1.25}
   motorFade: 0.4
   oarInterval: {x: 1.5, y: 0.85}
-  gullInterval: {x: 9, y: 24}

@@ -177,10 +177,7 @@ static class NoRuntimeObjectsBuilder
                 h.transform.SetParent(root.transform, false);
                 holder = h.transform;
             }
-            int voices = 12;
-            var lib = so.FindProperty("library").objectReferenceValue as AudioLibrary;
-            if (lib != null) voices = Mathf.Max(1, lib.voices);
-
+            const int voices = 12;
             var sfx = so.FindProperty("sfxSources");
             if (sfx.arraySize < voices)
             {
@@ -188,19 +185,33 @@ static class NoRuntimeObjectsBuilder
                 sfx.arraySize = voices;
                 for (int i = from; i < voices; i++) sfx.GetArrayElementAtIndex(i).objectReferenceValue = Src(holder, "Sfx " + i.ToString("00"));
             }
+            // nguồn tiếng nền cũ (nay đặt trong scene Beach / Ice): bỏ; "Motor A" cũ dùng lại làm "Motor"
+            foreach (var n in new[] { "Shore A", "Shore B", "Sea A", "Sea B", "Wind A", "Wind B", "Motor B" })
+            {
+                var old = holder.Find(n);
+                if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+            }
+            var motorA = holder.Find("Motor A");
+            if (motorA != null && holder.Find("Motor") == null) motorA.name = "Motor";
+            var motorT = holder.Find("Motor");
+            var motorP = so.FindProperty("motorSource");
+            if (motorP.objectReferenceValue == null && motorT != null) motorP.objectReferenceValue = motorT.GetComponent<AudioSource>();
             Fill(so.FindProperty("musicSourceA"), holder, "Music A");
             Fill(so.FindProperty("musicSourceB"), holder, "Music B");
-            var loops = so.FindProperty("loopSources");
-            string[] names = { "Shore", "Sea", "Wind", "Motor" };
-            if (loops.arraySize < 8)
+            Fill(motorP, holder, "Motor");
+            // đầu ra: nhạc → "Bai nhac" (có -6 dB và Duck Volume), máy thuyền → "Sfx"
+            var mixer = AssetDatabase.LoadAssetAtPath<UnityEngine.Audio.AudioMixer>("Assets/Data/Audio/GameMixer.mixer");
+            if (mixer != null)
             {
-                int from = loops.arraySize;
-                loops.arraySize = 8;
-                for (int i = from; i < 8; i++) loops.GetArrayElementAtIndex(i).objectReferenceValue = Src(holder, names[i / 2] + (i % 2 == 0 ? " A" : " B"));
+                var music = mixer.FindMatchingGroups("Master/Music/Bai nhac");
+                var sfxG = mixer.FindMatchingGroups("Master/Sfx");
+                foreach (var key in new[] { "musicSourceA", "musicSourceB" })
+                    if (so.FindProperty(key).objectReferenceValue is AudioSource m && music.Length > 0) m.outputAudioMixerGroup = music[0];
+                if (motorP.objectReferenceValue is AudioSource ms && sfxG.Length > 0) ms.outputAudioMixerGroup = sfxG[0];
             }
             so.ApplyModifiedPropertiesWithoutUndo();
             PrefabUtility.SaveAsPrefabAsset(root, AudioPrefab);
-            Debug.Log("[BienDao] GameAudio.prefab: đã đặt " + voices + " nguồn Sfx + 2 nhạc + 8 tiếng nền dưới 'Sources'.");
+            Debug.Log("[BienDao] GameAudio.prefab: đã đặt " + voices + " nguồn Sfx + 2 nhạc + 1 máy thuyền dưới 'Sources'. Tiếng nền và hải âu đặt trong scene.");
         }
         finally { PrefabUtility.UnloadPrefabContents(root); }
     }

@@ -620,6 +620,7 @@ namespace Beach.UI
 
         void OpenEdit()
         {
+            if (!EditOpen) GameAudio.Play(Sfx.UiOpen);
             EditOpen = true;
             page = 0; drawnPanel = -1;
             ConfirmDialog.ExternalModal = true;
@@ -628,6 +629,7 @@ namespace Beach.UI
 
         void CloseEdit()
         {
+            if (EditOpen) GameAudio.Play(Sfx.UiClose);
             EditOpen = false;
             ConfirmDialog.ExternalModal = false;
             view.HidePanel();

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &2622677874566000511
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: reel_1_{2622677874566000511}
+  m_AudioClip: {fileID: 8300000, guid: 93e67ea93e8bc9e45bc47e6f3f92dfea, type: 3}
+  m_Volume: -1.5
+  m_Enabled: 1
+--- !u!1233149941 &-3384852067848040963
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: reel_2_{-3384852067848040963}
+  m_AudioClip: {fileID: 8300000, guid: d6a95696e7ad68940bb9cc052ba1560d, type: 3}
+  m_Volume: -3.8
+  m_Enabled: 1
+--- !u!1233149941 &4197925839432638514
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: reel_3_{4197925839432638514}
+  m_AudioClip: {fileID: 8300000, guid: 4ca399dae2e7b884d9e8de5ff6c3bff7, type: 3}
+  m_Volume: -4.3
+  m_Enabled: 1
+--- !u!1307931743 &3402901937908706835
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Sfx_Reel
+  m_Volume: 0.0
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: -101, y: 101}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: 2622677874566000511}
+  - {fileID: -3384852067848040963}
+  - {fileID: 4197925839432638514}
+  m_AvoidRepeatingLast: 1
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 1
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0

@@ -132,7 +132,8 @@ namespace Beach
             Index++;
             Count = 0;
             Version++;
-            if (q.Reward > 0) Progress.AddMoney(q.Reward);       // tự lưu Progress
+            if (q.Reward > 0) Progress.AddMoney(q.Reward, false);   // tự lưu Progress; tiếng nhiệm vụ thay cho tiếng xu
+            GameAudio.Play(Sfx.Quest);
             Save();
             Completed?.Invoke(q);
         }

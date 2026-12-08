@@ -126,6 +126,7 @@ namespace Beach.UI
 
         void Open()
         {
+            if (!IsOpen) GameAudio.Play(Sfx.UiOpen);
             IsOpen = true;
             UiKit.Consume();
             player.Locked = true;
@@ -136,6 +137,7 @@ namespace Beach.UI
 
         void Close()
         {
+            if (IsOpen) GameAudio.Play(Sfx.UiClose);
             IsOpen = false;
             player.Locked = false;
             selected = -1;

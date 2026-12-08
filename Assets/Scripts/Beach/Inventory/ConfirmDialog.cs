@@ -56,6 +56,7 @@ namespace Beach.UI
             onYes = enabled ? yes : null;
             picked = 0;
             view.Show(line1, line2, yesLabel, enabled);
+            if (!open) GameAudio.Play(Sfx.UiOpen);
             open = true;
             wasLocked = player.Locked;
             player.Locked = true;
@@ -65,6 +66,7 @@ namespace Beach.UI
 
         void Close()
         {
+            if (open) GameAudio.Play(Sfx.UiClose);
             open = false;
             player.Locked = wasLocked;
             view.Hide();

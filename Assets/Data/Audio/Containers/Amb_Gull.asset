@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-901146609818831943
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: gull_3_{-901146609818831943}
+  m_AudioClip: {fileID: 8300000, guid: a81c5ed226d272746a5c5e737ab3e670, type: 3}
+  m_Volume: -14.5
+  m_Enabled: 1
+--- !u!1233149941 &1945745212196738079
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: gull_1_{1945745212196738079}
+  m_AudioClip: {fileID: 8300000, guid: bb5c77bc7a442944f9acf14fd1aacc65, type: 3}
+  m_Volume: -13.2
+  m_Enabled: 1
+--- !u!1307931743 &3715094938188336432
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Amb_Gull
+  m_Volume: 0
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 30
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: -84, y: 84}
+  m_AutomaticTriggerTimeRandomizationRange: {x: -15, y: 15}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: 1945745212196738079}
+  - {fileID: 3953075654329802998}
+  - {fileID: -901146609818831943}
+  m_AvoidRepeatingLast: 1
+  m_PlaybackMode: 2
+  m_TriggerMode: 1
+  m_AutomaticTriggerMode: 0
+  m_LoopMode: 0
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 1
+  m_AutomaticTriggerTimeRandomizationEnabled: 1
+  m_LoopCountRandomizationEnabled: 0
+--- !u!1233149941 &3953075654329802998
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: gull_2_{3953075654329802998}
+  m_AudioClip: {fileID: 8300000, guid: 8f8fec6bfb9848e428df9c854a1ec248, type: 3}
+  m_Volume: -11
+  m_Enabled: 1

@@ -246,7 +246,7 @@ namespace Beach
                 int coins = ChestCoins[Mathf.Clamp(zone, 0, ChestCoins.Length - 1)];
                 coins = Mathf.RoundToInt(coins * Random.Range(0.85f, 1.15f) / 50f) * 50;
                 int dia = Random.value < 0.2f ? Random.Range(3, 6) : 0;
-                Progress.AddMoney(coins);
+                Progress.AddMoney(coins, false);   // đã có tiếng mở rương
                 if (dia > 0) Progress.AddDiamonds(dia);
                 WaterSurface.Splash(chestAt, 1f, 10);
                 if (SeaHud.Instance != null)

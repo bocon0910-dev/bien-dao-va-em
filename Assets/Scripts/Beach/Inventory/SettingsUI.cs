@@ -121,8 +121,8 @@ namespace Beach.UI
             }
         }
 
-        void Open() { IsOpen = true; view.panel.Show(); view.Refresh(); }
-        void Close() { IsOpen = false; view.panel.Hide(); }
+        void Open() { if (!IsOpen) GameAudio.Play(Sfx.UiOpen); IsOpen = true; view.panel.Show(); view.Refresh(); }
+        void Close() { if (IsOpen) GameAudio.Play(Sfx.UiClose); IsOpen = false; view.panel.Hide(); }
 
         void SetMode(bool joystick)
         {

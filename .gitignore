@@ -36,3 +36,6 @@ crashlytics-build.properties
 
 # File tạm của Unity khi build Android
 .utmp/
+
+# Cấu hình riêng của trình soạn code
+.vscode/

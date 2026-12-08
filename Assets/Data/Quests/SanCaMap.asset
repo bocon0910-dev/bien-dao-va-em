@@ -16,6 +16,6 @@ MonoBehaviour:
   kind: 7
   title: "S\u0103n c\u00e1 m\u1eadp"
   icon: 6
-  need: 3
+  need: 1
   arg: 0
   reward: 2000

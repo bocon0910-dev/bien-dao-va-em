@@ -24,7 +24,6 @@ namespace Beach.UI
         public static Vector2 SellerPos => Interactable.FootOr(SpotRole.BoatSeller, DefSellerPos);
         public static Rect TalkZone => Interactable.ZoneOr(SpotRole.BoatSeller, new Rect(DefSellerPos.x - 18, DefSellerPos.y - 5, 28, 21));   // đứng trước mặt / cạnh ông
 
-        const int PanelH = 356, CardH = 76;
         /// Thuyền bày bán ở đảo này (4 thẻ): Đảo Dừa chèo / máy / tàu cá / buồm; Đảo Băng máy / tàu cá / tàu phá băng / buồm.
         static int[] Shown => Islands.IsIce ? new[] { 1, 2, 3, 4 } : new[] { 0, 1, 2, 4 };
 
@@ -34,12 +33,9 @@ namespace Beach.UI
             if (!IsOpen || Progress.OwnsBoat(boat) || BoatTypes.All[boat].AdUnlock || Progress.Money < BoatTypes.All[boat].Price) return null;
             if (ConfirmDialog.Asking) return ConfirmDialog.YesCenter;
             int slot = System.Array.IndexOf(Shown, boat);
-            if (slot < 0) return null;
-            var r = ButtonRect(slot);
-            return new Vector2(-InventoryArt.PanelW / 2f + r.x + r.width / 2f, -PanelH / 2f + r.y + r.height / 2f);
+            if (slot < 0 || BoatShopView.Instance == null) return null;
+            return BoatShopView.Instance.ButtonCenter(slot);     // vị trí thật của nút (danh sách có thể đang cuộn)
         }
-        static RectInt CardRect(int i) => new RectInt(6, 38 + i * (CardH + 2), InventoryArt.PanelW - 12, CardH);
-        static RectInt ButtonRect(int i) { var r = CardRect(i); return new RectInt(r.x + r.width - 54, r.y + r.height - 19, 50, 16); }
 
         PlayerController player;
         Camera cam;
@@ -124,6 +120,8 @@ namespace Beach.UI
             else if (b.AdUnlock)
             {
                 // thuyền mở bằng quảng cáo: xem xong → nhận luôn (giá 0), báo như lúc mua
+                // báo ngay khi bấm (tải quảng cáo có thể mất vài giây) – bấm lại lúc đang tải cũng báo, không im lặng
+                ShowToast("Đang tải quảng cáo...", C(140, 220, 255));
                 if (RewardedAds.Busy) return;
                 RewardedAds.Show("boat_sail", ok =>
                 {

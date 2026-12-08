@@ -129,6 +129,7 @@ namespace Beach
             RodsOwned |= 1 << i;
             EquippedRod = i;
             Changed();
+            GameAnalytics.OnPurchase("rod", Rods[i].Name, Rods[i].Price);
             return true;
         }
 
@@ -208,6 +209,7 @@ namespace Beach
             BoatsOwned |= 1 << i;
             EquippedBoat = i;
             Changed();
+            if (b.Price > 0) GameAnalytics.OnPurchase("boat", b.Name, b.Price);   // thuyền nhận bằng quảng cáo (giá 0) đã có ad_reward
             return true;
         }
 

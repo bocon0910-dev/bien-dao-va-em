@@ -1241,6 +1241,8 @@ MonoBehaviour:
   collectionEnabled: 1
   logToConsole: 1
   maxQueued: 50
+  tutorialGoal: {fileID: 11400000, guid: 86bc1f5cd0dd42778b81035cea8a86a4, type: 2}
+  flushEvery: 120
 --- !u!1 &9011591668852447649
 GameObject:
   m_ObjectHideFlags: 0

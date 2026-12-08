@@ -18,7 +18,9 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
 // Android Resolver Repos Start
-        def unityProjectPath = $/file:///**DIR_UNITYPROJECT**/$.replace("\\", "/")
+        // .replace(" ", "%20"): thư mục project có dấu cách ("My project") → không mã hoá thì Gradle báo "Cannot convert URI".
+        // Vì sửa tay ở đây nên đã TẮT "Copy and Patch settingsTemplate.gradle" (Project Settings → External Dependency Manager → Android Resolver).
+        def unityProjectPath = $/file:///**DIR_UNITYPROJECT**/$.replace("\\", "/").replace(" ", "%20")
         maven {
             url "https://maven.google.com/" // Assets/LevelPlay/Editor/IronSourceSDKDependencies.xml:12
         }

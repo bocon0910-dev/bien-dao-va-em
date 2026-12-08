@@ -171,7 +171,7 @@ namespace Beach.UI
             picked.Clear();
             Progress.AddMoney(total);
             Quests.OnSell(n);
-            GameAnalytics.Event(GameAnalytics.Events.EarnCurrency, "virtual_currency_name", "xu", "value", total, "fish_count", n);
+            GameAnalytics.OnSell(total, n);
             page = 0;
             ShowToast("+" + InventoryArt.Money(total) + " xu (" + n + " con)", new Color32(255, 214, 80, 255));
             dirty = true;

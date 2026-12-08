@@ -165,6 +165,8 @@ namespace Beach.UI
             else if (Progress.Rods[i].AdUnlock)
             {
                 // cần mở bằng quảng cáo: xem xong mới nhận, không trừ xu (tiếng mua phát tay vì tiền không đổi)
+                // báo ngay khi bấm (tải quảng cáo có thể mất vài giây) – bấm lại lúc đang tải cũng báo, không im lặng
+                ShowToast("Đang tải quảng cáo...", new Color32(140, 220, 255, 255));
                 if (RewardedAds.Busy) return;
                 RewardedAds.Show("rod_" + i, ok =>
                 {

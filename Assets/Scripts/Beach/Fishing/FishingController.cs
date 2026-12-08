@@ -799,8 +799,7 @@ namespace Beach.Fishing
             WaterSurface.Splash(hookPos, 1.2f, 12);
             GameAudio.Play(Sfx.Escape);
             if (current.Species != null)
-                GameAnalytics.Event(GameAnalytics.Events.FishLost, "species", current.Species.Key, "rarity", current.Species.Rarity.ToString(),
-                    "reason", side > 0 ? "line_break" : "escape");
+                GameAnalytics.OnFishLost(current.Species.Key, current.Species.Rarity.ToString(), side > 0 ? "line_break" : "escape");
             SetState(State.Lost);
         }
 
@@ -816,8 +815,7 @@ namespace Beach.Fishing
             }
             ui.ShowCard(current);
             GameAudio.Play(current.Species.Rarity >= Rarity.Rare ? Sfx.CatchRare : Sfx.Catch);
-            GameAnalytics.Event(GameAnalytics.Events.FishCaught, "species", current.Species.Key, "rarity", current.Species.Rarity.ToString(),
-                "kg", current.Kg, "cm", current.Cm, "island", Islands.Current.ToString(), "in_boat", Boat.Instance != null && Boat.Instance.InBoat);
+            GameAnalytics.OnFishCaught(current.Species.Key, current.Species.Rarity.ToString());
             if (current.Species.Rarity >= Rarity.Epic) Progress.ResetPity();         // câu ĐƯỢC cá lớn: bộ đếm bảo đảm về 0
             sparkleTimer = 0;
             SetState(State.Showing);

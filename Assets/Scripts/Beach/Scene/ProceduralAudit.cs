@@ -16,7 +16,9 @@ namespace Beach
     {
         public const string PrefKey = "BienDao.ProceduralAudit";
         static readonly HashSet<string> seen = new HashSet<string>();
+#pragma warning disable 0414   // chỉ đọc trong Editor (#if UNITY_EDITOR) → bản build báo "không dùng" là bình thường
         static int frame = -1, tracesThisFrame;
+#pragma warning restore 0414
         const int MaxTracesPerFrame = 40;          // chặn giật khi code cũ vẽ lại liên tục mỗi khung hình
 
         // các lớp "công cụ vẽ" – bỏ qua để tìm ra HỆ THỐNG thật sự đã gọi

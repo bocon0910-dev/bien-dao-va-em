@@ -292,8 +292,13 @@ namespace Beach.UI
                 var rows = new List<Row>();
                 CardInfo(q, showingDone != null, out var ic, out var title, out var place, rows);
                 var data = new QuestView.Row[rows.Count];
-                for (int i = 0; i < data.Length; i++) data[i] = new QuestView.Row { text = rows[i].Text, frac = rows[i].Frac, money = rows[i].Money };
-                view.SetCard((int)ic, title, place, showingDone != null, data);
+                bool ready = showingDone == null && rows.Count > 0;      // đủ điều kiện (mọi thanh đầy, vd đủ xu) → khung vàng tới khi xong
+                for (int i = 0; i < data.Length; i++)
+                {
+                    data[i] = new QuestView.Row { text = rows[i].Text, frac = rows[i].Frac, money = rows[i].Money };
+                    if (rows[i].Frac < 1f) ready = false;
+                }
+                view.SetCard((int)ic, title, place, showingDone != null || ready, data);
                 drawnKey = key;
             }
 

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   key: cau_5_ca
   kind: 1
-  title: "C\u00e2u 5 con c\u00e1"
+  title: "C\u00e2u 3 con c\u00e1"
   icon: 0
-  need: 5
+  need: 3
   arg: 0
-  reward: 50
+  reward: 1250

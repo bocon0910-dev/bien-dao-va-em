@@ -34,7 +34,7 @@ MonoBehaviour:
     localMavenRepoDir:
       value: Assets/GeneratedLocalRepo
     patchSettingsTemplateGradle:
-      value: 1
+      value: 0
   ios:
     verboseLogging:
       value: 0

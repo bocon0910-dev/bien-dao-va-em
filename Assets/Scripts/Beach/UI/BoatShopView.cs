@@ -51,6 +51,18 @@ namespace Beach.UI
         public int buttonWidth = 50;
         public float closeRightX = 112f;     // mép phải chữ tiền = CloseRect.x - 6
 
+        [Header("Danh sách cuộn (màn hình thấp không đủ chỗ cho cả 4 thẻ → lăn chuột / vuốt)")]
+        [Tooltip("Khung cuộn Body/List (ScrollRect + RectMask2D) chứa List/Content/Card0..3. Dựng bằng menu BienDao/Giao diện/Bảng Mua thuyền: danh sách cuộn.")]
+        public ScrollRect list;
+        [Tooltip("Chiều cao thân bảng khi màn hình đủ chỗ (px) – đủ cả 4 thẻ, không cần cuộn.")]
+        public int fullHeight = 356;
+        [Tooltip("Màn thấp hơn: thân bảng = chiều cao màn hình trừ chừng này (px, tổng trên + dưới).")]
+        public int screenMargin = 16;
+        [Tooltip("Phần đầu bảng phía trên danh sách (tiêu đề + dòng gợi ý, px).")]
+        public int headerHeight = 38;
+        [Tooltip("Lề dưới danh sách (px).")]
+        public int bottomPad = 6;
+
         [Header("Màu viền thẻ")]
         public Color32 borderEquipped = new Color32(120, 236, 140, 255), borderOwned = new Color32(110, 140, 200, 255), borderLocked = new Color32(52, 64, 108, 255);
         [Header("Màu chữ")]
@@ -93,8 +105,47 @@ namespace Beach.UI
 
         void OnClose() { if (!panel.JustOpened()) CloseClicked?.Invoke(); }
 
-        public void Show() => panel.Show();
+        public void Show()
+        {
+            Fit();
+            if (list != null) { list.StopMovement(); list.verticalNormalizedPosition = 1f; }   // mở lại luôn ở đầu danh sách
+            panel.Show();
+        }
         public void Hide() => panel.Hide();
+
+        int fittedH = -1;
+        void Update() { if (panel != null && panel.Shown && fittedH != BeachLayout.ViewH) Fit(); }   // xoay / đổi cỡ cửa sổ lúc đang mở
+
+        /// Thu thấp thân bảng cho vừa màn hình; phần thẻ còn lại cuộn trong List. Màn đủ cao → đúng fullHeight, không cuộn.
+        void Fit()
+        {
+            if (list == null || panel == null || panel.body == null) return;
+            fittedH = BeachLayout.ViewH;
+            int h = Mathf.Min(fullHeight, BeachLayout.ViewH - screenMargin) & ~1;    // số chẵn: thân bảng đặt giữa vẫn trúng pixel
+            var body = panel.body;
+            body.sizeDelta = new Vector2(body.sizeDelta.x, h);
+            var vp = (RectTransform)list.transform;
+            vp.sizeDelta = new Vector2(vp.sizeDelta.x, h - headerHeight - bottomPad);
+            if (toast != null) { var tr = (RectTransform)toast.transform; tr.anchoredPosition = new Vector2(tr.anchoredPosition.x, h / 2 + 4); }
+        }
+
+        /// Tâm nút của thẻ `slot`, tính bằng px giao diện so với tâm màn hình, y hướng XUỐNG như mọi TutorialPoint
+        /// (cho bàn tay hướng dẫn); null nếu nút đang bị cuộn khuất.
+        public Vector2? ButtonCenter(int slot)
+        {
+            if (slot < 0 || slot >= cards.Length || cards[slot].button == null) return null;
+            var b = (RectTransform)cards[slot].button.transform;
+            Vector3 w = b.TransformPoint(b.rect.center);
+            if (list != null)
+            {
+                var vp = (RectTransform)list.transform;
+                Vector2 local = vp.InverseTransformPoint(w);
+                if (!vp.rect.Contains(local)) return null;
+            }
+            var canvas = GetComponentInParent<Canvas>();
+            float s = canvas != null ? canvas.scaleFactor : 1f;
+            return new Vector2((w.x - Screen.width * 0.5f) / s, (Screen.height * 0.5f - w.y) / s);
+        }
         public void Toast(string text, Color32 col) { if (toast != null) toast.Show(text, col); }
 
         public void SetMoney(string m)

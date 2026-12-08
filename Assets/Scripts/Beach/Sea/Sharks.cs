@@ -303,6 +303,17 @@ namespace Beach
         static bool Targetable(Shark s) => s.state == S.Stalk || s.state == S.Chase || s.state == S.Rest || s.state == S.Bite
                                            || (s.state == S.Leave && IsIceKind(s.kind));
 
+        /// Đang có thú dữ giao chiến (nổi vây rình / đuổi / cắn / nghỉ – săn được) – GameAnalytics tính "thời gian săn cá mập".
+        public static bool Engaged
+        {
+            get
+            {
+                if (instance == null) return false;
+                foreach (var s in instance.sharks) if (Targetable(s)) return true;
+                return false;
+            }
+        }
+
         /// Cá mập đang nổi vây gần nhất trong tầm (để tự ném lao). vel: vận tốc hiện tại (để ném đón đầu).
         public static bool FindTarget(Vector2 from, float range, out int id, out Vector2 pos, out Vector2 vel)
         {
